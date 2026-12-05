@@ -58,4 +58,4 @@ ArchGuard environment (`.archguard/venv/bin/python`, created by archguard-setup)
 
 `scripts/archguard/` is the engine itself (scoring profiles in `scripts/archguard/config/scoring/`,
 guardrail policy in `scripts/archguard/config/guardrails.json`); `scripts/mcp_server.py` starts the MCP
-server. The Gemini prompt templates used by the engine are documented in `references/prompt-templates/`.
+server. Detailed assessment instructions are in [references/usage-guide.md](references/usage-guide.md), and Gemini prompt templates are documented in `references/prompt-templates/`.

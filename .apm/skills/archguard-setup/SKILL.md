@@ -62,3 +62,8 @@ the graph was loaded with the **waf-knowledge-graph** skill.
 It reports whether Gemini is configured and whether Neo4j is reachable and contains the graph,
 without printing secrets. Then restart the harness (or reload its MCP servers) so it starts
 `archguard-aga`.
+
+## 5. References
+
+- [references/setup-guide.md](references/setup-guide.md): In-depth runtime architecture and configuration reference.
+- [references/troubleshooting.md](references/troubleshooting.md): Diagnosing environment, Neo4j, Gemini, and MCP server issues.
