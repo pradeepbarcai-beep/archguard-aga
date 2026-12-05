@@ -1,0 +1,1488 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "4. Well-Architected Framework: Operational excellence pillar",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "4",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "4 Well-Architected Framework: Operational excellence pillar (own content only; its subsections are extracted separately); 4.1 Evaluate workloads using an agent skill; 4.2 Core principles; 4.3 Contributors; 4.4 Ensure operational readiness and performance using CloudOps",
+      "4.5 Manage incidents and problems; 4.6 Manage and optimize cloud resources",
+      "4.7 Automate and manage change; 4.8 Continuously improve and innovate"
+    ],
+    "token_usage": {
+      "prompt_tokens": 55000,
+      "output_tokens": 25802,
+      "cached_tokens": 14254,
+      "total_tokens": 80802
+    }
+  },
+  "nodes": [
+    {
+      "id": "sec-0",
+      "type": "Framework",
+      "name": "Google Cloud Well-Architected Framework",
+      "properties": {
+        "summary": "Google Cloud Well-Architected Framework documentation and operational guidance."
+      }
+    },
+    {
+      "id": "sec-4",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Operational excellence pillar",
+      "properties": {
+        "toc_number": "4",
+        "anchor_id": "pillar-operational-excellence",
+        "summary": "Provides recommendations to operate workloads efficiently on Google Cloud, focusing on automation, orchestration, and continuous improvement.",
+        "full_text": "The operational excellence pillar in the Google Cloud Well-Architected Framework provides recommendations to operate workloads efficiently on Google Cloud. Operational excellence in the cloud involves designing, implementing, and managing cloud solutions that provide value, performance, security, and reliability. The recommendations in this pillar help you to continuously improve and adapt workloads to meet the dynamic and ever-evolving needs in the cloud.\n\nThe operational excellence pillar is relevant to the following audiences:\n- Managers and leaders: A framework to establish and maintain operational excellence in the cloud and to ensure that cloud investments deliver value and support business objectives.\n- Cloud operations teams: Guidance to manage incidents and problems, plan capacity, optimize performance, and manage change.\n- Site reliability engineers (SREs): Best practices that help you to achieve high levels of service reliability, including monitoring, incident response, and automation.\n- Cloud architects and engineers: Operational requirements and best practices for the design and implementation phases, to help ensure that solutions are designed for operational efficiency and scalability.\n- DevOps teams: Guidance about automation, CI/CD pipelines, and change management, to help enable faster and more reliable software delivery.\n\nTo achieve operational excellence, you should embrace automation, orchestration, and data-driven insights. Automation helps to eliminate toil. It also streamlines and builds guardrails around repetitive tasks. Orchestration helps to coordinate complex processes. Data-driven insights enable evidence-based decision-making. By using these practices, you can optimize cloud operations, reduce costs, improve service availability, and enhance security.\n\nOperational excellence in the cloud goes beyond technical proficiency in cloud operations. It includes a cultural shift that encourages continuous learning and experimentation. Teams must be empowered to innovate, iterate, and adopt a growth mindset. A culture of operational excellence fosters a collaborative environment where individuals are encouraged to share ideas, challenge assumptions, and drive improvement.\n\nFor operational excellence principles and recommendations that are specific to AI and ML workloads, see AI and ML perspective: Operational excellence in the Well-Architected Framework."
+      }
+    },
+    {
+      "id": "sec-4.1",
+      "type": "Section",
+      "name": "Evaluate workloads using an agent skill",
+      "properties": {
+        "toc_number": "4.1",
+        "anchor_id": "pillar-operational-excellence--evaluate-workloads-using-an-agent-skill",
+        "summary": "Describes how to use the google-cloud-waf-operational-excellence agent skill to evaluate workloads against operational excellence recommendations.",
+        "full_text": "To enable AI agents to evaluate your cloud workloads against the principles and recommendations in this pillar, use the google-cloud-waf-operational-excellence skill, which is available in the Google Agent Skills repository in GitHub.\n\nTo install the skill, run the following command in your agent's client or terminal:\n\nnpx skills add google/skills --skill google-cloud-waf-operational-excellence\n\nWhen prompted, specify the AI agents for which you want to install the skill and set the installation scope (project or global).\n\nIf you've already installed the skill, you can update it to the latest version by running the following command:\n\nnpx skills update\n\nNote: If npx is not available in your environment, install Node.js, which includes npm and npx."
+      }
+    },
+    {
+      "id": "sec-4.2",
+      "type": "Section",
+      "name": "Core principles",
+      "properties": {
+        "toc_number": "4.2",
+        "anchor_id": "pillar-operational-excellence--core-principles",
+        "summary": "Outlines the core principles mapped to the recommendations in the operational excellence pillar.",
+        "full_text": "The recommendations in the operational excellence pillar of the Well-Architected Framework are mapped to the following core principles:\n- Ensure operational readiness and performance using CloudOps: Ensure that cloud solutions meet operational and performance requirements by defining service level objectives (SLOs) and by performing comprehensive monitoring, performance testing, and capacity planning.\n- Manage incidents and problems: Minimize the impact of cloud incidents and prevent recurrence through comprehensive observability, clear incident response procedures, thorough retrospectives, and preventive measures.\n- Manage and optimize cloud resources: Optimize and manage cloud resources through strategies like right-sizing, autoscaling, and by using effective cost monitoring tools.\n- Automate and manage change: Automate processes, streamline change management, and alleviate the burden of manual labor.\n- Continuously improve and innovate: Focus on ongoing enhancements and the introduction of new solutions to stay competitive."
+      }
+    },
+    {
+      "id": "sec-4.3",
+      "type": "Section",
+      "name": "Contributors",
+      "properties": {
+        "toc_number": "4.3",
+        "anchor_id": "pillar-operational-excellence--contributors",
+        "summary": "Lists the authors and contributors who created the operational excellence pillar content.",
+        "full_text": "Authors:\n- Alex Stepney | Lead Principal Architect\n- Ryan Cox | Principal Architect\n- Hadrian Knotz | Enterprise Architect\n\nOther contributors:\n- Daniel Lees | Cloud Security Architect\n- Filipe Gracio, PhD | Customer Engineer, AI/ML Specialist\n- Gary Harmson | Principal Architect\n- Jose Andrade | Customer Engineer, SRE Specialist\n- Kumar Dhanagopal | Cross-Product Solution Developer\n- Nicolas Pintaux | Customer Engineer, Application Modernization Specialist\n- Radhika Kanakam | Program Lead, Google Cloud Well-Architected Framework\n- Samantha He | Technical Writer\n- Zach Seils | Networking Specialist\n- Wade Holmes | Global Solutions Director"
+      }
+    },
+    {
+      "id": "sec-4.4",
+      "type": "Principle",
+      "name": "Ensure operational readiness and performance using CloudOps",
+      "properties": {
+        "toc_number": "4.4",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops",
+        "summary": "Focuses on operational readiness and performance through CloudOps practices, including SLOs, monitoring, performance testing, and capacity planning.",
+        "full_text": "This principle in the operational excellence pillar of the Google Cloud Well-Architected Framework helps you to ensure operational readiness and performance of your cloud workloads. It emphasizes establishing clear expectations and commitments for service performance, implementing robust monitoring and alerting, conducting performance testing, and proactively planning for capacity needs."
+      }
+    },
+    {
+      "id": "sec-4.4.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "4.4.1",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops--principle-overview",
+        "summary": "Overview of operational readiness and day-2 operations, known as CloudOps.",
+        "full_text": "Different organizations might interpret operational readiness differently. Operational readiness is how your organization prepares to successfully operate workloads on Google Cloud. Preparing to operate a complex, multilayered cloud workload requires careful planning for both go-live and day-2 operations. These operations are often called CloudOps."
+      }
+    },
+    {
+      "id": "sec-4.4.2",
+      "type": "Section",
+      "name": "Focus areas of operational readiness",
+      "properties": {
+        "toc_number": "4.4.2",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops--focus-areas-of-operational-readiness",
+        "summary": "Defines the four focus areas of operational readiness: Workforce, Processes, Tooling, and Governance.",
+        "full_text": "Operational readiness consists of four focus areas. Each focus area consists of a set of activities and components that are necessary to prepare to operate a complex application or environment in Google Cloud. The following table lists the components and activities of each focus area:\n\nNote: The recommendations in the operational excellence pillar of the Well-Architected Framework are relevant to one or more of these operational-readiness focus areas."
+      }
+    },
+    {
+      "id": "sec-4.4.3",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "4.4.3",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops--recommendations",
+        "summary": "Collection of recommendations to ensure operational readiness and performance using CloudOps.",
+        "full_text": "To ensure operational readiness and performance by using CloudOps, consider the recommendations in the following sections. Each recommendation in this document is relevant to one or more of the focus areas of operational readiness."
+      }
+    },
+    {
+      "id": "sec-4.4.3.1",
+      "type": "Recommendation",
+      "name": "Define SLOs and SLAs",
+      "properties": {
+        "toc_number": "4.4.3.1",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops--recommendations--define-slos-and-slas",
+        "summary": "Establishes service level objectives and agreements to measure and manage reliability targets.",
+        "full_text": "A core responsibility of the cloud operations team is to define service level objectives (SLOs) and service level agreements (SLAs) for all of the critical workloads. This recommendation is relevant to the governance focus area of operational readiness.\n\n- Define SLOs:\nSLOs must be specific, measurable, achievable, relevant, and time-bound (SMART), and they must reflect the level of service and performance that you want.\n- Specific: Clearly articulates the required level of service and performance.\n- Measurable: Quantifiable and trackable.\n- Achievable: Attainable within the limits of your organization's capabilities and resources.\n- Relevant: Aligned with business goals and priorities.\n- Time-bound: Has a defined timeframe for measurement and evaluation.\nFor example, an SLO for a web application might be \"99.9% availability\" or \"average response time less than 200 ms.\" Such SLOs clearly define the required level of service and performance for the web application, and the SLOs can be measured and tracked over time.\n\n- Define SLAs:\nSLAs outline the commitments to customers regarding service availability, performance, and support, including any penalties or remedies for noncompliance. SLAs must include specific details about the services that are provided, the level of service that can be expected, the responsibilities of both the service provider and the customer, and any penalties or remedies for noncompliance. SLAs serve as a contractual agreement between the two parties, ensuring that both have a clear understanding of the expectations and obligations that are associated with the cloud service.\n\n- Track SLOs:\nUse Cloud Monitoring and service level indicators (SLIs) to track SLOs. Monitoring provides comprehensive monitoring and observability capabilities that enable your organization to collect and analyze metrics that are related to the availability, performance, and latency of cloud-based applications and services. SLIs are specific metrics that you can use to measure and track SLOs over time. By utilizing these tools, you can effectively monitor and manage cloud services, and ensure that they meet the SLOs and SLAs.\n\nClearly defining, communicating, and tracking SLOs and SLAs for all of your critical cloud services helps to ensure reliability and performance of your deployed applications and services."
+      }
+    },
+    {
+      "id": "sec-4.4.3.2",
+      "type": "Recommendation",
+      "name": "Implement comprehensive observability",
+      "properties": {
+        "toc_number": "4.4.3.2",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops--recommendations--implement-comprehensive-observability",
+        "summary": "Recommends combining Google Cloud Observability tools and third-party solutions for real-time visibility into system health.",
+        "full_text": "To get real-time visibility into the health and performance of your cloud environment, we recommend that you use a combination of Google Cloud Observability tools and third-party solutions. This recommendation is relevant to the processes and tooling focus areas of operational readiness.\n\nImplementing a combination of observability solutions provides you with a comprehensive observability strategy that covers various aspects of your cloud infrastructure and applications. Google Cloud Observability is a unified platform for collecting, analyzing, and visualizing metrics, logs, and traces from various Google Cloud services, applications, and external sources. By using Monitoring, you can gain insights into resource utilization, performance characteristics, and overall health of your resources.\n\nTo ensure comprehensive monitoring, monitor important metrics that align with system health indicators such as CPU utilization, memory usage, network traffic, disk I/O, and application response times. You must also consider business-specific metrics. By tracking these metrics, you can identify potential bottlenecks, performance issues, and resource constraints. Additionally, you can set up alerts to notify relevant teams proactively about potential issues or anomalies.\n\nTo enhance your monitoring capabilities further, you can integrate third-party solutions with Google Cloud Observability. These solutions can provide additional functionality, such as advanced analytics, machine learning-powered anomaly detection, and incident management capabilities. This combination of Google Cloud Observability tools and third-party solutions lets you create a robust and customizable monitoring ecosystem that's tailored to your specific needs. By using this combination approach, you can proactively identify and address issues, optimize resource utilization, and ensure the overall reliability and availability of your cloud applications and services."
+      }
+    },
+    {
+      "id": "sec-4.4.3.3",
+      "type": "Recommendation",
+      "name": "Implement performance and load testing",
+      "properties": {
+        "toc_number": "4.4.3.3",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops--recommendations--implement-performance-and-load-testing",
+        "summary": "Emphasizes regular load and stress testing to ensure applications handle peak loads and maintain performance.",
+        "full_text": "Performing regular performance testing helps you to ensure that your cloud-based applications and infrastructure can handle peak loads and maintain optimal performance. Load testing simulates realistic traffic patterns. Stress testing pushes the system to its limits to identify potential bottlenecks and performance limitations. This recommendation is relevant to the processes and tooling focus areas of operational readiness.\n\n- Test performance : Use load testing services to simulate real-world traffic patterns and stress-test your applications. These tools provide valuable insights into how your system behaves under various load conditions, and can help you to identify areas that require optimization.\n- Optimize performance: Based on the results of performance testing, you can make decisions to optimize your cloud infrastructure and applications for optimal performance and scalability. This optimization might involve adjusting resource allocation, tuning configurations, or implementing caching mechanisms.\nFor example, if you find that your application is experiencing slowdowns during periods of high traffic, you might need to increase the number of virtual machines or containers that are allocated to the application. Alternatively, you might need to adjust the configuration of your web server or database to improve performance.\n\nBy regularly conducting performance testing and implementing the necessary optimizations, you can ensure that your cloud-based applications and infrastructure always run at peak performance, and deliver a seamless and responsive experience for your users. Doing so can help you to maintain a competitive advantage and build trust with your customers."
+      }
+    },
+    {
+      "id": "sec-4.4.3.4",
+      "type": "Recommendation",
+      "name": "Plan and manage capacity",
+      "properties": {
+        "toc_number": "4.4.3.4",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops--recommendations--plan-and-manage-capacity",
+        "summary": "Outlines strategies for quota management, capacity planning, future reservations, and autoscaling.",
+        "full_text": "To keep your cloud systems running and scaling in response to changes in demand, you need to actively plan and manage capacity for the cloud resources. This recommendation supports the processes and tooling focus areas of operational readiness.\n\n- Consider service limits and manage resource quotas: To plan capacity for your cloud resources, start with the hard limits (the fixed constraints) for the services that you plan to use.\n- Estimate the quota requirements for compute, storage, API limits and other resources that you need. Request suitable quota adjustments before you need the resources.\n- Load metrics from Cloud Monitoring into BigQuery, and use the metrics to identify traffic patterns and track the system load over time.\n- Forecast the demand for resources based on upcoming marketing campaigns, user signups, and feature rollouts. Also consider your current and planned SLA commitments.\n- Design for flexibility and efficiency: When you plan capacity for your cloud deployments, decouple application components from specific machine types. When you pin a workload to a single machine type, you can't take advantage of newer cloud hardware or changes in regional capacity.\n- For workloads that need specialized hardware, such as high-memory instances or GPUs, ensure that you can obtain resources when required. Use future reservations to get an assurance of capacity for critical machine types up to a year ahead.\n- For batch-processing or model-training workloads that can tolerate variable start times, schedule capacity dynamically by using Flex-start VMs. These VMs use Dynamic Workload Scheduler to queue requests and reduce compute costs.\n- Avoid reserving older machine families or resources for transient development environments.\n- Plan for resources in secondary regions so that you can fail over efficiently for disaster recovery (DR).\n- Implement automatic scaling: To dynamically adapt your cloud resources to real-time workload fluctuations, implement autoscaling policies. Autoscaling algorithms evaluate metrics such as CPU utilization, memory pressure, and queue depth. Based on the evaluation, resources are scaled out during peak traffic periods and scaled in during low-utilization windows, which helps to optimize the cost of your cloud resources.\n- Configure managed instance groups (MIGs) with mixed instance templates that combine current and newer generations of machine types.\n- Ensure that your MIG configurations include both instance flexibility (specifying multiple compatible machine types) and location flexibility (spreading targets across multiple zones in a region). Depending on the current capacity requirements, your system automatically provisions the next preferred machine type from your fallback list without dropping requests or limiting compute resources."
+      }
+    },
+    {
+      "id": "sec-4.4.3.5",
+      "type": "Recommendation",
+      "name": "Continuously monitor and optimize",
+      "properties": {
+        "toc_number": "4.4.3.5",
+        "anchor_id": "pillar-operational-excellence--operational-readiness-and-performance-using-cloudops--recommendations--continuously-monitor-and-optimize",
+        "summary": "Establishes continuous monitoring, log/trace analysis, and performance tuning techniques.",
+        "full_text": "To manage and optimize cloud workloads, you must establish a process for continuously monitoring and analyzing performance metrics. This recommendation is relevant to the processes and tooling focus areas of operational readiness.\n\n- Track and gather data:\nTo establish a process for continuous monitoring and analysis, you need to track, collect, and evaluate data that's related to various aspects of your cloud environment. By using this data, you can proactively identify areas for improvement, optimize resource utilization, and ensure that your cloud infrastructure consistently meets or exceeds your performance expectations.\n\n- Review logs and traces:\nLogs provide valuable insights into system events, errors, and warnings. Traces provide detailed information about the flow of requests through your application. By analyzing logs and traces, you can identify potential issues, identify the root causes of problems, and get a better understanding of how your applications behave under different conditions. Metrics like the round-trip time between services can help you to identify and understand bottlenecks that are in your workloads.\n\n- Tune for performance:\nUse performance-tuning techniques to significantly optimize application response times and overall efficiency. The following are examples of techniques that you can use:\n- Caching: Store frequently accessed data in memory to reduce the need for repeated database queries or API calls.\n- Database optimization: Use techniques like indexing and query optimization to improve the performance of database operations.\n- Code profiling: Identify areas of your code that consume excessive resources or cause performance issues."
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-operational-excellence",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-operational-excellence",
+      "properties": {
+        "summary": "An agent skill used by AI agents to evaluate cloud workloads against the operational excellence pillar recommendations.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-operational-excellence"
+      }
+    },
+    {
+      "id": "focus-workforce",
+      "type": "FocusArea",
+      "name": "Workforce",
+      "properties": {
+        "summary": "Focus area covering roles, responsibilities, skills, learning programs, team structure, and hiring."
+      }
+    },
+    {
+      "id": "focus-processes",
+      "type": "FocusArea",
+      "name": "Processes",
+      "properties": {
+        "summary": "Focus area covering observability, service disruption management, cloud delivery, and core cloud operations."
+      }
+    },
+    {
+      "id": "focus-tooling",
+      "type": "FocusArea",
+      "name": "Tooling",
+      "properties": {
+        "summary": "Focus area covering tools required to support CloudOps processes."
+      }
+    },
+    {
+      "id": "focus-governance",
+      "type": "FocusArea",
+      "name": "Governance",
+      "properties": {
+        "summary": "Focus area covering service levels, reporting, cloud financials, operating models, review boards, and compliance."
+      }
+    },
+    {
+      "id": "tbl-4.4.2-01",
+      "type": "Table",
+      "name": "Focus areas of operational readiness",
+      "properties": {
+        "anchor_id": "tbl-operational-readiness-focus-areas",
+        "summary": "Maps operational readiness focus areas to their corresponding activities and components.",
+        "headers": [
+          "Focus area of operational readiness",
+          "Activities and components"
+        ]
+      }
+    },
+    {
+      "id": "row-4.4.2-01-01",
+      "type": "TableRow",
+      "name": "Workforce Focus Area",
+      "properties": {
+        "row_index": 1,
+        "columns": {
+          "Focus area of operational readiness": "Workforce",
+          "Activities and components": "Defining clear roles and responsibilities for the teams that manage and operate the cloud resources. Ensuring that team members have appropriate skills. Developing a learning program. Establishing a clear team structure. Hiring the required talent."
+        },
+        "row_text": "The Workforce focus area includes defining roles and responsibilities, ensuring appropriate skills, developing learning programs, establishing team structure, and hiring required talent."
+      }
+    },
+    {
+      "id": "row-4.4.2-01-02",
+      "type": "TableRow",
+      "name": "Processes Focus Area",
+      "properties": {
+        "row_index": 2,
+        "columns": {
+          "Focus area of operational readiness": "Processes",
+          "Activities and components": "Observability. Managing service disruptions. Cloud delivery. Core cloud operations."
+        },
+        "row_text": "The Processes focus area includes observability, managing service disruptions, cloud delivery, and core cloud operations."
+      }
+    },
+    {
+      "id": "row-4.4.2-01-03",
+      "type": "TableRow",
+      "name": "Tooling Focus Area",
+      "properties": {
+        "row_index": 3,
+        "columns": {
+          "Focus area of operational readiness": "Tooling",
+          "Activities and components": "Tools that are required to support CloudOps processes."
+        },
+        "row_text": "The Tooling focus area consists of tools that are required to support CloudOps processes."
+      }
+    },
+    {
+      "id": "row-4.4.2-01-04",
+      "type": "TableRow",
+      "name": "Governance Focus Area",
+      "properties": {
+        "row_index": 4,
+        "columns": {
+          "Focus area of operational readiness": "Governance",
+          "Activities and components": "Service levels and reporting. Cloud financials. Cloud operating model. Architectural review and governance boards. Cloud architecture and compliance."
+        },
+        "row_text": "The Governance focus area includes service levels and reporting, cloud financials, cloud operating model, architectural review and governance boards, and cloud architecture and compliance."
+      }
+    },
+    {
+      "id": "metric-slo",
+      "type": "MetricOrFramework",
+      "name": "SLO",
+      "properties": {
+        "summary": "Service Level Objective defining specific, measurable, achievable, relevant, and time-bound reliability targets."
+      }
+    },
+    {
+      "id": "metric-sla",
+      "type": "MetricOrFramework",
+      "name": "SLA",
+      "properties": {
+        "summary": "Service Level Agreement outlining contractual commitments to customers regarding service availability and performance."
+      }
+    },
+    {
+      "id": "metric-sli",
+      "type": "MetricOrFramework",
+      "name": "SLI",
+      "properties": {
+        "summary": "Service Level Indicator used to measure and track SLOs over time."
+      }
+    },
+    {
+      "id": "prod-cloud-monitoring",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Monitoring",
+      "properties": {
+        "summary": "Google Cloud service for collecting, analyzing, and visualizing metrics, logs, and traces."
+      }
+    },
+    {
+      "id": "prod-bigquery",
+      "type": "GoogleCloudProduct",
+      "name": "BigQuery",
+      "properties": {
+        "summary": "Fully managed, enterprise data warehouse for analytics at scale."
+      }
+    },
+    {
+      "id": "persona-managers-and-leaders",
+      "type": "Persona",
+      "name": "Managers and leaders",
+      "properties": {
+        "summary": "Audience responsible for establishing operational excellence and ensuring cloud investments deliver business value."
+      }
+    },
+    {
+      "id": "persona-cloud-operations-teams",
+      "type": "Persona",
+      "name": "Cloud operations teams",
+      "properties": {
+        "summary": "Audience responsible for managing incidents, planning capacity, optimizing performance, and managing change."
+      }
+    },
+    {
+      "id": "persona-sre",
+      "type": "Persona",
+      "name": "Site reliability engineers (SREs)",
+      "properties": {
+        "summary": "Audience responsible for achieving high levels of service reliability, monitoring, incident response, and automation."
+      }
+    },
+    {
+      "id": "persona-cloud-architects-and-engineers",
+      "type": "Persona",
+      "name": "Cloud architects and engineers",
+      "properties": {
+        "summary": "Audience responsible for operational requirements and design phases ensuring operational efficiency and scalability."
+      }
+    },
+    {
+      "id": "persona-devops-teams",
+      "type": "Persona",
+      "name": "DevOps teams",
+      "properties": {
+        "summary": "Audience responsible for automation, CI/CD pipelines, and change management for faster software delivery."
+      }
+    },
+    {
+      "id": "sec-4.5",
+      "type": "Principle",
+      "name": "Manage incidents and problems",
+      "properties": {
+        "toc_number": "4.5",
+        "anchor_id": "pillar-operational-excellence--manage-incidents-and-problems",
+        "summary": "Provides recommendations to help you manage incidents and problems related to your cloud workloads.",
+        "full_text": "This principle in the operational excellence pillar of the Google Cloud Well-Architected Framework provides recommendations to help you manage incidents and problems related to your cloud workloads. It involves implementing comprehensive monitoring and observability, establishing clear incident response procedures, conducting thorough root cause analysis, and implementing preventive measures. Many of the topics that are discussed in this principle are covered in detail in the Reliability pillar."
+      }
+    },
+    {
+      "id": "sec-4.5.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "4.5.1",
+        "anchor_id": "pillar-operational-excellence--manage-incidents-and-problems--principle-overview",
+        "summary": "Overview of incident and problem management foundational elements.",
+        "full_text": "Incident management and problem management are important components of a functional operations environment. How you respond to, categorize, and solve incidents of differing severity can significantly affect your operations. You must also proactively and continuously make adjustments to optimize reliability and performance. An efficient process for incident and problem management relies on the following foundational elements:\n- Continuous monitoring: Identify and resolve issues quickly.\n- Automation: Streamline tasks and improve efficiency.\n- Orchestration: Coordinate and manage cloud resources effectively.\n- Data-driven insights: Optimize cloud operations and make informed decisions.\nThese elements help you to build a resilient cloud environment that can handle a wide range of challenges and disruptions. These elements can also help to reduce the risk of costly incidents and downtime, and they can help you to achieve greater business agility and success. These foundational elements are spread across the four focus areas of operational readiness: Workforce, Processes, Tooling, and Governance."
+      }
+    },
+    {
+      "id": "sec-4.5.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "4.5.2",
+        "anchor_id": "pillar-operational-excellence--manage-incidents-and-problems--recommendations",
+        "summary": "Recommendations for managing incidents and problems effectively.",
+        "full_text": "To manage incidents and problems effectively, consider the recommendations in the following sections. Each recommendation in this document is relevant to one or more of the focus areas of operational readiness."
+      }
+    },
+    {
+      "id": "sec-4.5.2.1",
+      "type": "Recommendation",
+      "name": "Establish clear incident response procedures",
+      "properties": {
+        "toc_number": "4.5.2.1",
+        "anchor_id": "pillar-operational-excellence--manage-incidents-and-problems--recommendations--establish-clear-incident-response-procedures",
+        "summary": "Establish roles, communication protocols, and runbooks for incident response.",
+        "full_text": "Clear roles and responsibilities are essential to ensure effective and coordinated response to incidents. Additionally, clear communication protocols and escalation paths help to ensure that information is shared promptly and effectively during an incident. This recommendation is relevant to these focus areas of operational readiness: workforce, processes, and tooling.\nTo establish incident response procedures, you need to define the roles and expectations of each team member, such as incident commanders, investigators, communicators, and technical experts. Establishing communication and escalation paths includes identifying important contacts, setting up communication channels, and defining the process for escalating incidents to higher levels of management when necessary. Regular training and preparation helps to ensure that teams are equipped with the knowledge and skills to respond to incidents effectively.\nBy documenting incident response procedures in a runbook or playbook, you can provide a standardized reference guide for teams to follow during an incident. The runbook must outline the steps to be taken at each stage of the incident response process, including communication, triage, investigation, and resolution. It must also include information about relevant tools and resources and contact information for important personnel. You must regularly review and update the runbook to ensure that it remains current and effective."
+      }
+    },
+    {
+      "id": "sec-4.5.2.2",
+      "type": "Recommendation",
+      "name": "Centralize incident management",
+      "properties": {
+        "toc_number": "4.5.2.2",
+        "anchor_id": "pillar-operational-excellence--manage-incidents-and-problems--recommendations--centralize-incident-management",
+        "summary": "Use a centralized incident management system for tracking, collaboration, and accountability.",
+        "full_text": "For effective tracking and management throughout the incident lifecycle, consider using a centralized incident management system. This recommendation is relevant to these focus areas of operational readiness: processes and tooling.\nA centralized incident management system provides the following advantages:\n- Improved visibility: By consolidating all incident-related data in a single location, you eliminate the need for teams to search in various channels or systems for context. This approach saves time and reduces confusion, and it gives stakeholders a comprehensive view of the incident, including its status, impact, and progress.\n- Better coordination and collaboration: A centralized system provides a unified platform for communication and task management. It promotes seamless collaboration between the different departments and functions that are involved in incident response. This approach ensures that everyone has access to up-to-date information and it reduces the risk of miscommunication and misalignment.\n- Enhanced accountability and ownership: A centralized incident management system enables your organization to allocate tasks to specific individuals or teams and it ensures that responsibilities are clearly defined and tracked. This approach promotes accountability and encourages proactive problem-solving because team members can easily monitor their progress and contributions.\nA centralized incident management system must offer robust features for incident tracking, task assignment, and communication management. These features let you customize workflows, set priorities, and integrate with other systems, such as monitoring tools and ticketing systems.\nBy implementing a centralized incident management system, you can optimize your organization's incident response processes, improve collaboration, and enhance visibility. Doing so leads to faster incident resolution times, reduced downtime, and improved customer satisfaction. It also helps foster a culture of continuous improvement because you can learn from past incidents and identify areas for improvement."
+      }
+    },
+    {
+      "id": "sec-4.5.2.3",
+      "type": "Recommendation",
+      "name": "Conduct thorough post-incident reviews",
+      "properties": {
+        "toc_number": "4.5.2.3",
+        "anchor_id": "pillar-operational-excellence--manage-incidents-and-problems--recommendations--conduct-thorough-post-incident-reviews",
+        "summary": "Conduct postmortems to identify root causes and foster a blameless culture.",
+        "full_text": "After an incident occurs, you must conduct a detailed post-incident review (PIR), which is also known as a postmortem, to identify the root cause, contributing factors, and lessons learned. This thorough review helps you to prevent similar incidents in the future. This recommendation is relevant to these focus areas of operational readiness: processes and governance.\nThe PIR process must involve a multidisciplinary team that has expertise in various aspects of the incident. The team must gather all of the relevant information through interviews, documentation review, and site inspections. A timeline of events must be created to establish the sequence of actions that led up to the incident.\nAfter the team gathers the required information, they must conduct a root cause analysis to determine the factors that led to the incident. This analysis must identify both the immediate cause and the systemic issues that contributed to the incident.\nAlong with identifying the root cause, the PIR team must identify any other contributing factors that might have caused the incident. These factors could include human error, equipment failure, or organizational factors like communication breakdowns and lack of training.\nThe PIR report must document the findings of the investigation, including the timeline of events, root cause analysis, and recommended actions. The report is a valuable resource for implementing corrective actions and preventing recurrence. The report must be shared with all of the relevant stakeholders and it must be used to develop safety training and procedures.\nTo ensure a successful PIR process, your organization must foster a blameless culture that focuses on learning and improvement rather than assigning blame. This culture encourages individuals to report incidents without fear of retribution, and it lets you address systemic issues and make meaningful improvements.\nBy conducting thorough PIRs and implementing corrective measures based on the findings, you can significantly reduce the risk of similar incidents occurring in the future. This proactive approach to incident investigation and prevention helps to create a safer and more efficient work environment for everyone involved."
+      }
+    },
+    {
+      "id": "sec-4.5.2.4",
+      "type": "Recommendation",
+      "name": "Maintain a knowledge base",
+      "properties": {
+        "toc_number": "4.5.2.4",
+        "anchor_id": "pillar-operational-excellence--manage-incidents-and-problems--recommendations--maintain-a-knowledge-base",
+        "summary": "Maintain a centralized knowledge base of known issues and solutions using collaboration tools.",
+        "full_text": "A knowledge base of known issues, solutions, and troubleshooting guides is essential for incident management and resolution. Team members can use the knowledge base to quickly identify and address common problems. Implementing a knowledge base helps to reduce the need for escalation and it improves overall efficiency. This recommendation is relevant to these focus areas of operational readiness: workforce and processes.\nA primary benefit of a knowledge base is that it lets teams learn from past experiences and avoid repeating mistakes. By capturing and sharing solutions to known issues, teams can build a collective understanding of how to resolve common problems and best practices for incident management. Use of a knowledge base saves time and effort, and helps to standardize processes and ensure consistency in incident resolution.\nAlong with helping to improve incident resolution times, a knowledge base promotes knowledge sharing and collaboration across teams. With a central repository of information, teams can easily access and contribute to the knowledge base, which promotes a culture of continuous learning and improvement. This culture encourages teams to share their expertise and experiences, leading to a more comprehensive and valuable knowledge base.\nTo create and manage a knowledge base effectively, use appropriate tools and technologies. Collaboration platforms like Google Workspace are well-suited for this purpose because they let you easily create, edit, and share documents collaboratively. These tools also support version control and change tracking, which ensures that the knowledge base remains up-to-date and accurate.\nMake the knowledge base easily accessible to all relevant teams. You can achieve this by integrating the knowledge base with existing incident management systems or by providing a dedicated portal or intranet site. A knowledge base that's readily available lets teams quickly access the information that they need to resolve incidents efficiently. This availability helps to reduce downtime and minimize the impact on business operations.\nRegularly review and update the knowledge base to ensure that it remains relevant and useful. Monitor incident reports, identify common issues and trends, and incorporate new solutions and troubleshooting guides into the knowledge base. An up-to-date knowledge base helps your teams resolve incidents faster and more effectively."
+      }
+    },
+    {
+      "id": "sec-4.5.2.5",
+      "type": "Recommendation",
+      "name": "Automate incident response",
+      "properties": {
+        "toc_number": "4.5.2.5",
+        "anchor_id": "pillar-operational-excellence--manage-incidents-and-problems--recommendations--automate-incident-response",
+        "summary": "Automate incident detection and remediation using Google Cloud serverless and functions.",
+        "full_text": "Automation helps to streamline your incident response and remediation processes. It lets you address security breaches and system failures promptly and efficiently. By using Google Cloud products like Cloud Run functions or Cloud Run, you can automate various tasks that are typically manual and time-consuming. This recommendation is relevant to these focus areas of operational readiness: processes and tooling.\nAutomated incident response provides the following benefits:\n- Reduction in incident detection and resolution times: Automated tools can continuously monitor systems and applications, detect suspicious or anomalous activities in real time, and notify stakeholders or respond without intervention. This automation lets you identify potential threats or issues before they escalate into major incidents. When an incident is detected, automated tools can trigger predefined remediation actions, such as isolating affected systems, quarantining malicious files, or rolling back changes to restore the system to a known good state.\n- Reduced burden on security and operations teams: Automated incident response lets the security and operations teams focus on more strategic tasks. By automating routine and repetitive tasks, such as collecting diagnostic information or triggering alerts, your organization can free up personnel to handle more complex and critical incidents. This automation can lead to improved overall incident response effectiveness and efficiency.\n- Enhanced consistency and accuracy of the remediation process: Automated tools can ensure that remediation actions are applied uniformly across all affected systems, minimizing the risk of human error or inconsistency. This standardization of the remediation process helps to minimize the impact of incidents on users and the business."
+      }
+    },
+    {
+      "id": "sec-4.6",
+      "type": "Principle",
+      "name": "Manage and optimize cloud resources",
+      "properties": {
+        "toc_number": "4.6",
+        "anchor_id": "pillar-operational-excellence--manage-and-optimize-cloud-resources",
+        "summary": "Provides recommendations to help you manage and optimize cloud resources used by workloads.",
+        "full_text": "This principle in the operational excellence pillar of the Google Cloud Well-Architected Framework provides recommendations to help you manage and optimize the resources that are used by your cloud workloads. It involves right-sizing resources based on actual usage and demand, using autoscaling for dynamic resource allocation, implementing cost optimization strategies, and regularly reviewing resource utilization and costs. Many of the topics that are discussed in this principle are covered in detail in the Cost optimization pillar."
+      }
+    },
+    {
+      "id": "sec-4.6.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "4.6.1",
+        "anchor_id": "pillar-operational-excellence--manage-and-optimize-cloud-resources--principle-overview",
+        "summary": "Overview of efficiency, performance, and scalability goals in resource optimization.",
+        "full_text": "Cloud resource management and optimization play a vital role in optimizing cloud spending, resource usage, and infrastructure efficiency. It includes various strategies and best practices aimed at maximizing the value and return from your cloud spending.\nThis pillar's focus on optimization extends beyond cost reduction. It emphasizes the following goals:\n- Efficiency: Using automation and data analytics to achieve peak performance and cost savings.\n- Performance: Scaling resources effortlessly to meet fluctuating demands and deliver optimal results.\n- Scalability: Adapting infrastructure and processes to accommodate rapid growth and diverse workloads.\nBy focusing on these goals, you achieve a balance between cost and functionality. You can make informed decisions regarding resource provisioning, scaling, and migration. Additionally, you gain valuable insights into resource consumption patterns, which lets you proactively identify and address potential issues before they escalate."
+      }
+    },
+    {
+      "id": "sec-4.6.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "4.6.2",
+        "anchor_id": "pillar-operational-excellence--manage-and-optimize-cloud-resources--recommendations",
+        "summary": "Recommendations for managing and optimizing cloud resources.",
+        "full_text": "To manage and optimize resources, consider the recommendations in the following sections. Each recommendation in this document is relevant to one or more of the focus areas of operational readiness."
+      }
+    },
+    {
+      "id": "sec-4.6.2.1",
+      "type": "Recommendation",
+      "name": "Right-size resources",
+      "properties": {
+        "toc_number": "4.6.2.1",
+        "anchor_id": "pillar-operational-excellence--manage-and-optimize-cloud-resources--recommendations--right-size-resources",
+        "summary": "Continuously monitor and right-size resources using Cloud Monitoring and Recommender.",
+        "full_text": "Continuously monitoring resource utilization and adjusting resource allocation to match actual demand are essential for efficient cloud resource management. Over-provisioning resources can lead to unnecessary costs, and under-provisioning can cause performance bottlenecks that affect application performance and user experience. To achieve an optimal balance, you must adopt a proactive approach to right-sizing cloud resources. This recommendation is relevant to the governance focus area of operational readiness.\nCloud Monitoring and Recommender can help you to identify opportunities for right-sizing. Monitoring provides real-time visibility into resource utilization metrics. This visibility lets you track resource usage patterns and identify potential inefficiencies. Recommender analyzes resource utilization data to make intelligent recommendations for optimizing resource allocation. By using these tools, you can gain insights into resource usage and make informed decisions about right-sizing the resources.\nIn addition to Monitoring and Recommender, consider using custom metrics to trigger automated right-sizing actions. Custom metrics let you track specific resource utilization metrics that are relevant to your applications and workloads. You can also configure alerts to notify administrators when predefined thresholds are met. The administrators can then take necessary actions to adjust resource allocation. This proactive approach ensures that resources are scaled in a timely manner, which helps to optimize cloud costs and prevent performance issues."
+      }
+    },
+    {
+      "id": "sec-4.6.2.2",
+      "type": "Recommendation",
+      "name": "Use autoscaling",
+      "properties": {
+        "toc_number": "4.6.2.2",
+        "anchor_id": "pillar-operational-excellence--manage-and-optimize-cloud-resources--recommendations--use-autoscaling",
+        "summary": "Dynamically adjust compute capacity using MIGs, GKE autoscaling, and Cloud Run.",
+        "full_text": "Autoscaling compute and other resources helps to ensure optimal performance and cost efficiency of your cloud-based applications. Autoscaling lets you dynamically adjust the capacity of your resources based on workload fluctuations, so that you have the resources that you need when you need them and you can avoid over-provisioning and unnecessary costs. This recommendation is relevant to the processes focus area of operational readiness.\nTo meet the diverse needs of different applications and workloads, Google Cloud offers various autoscaling options, including the following:\n- Compute Engine managed instance groups (MIGs) are groups of VMs that are managed and scaled as a single entity. With MIGs, you can define autoscaling policies that specify the minimum and maximum number of VMs to maintain in the group, and the conditions that trigger autoscaling. For example, you can configure a policy to add VMs in a MIG when the CPU utilization reaches a certain threshold and to remove VMs when the utilization drops below a different threshold.\n- Google Kubernetes Engine (GKE) autoscaling dynamically adjusts your cluster resources to match your application's needs. It offers the following tools:\n- Cluster Autoscaler adds or removes nodes based on Pod resource demands.\n- Horizontal Pod Autoscaler changes the number of Pod replicas based on CPU, memory, or custom metrics.\n- Vertical Pod Autoscaler fine-tunes Pod resource requests and limits based on usage patterns.\n- Node Auto-Provisioning automatically creates optimized node pools for your workloads.\nThese tools work together to optimize resource utilization, ensure application performance, and simplify cluster management.\n- Cloud Run is a serverless platform that lets you run code without having to manage infrastructure. Cloud Run offers built-in autoscaling, which automatically adjusts the number of instances based on the incoming traffic. When the volume of traffic increases, Cloud Run scales up the number of instances to handle the load. When traffic decreases, Cloud Run scales down the number of instances to reduce costs.\nBy using these autoscaling options, you can ensure that your cloud-based applications have the resources that they need to handle varying workloads, while avoiding overprovisioning and unnecessary costs. Using autoscaling can lead to improved performance, cost savings, and more efficient use of cloud resources."
+      }
+    },
+    {
+      "id": "sec-4.6.2.3",
+      "type": "Recommendation",
+      "name": "Leverage cost optimization strategies",
+      "properties": {
+        "toc_number": "4.6.2.3",
+        "anchor_id": "pillar-operational-excellence--manage-and-optimize-cloud-resources--recommendations--leverage-cost-optimization-strategies",
+        "summary": "Use CUDs, sustained use discounts, Spot VMs, and Cost Management tools.",
+        "full_text": "Optimizing cloud spending helps you to effectively manage your organization's IT budgets. This recommendation is relevant to the governance focus area of operational readiness.\nGoogle Cloud offers several tools and techniques to help you optimize cloud costs. By using these tools and techniques, you can get the best value from your cloud spending. These tools and techniques help you to identify areas where costs can be reduced, such as identifying underutilized resources or recommending more cost-effective instance types. Google Cloud options to help optimize cloud costs include the following:\n- Committed use discounts (CUDs) are discounts for committing to a certain level of usage over a period of time.\n- Sustained use discounts in Compute Engine provide discounts for consistent usage of a service.\n- Spot VMs provide access to unused VM capacity at a lower cost compared to regular VMs.\nPricing models might change over time, and new features might be introduced that offer better performance or lower cost compared to existing options. Therefore, you should regularly review pricing models and consider alternative features. By staying informed about the latest pricing models and features, you can make informed decisions about your cloud architecture to minimize costs.\nGoogle Cloud's Cost Management tools, such as budgets and alerts, provide valuable insights into cloud spending. Budgets and alerts let users set budgets and receive alerts when the budgets are exceeded. These tools help users track their cloud spending and identify areas where costs can be reduced."
+      }
+    },
+    {
+      "id": "sec-4.6.2.4",
+      "type": "Recommendation",
+      "name": "Track resource usage and costs",
+      "properties": {
+        "toc_number": "4.6.2.4",
+        "anchor_id": "pillar-operational-excellence--manage-and-optimize-cloud-resources--recommendations--track-resource-usage-and-costs",
+        "summary": "Use tagging, labeling, Cloud Billing, and custom dashboards to track usage and costs.",
+        "full_text": "You can use tagging and labeling to track resource usage and costs. By assigning tags and labels to your cloud resources like projects, departments, or other relevant dimensions, you can categorize and organize the resources. This lets you monitor and analyze spending patterns for specific resources and identify areas of high usage or potential cost savings. This recommendation is relevant to these focus areas of operational readiness: governance and tooling.\nTools like Cloud Billing and Cost Management help you to get a comprehensive understanding of your spending patterns. These tools provide detailed insights into your cloud usage and they let you identify trends, forecast costs, and make informed decisions. By analyzing historical data and current spending patterns, you can identify the focus areas for your cost-optimization efforts.\nCustom dashboards and reports help you to visualize cost data and gain deeper insights into spending trends. By customizing dashboards with relevant metrics and dimensions, you can monitor key performance indicators (KPIs) and track progress towards your cost optimization goals. Reports offer deeper analyses of cost data. Reports let you filter the data by specific time periods or resource types to understand the underlying factors that contribute to your cloud spending.\nRegularly review and update your tags, labels, and cost analysis tools to ensure that you have the most up-to-date information on your cloud usage and costs. By staying informed and conducting cost postmortems or proactive cost reviews, you can promptly identify any unexpected increases in spending. Doing so lets you make proactive decisions to optimize cloud resources and control costs."
+      }
+    },
+    {
+      "id": "sec-4.6.2.5",
+      "type": "Recommendation",
+      "name": "Establish cost allocation and budgeting",
+      "properties": {
+        "toc_number": "4.6.2.5",
+        "anchor_id": "pillar-operational-excellence--manage-and-optimize-cloud-resources--recommendations--establish-cost-allocation-and-budgeting",
+        "summary": "Establish chargeback mechanisms and Cloud Billing budgets to ensure financial control.",
+        "full_text": "Accountability and transparency in cloud cost management are crucial for optimizing resource utilization and ensuring financial control. This recommendation is relevant to the governance focus area of operational readiness.\nTo ensure accountability and transparency, you need to have clear mechanisms for cost allocation and chargeback. By allocating costs to specific teams, projects, or individuals, your organization can ensure that each of these entities is responsible for its cloud usage. This practice fosters a sense of ownership and encourages responsible resource management. Additionally, chargeback mechanisms enable your organization to recover cloud costs from internal customers, align incentives with performance, and promote fiscal discipline.\nEstablishing budgets for different teams or projects is another essential aspect of cloud cost management. Budgets enable your organization to define spending limits and track actual expenses against those limits. This approach lets you make proactive decisions to prevent uncontrolled spending. By setting realistic and achievable budgets, you can ensure that cloud resources are used efficiently and aligned with business objectives. Regular monitoring of actual spending against budgets helps you to identify variances and address potential overruns promptly.\nTo monitor budgets, you can use tools like Cloud Billing budgets and alerts. These tools provide real-time insights into cloud spending and they notify stakeholders of potential overruns. By using these capabilities, you can track cloud costs and take corrective actions before significant deviations occur. This proactive approach helps to prevent financial surprises and ensures that cloud resources are used responsibly."
+      }
+    },
+    {
+      "id": "prod-cloud-run-functions",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Run functions",
+      "properties": {
+        "summary": "Serverless execution environment for building and connecting cloud services."
+      }
+    },
+    {
+      "id": "prod-cloud-run",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Run",
+      "properties": {
+        "summary": "Managed compute platform that enables you to run stateless containers."
+      }
+    },
+    {
+      "id": "prod-google-workspace",
+      "type": "GoogleCloudProduct",
+      "name": "Google Workspace",
+      "properties": {
+        "summary": "Collaboration and productivity apps including docs, drive, and meeting tools."
+      }
+    },
+    {
+      "id": "prod-recommender",
+      "type": "GoogleCloudProduct",
+      "name": "Recommender",
+      "properties": {
+        "summary": "Analyzes resource utilization data to make intelligent recommendations for optimization."
+      }
+    },
+    {
+      "id": "prod-compute-engine",
+      "type": "GoogleCloudProduct",
+      "name": "Compute Engine",
+      "properties": {
+        "summary": "Secure and customizable compute service that lets you create and run virtual machines."
+      }
+    },
+    {
+      "id": "prod-gke",
+      "type": "GoogleCloudProduct",
+      "name": "Google Kubernetes Engine",
+      "properties": {
+        "summary": "Managed Kubernetes service for running containerized applications."
+      }
+    },
+    {
+      "id": "prod-cloud-billing",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Billing",
+      "properties": {
+        "summary": "Provides billing reports, budgeting tools, and cost management insights."
+      }
+    },
+    {
+      "id": "sec-4.7",
+      "type": "Principle",
+      "name": "Automate and manage change",
+      "properties": {
+        "toc_number": "4.7",
+        "anchor_id": "pillar-operational-excellence--automate-and-manage-change",
+        "summary": "Provides recommendations to help automate and manage change for cloud workloads through IaC, standard operating procedures, structured change management, and automation.",
+        "full_text": "This principle in the operational excellence pillar of the Google Cloud Well-Architected Framework provides recommendations to help you automate and manage change for your cloud workloads. It involves implementing infrastructure as code (IaC), establishing standard operating procedures, implementing a structured change management process, and using automation and orchestration."
+      }
+    },
+    {
+      "id": "sec-4.7.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "4.7.1",
+        "anchor_id": "pillar-operational-excellence--automate-and-manage-change--principle-overview",
+        "summary": "Outlines foundational elements of change management and automation, including change governance, risk assessment, testing and validation, and controlled deployment.",
+        "full_text": "Change management and automation play a crucial role in ensuring smooth and controlled transitions within cloud environments. For effective change management, you need to use strategies and best practices that minimize disruptions and ensure that changes are integrated seamlessly with existing systems.\n\nEffective change management and automation include the following foundational elements:\n- Change governance: Establish clear policies and procedures for change management, including approval processes and communication plans.\n- Risk assessment: Identify potential risks associated with changes and mitigate them through risk management techniques.\n- Testing and validation: Thoroughly test changes to ensure that they meet functional and performance requirements and mitigate potential regressions.\n- Controlled deployment: Implement changes in a controlled manner, ensuring that users are seamlessly transitioned to the new environment, with mechanisms to seamlessly roll back if needed.\n\nThese foundational elements help to minimize the impact of changes and ensure that changes have a positive effect on business operations. These elements are represented by the processes, tooling, and governance focus areas of operational readiness."
+      }
+    },
+    {
+      "id": "sec-4.7.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "4.7.2",
+        "anchor_id": "pillar-operational-excellence--automate-and-manage-change--recommendations",
+        "summary": "Recommendation group covering IaC, version control, CI/CD pipelines, configuration management tools, and automated testing.",
+        "full_text": "To automate and manage change, consider the recommendations in the following sections. Each recommendation in this document is relevant to one or more of the focus areas of operational readiness."
+      }
+    },
+    {
+      "id": "sec-4.7.2.1",
+      "type": "Recommendation",
+      "name": "Adopt IaC",
+      "properties": {
+        "toc_number": "4.7.2.1",
+        "anchor_id": "pillar-operational-excellence--automate-and-manage-change--recommendations--adopt-iac",
+        "summary": "Recommends defining and managing cloud infrastructure declaratively using tools like Terraform for consistency and repeatability.",
+        "full_text": "Infrastructure as code (IaC) is a transformative approach for managing cloud infrastructure. You can define and manage cloud infrastructure declaratively by using tools like Terraform. IaC helps you achieve consistency, repeatability, and simplified change management. It also enables faster and more reliable deployments. This recommendation is relevant to these focus areas of operational readiness: processes and tooling.\n\nThe following are the main benefits of adopting the IaC approach for your cloud deployments:\n- Human-readable resource configurations: With the IaC approach, you can declare your cloud infrastructure resources in a human-readable format, like JSON or YAML. Infrastructure administrators and operators can easily understand and modify the infrastructure and collaborate with others.\n- Consistency and repeatability: IaC enables consistency and repeatability in your infrastructure deployments. You can ensure that your infrastructure is provisioned and configured the same way every time, regardless of who is performing the deployment. This approach helps to reduce errors and ensures that your infrastructure is always in a known state.\n- Accountability and simplified troubleshooting: The IaC approach helps to improve accountability and makes it easier to troubleshoot issues. By storing your IaC code in a version control system, you can track changes, and identify when changes were made and by whom. If necessary, you can easily roll back to previous versions."
+      }
+    },
+    {
+      "id": "sec-4.7.2.2",
+      "type": "Recommendation",
+      "name": "Implement version control",
+      "properties": {
+        "toc_number": "4.7.2.2",
+        "anchor_id": "pillar-operational-excellence--automate-and-manage-change--recommendations--implement-version-control",
+        "summary": "Recommends using a version control system like Git to track changes to IaC code and configurations for risk mitigation and collaboration.",
+        "full_text": "A version control system like Git is a key component of the IaC process. It provides robust change management and risk mitigation capabilities, which is why it's widely adopted, either through in-house development or SaaS solutions. This recommendation is relevant to these focus areas of operational readiness: governance and tooling.\n\nBy tracking changes to IaC code and configurations, version control provides visibility into the evolution of the code, making it easier to understand the impact of changes and identify potential issues. This enhanced visibility fosters collaboration among team members who work on the same IaC project.\n\nMost version control systems let you easily roll back changes if needed. This capability helps to mitigate the risk of unintended consequences or errors. By using tools like Git in your IaC workflow, you can significantly improve change management processes, foster collaboration, and mitigate risks, which leads to a more efficient and reliable IaC implementation."
+      }
+    },
+    {
+      "id": "sec-4.7.2.3",
+      "type": "Recommendation",
+      "name": "Build CI/CD pipelines",
+      "properties": {
+        "toc_number": "4.7.2.3",
+        "anchor_id": "pillar-operational-excellence--automate-and-manage-change--recommendations--build-ci-cd-pipelines",
+        "summary": "Recommends using CI/CD pipelines to streamline building, testing, and deployment stages using tools like Cloud Build and Cloud Deploy.",
+        "full_text": "Continuous integration and continuous delivery (CI/CD) pipelines streamline the process of developing and deploying cloud applications. CI/CD pipelines automate the building, testing, and deployment stages, which enables faster and more frequent releases with improved quality control. This recommendation is relevant to the tooling focus area of operational readiness.\n\nCI/CD pipelines ensure that code changes are continuously integrated into a central repository, typically a version control system like Git. Continuous integration facilitates early detection and resolution of issues, and it reduces the likelihood of bugs or compatibility problems.\n\nTo create and manage CI/CD pipelines for cloud applications, you can use tools like Cloud Build and Cloud Deploy.\n- Cloud Build is a fully managed build service that lets developers define and execute build steps in a declarative manner. It integrates seamlessly with popular source-code management platforms and it can be triggered by events like code pushes and pull requests.\n- Cloud Deploy is a serverless deployment service that automates the process of deploying applications to various environments, such as testing, staging, and production. It provides features like blue-green deployments, traffic splitting, and rollback capabilities, making it easier to manage and monitor application deployments.\n\nIntegrating CI/CD pipelines with version control systems and testing frameworks helps to ensure the quality and reliability of your cloud applications. By running automated tests as part of the CI/CD process, development teams can quickly identify and fix any issues before the code is deployed to the production environment. This integration helps to improve the overall stability and performance of your cloud applications."
+      }
+    },
+    {
+      "id": "sec-4.7.2.4",
+      "type": "Recommendation",
+      "name": "Use configuration management tools",
+      "properties": {
+        "toc_number": "4.7.2.4",
+        "anchor_id": "pillar-operational-excellence--automate-and-manage-change--recommendations--use-configuration-management-tools",
+        "summary": "Recommends automating configuration and management of cloud resources using tools like Puppet, Chef, Ansible, and VM Manager.",
+        "full_text": "Tools like Puppet, Chef, Ansible, and VM Manager help you to automate the configuration and management of cloud resources. Using these tools, you can ensure resource consistency and compliance across your cloud environments. This recommendation is relevant to the tooling focus area of operational readiness.\n\nAutomating the configuration and management of cloud resources provides the following benefits:\n- Significant reduction in the risk of manual errors: When manual processes are involved, there is a higher likelihood of mistakes due to human error. Configuration management tools reduce this risk by automating processes, so that configurations are applied consistently and accurately across all cloud resources. This automation can lead to improved reliability and stability of the cloud environment.\n- Improvement in operational efficiency: By automating repetitive tasks, your organization can free up IT staff to focus on more strategic initiatives. This automation can lead to increased productivity and cost savings and improved responsiveness to changing business needs.\n- Simplified management of complex cloud infrastructure: As cloud environments grow in size and complexity, managing the resources can become increasingly difficult. Configuration management tools provide a centralized platform for managing cloud resources. The tools make it easier to track configurations, identify issues, and implement changes. Using these tools can lead to improved visibility, control, and security of your cloud environment."
+      }
+    },
+    {
+      "id": "sec-4.7.2.5",
+      "type": "Recommendation",
+      "name": "Automate testing",
+      "properties": {
+        "toc_number": "4.7.2.5",
+        "anchor_id": "pillar-operational-excellence--automate-and-manage-change--recommendations--automate-testing",
+        "summary": "Recommends integrating automated unit, integration, and end-to-end testing into CI/CD pipelines to ensure application quality and reliability.",
+        "full_text": "Integrating automated testing into your CI/CD pipelines helps to ensure the quality and reliability of your cloud applications. By validating changes before deployment, you can significantly reduce the risk of errors and regressions, which leads to a more stable and robust software system. This recommendation is relevant to these focus areas of operational readiness: processes and tooling.\n\nThe following are the main benefits of incorporating automated testing into your CI/CD pipelines:\n- Early detection of bugs and defects: Automated testing helps to detect bugs and defects early in the development process, before they can cause major problems in production. This capability saves time and resources by preventing the need for costly rework and bug fixes at later stages in the development process.\n- High quality and standards-based code: Automated testing can help improve the overall quality of your code by ensuring that the code meets certain standards and best practices. This capability leads to more maintainable and reliable applications that are less prone to errors.\n\nYou can use various types of testing techniques in CI/CD pipelines. Each test type serves a specific purpose.\n- Unit testing focuses on testing individual units of code, such as functions or methods, to ensure that they work as expected.\n- Integration testing tests the interactions between different components or modules of your application to verify that they work properly together.\n- End-to-end testing is often used along with unit and integration testing. End-to-end testing simulates real-world scenarios to test the application as a whole, and helps to ensure that the application meets the requirements of your end users.\n\nTo effectively integrate automated testing into your CI/CD pipelines, you must choose appropriate testing tools and frameworks. There are many different options, each with its own strengths and weaknesses. You must also establish a clear testing strategy that outlines the types of tests to be performed, the frequency of testing, and the criteria for passing or failing a test. By following these recommendations, you can ensure that your automated testing process is efficient and effective. Such a process provides valuable insights into the quality and reliability of your cloud applications."
+      }
+    },
+    {
+      "id": "sec-4.8",
+      "type": "Principle",
+      "name": "Continuously improve and innovate",
+      "properties": {
+        "toc_number": "4.8",
+        "anchor_id": "pillar-operational-excellence--continuously-improve-and-innovate",
+        "summary": "Provides recommendations to help continuously optimize cloud operations and drive innovation through learning, experimentation, and adaptation.",
+        "full_text": "This principle in the operational excellence pillar of the Google Cloud Well-Architected Framework provides recommendations to help you continuously optimize cloud operations and drive innovation."
+      }
+    },
+    {
+      "id": "sec-4.8.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "4.8.1",
+        "anchor_id": "pillar-operational-excellence--continuously-improve-and-innovate--principle-overview",
+        "summary": "Explains how continuous improvement and innovation help accelerate innovation, reduce costs, enhance agility, and improve decision-making.",
+        "full_text": "To continuously improve and innovate in the cloud, you need to focus on continuous learning, experimentation, and adaptation. This helps you to explore new technologies and optimize existing processes and it promotes a culture of excellence that enables your organization to achieve and maintain industry leadership.\n\nThrough continuous improvement and innovation, you can achieve the following goals:\n- Accelerate innovation: Explore new technologies and services to enhance capabilities and drive differentiation.\n- Reduce costs: Identify and eliminate inefficiencies through process-improvement initiatives.\n- Enhance agility: Adapt rapidly to changing market demands and customer needs.\n- Improve decision making: Gain valuable insights from data and analytics to make data-driven decisions.\n\nOrganizations that embrace the continuous improvement and innovation principle can unlock the full potential of the cloud environment and achieve sustainable growth. This principle maps primarily to the Workforce focus area of operational readiness. A culture of innovation lets teams experiment with new tools and technologies to expand capabilities and reduce costs."
+      }
+    },
+    {
+      "id": "sec-4.8.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "4.8.2",
+        "anchor_id": "pillar-operational-excellence--continuously-improve-and-innovate--recommendations",
+        "summary": "Recommendation group covering learning culture, retrospectives, staying up-to-date with technologies, gathering feedback, and tracking progress.",
+        "full_text": "To continuously improve and innovate your cloud workloads, consider the recommendations in the following sections. Each recommendation in this document is relevant to one or more of the focus areas of operational readiness."
+      }
+    },
+    {
+      "id": "sec-4.8.2.1",
+      "type": "Recommendation",
+      "name": "Foster a culture of learning",
+      "properties": {
+        "toc_number": "4.8.2.1",
+        "anchor_id": "pillar-operational-excellence--continuously-improve-and-innovate--recommendations--foster-a-culture-of-learning",
+        "summary": "Recommends encouraging experimentation, knowledge sharing, and a blameless culture where failures are viewed as growth opportunities.",
+        "full_text": "Encourage teams to experiment, share knowledge, and learn continuously. Adopt a blameless culture where failures are viewed as opportunities for growth and improvement. This recommendation is relevant to the workforce focus area of operational readiness.\n\nWhen you foster a culture of learning, teams can learn from mistakes and iterate quickly. This approach encourages team members to take risks, experiment with new ideas, and expand the boundaries of their work. It also creates a psychologically safe environment where individuals feel comfortable sharing failures and learning from them. Sharing in this way leads to a more open and collaborative environment.\n\nTo facilitate knowledge sharing and continuous learning, create opportunities for teams to share knowledge and learn from each other. You can do this through informal and formal learning sessions and conferences.\n\nBy fostering a culture of experimentation, knowledge sharing, and continuous learning, you can create an environment where teams are empowered to take risks, innovate, and grow. This environment can lead to increased productivity, improved problem-solving, and a more engaged and motivated workforce. Further, by promoting a blameless culture, you can create a safe space for employees to learn from mistakes and contribute to the collective knowledge of the team. This culture ultimately leads to a more resilient and adaptable workforce that is better equipped to handle challenges and drive success in the long run."
+      }
+    },
+    {
+      "id": "sec-4.8.2.2",
+      "type": "Recommendation",
+      "name": "Conduct regular retrospectives",
+      "properties": {
+        "toc_number": "4.8.2.2",
+        "anchor_id": "pillar-operational-excellence--continuously-improve-and-innovate--recommendations--conduct-regular-retrospectives",
+        "summary": "Recommends using structured retrospectives like Start-Stop-Continue to reflect on experiences and improve processes.",
+        "full_text": "Retrospectives give teams an opportunity to reflect on their experiences, identify what went well, and identify what can be improved. By conducting retrospectives after projects or major incidents, teams can learn from successes and failures, and continuously improve their processes and practices. This recommendation is relevant to these focus areas of operational readiness: processes and governance.\n\nAn effective way to structure a retrospective is to use the Start-Stop-Continue model:\n- Start : In the Start phase of the retrospective, team members identify new practices, processes, and behaviors that they believe can enhance their work. They discuss why the changes are needed and how they can be implemented.\n- Stop : In the Stop phase, team members identify and eliminate practices, processes, and behaviors that are no longer effective or that hinder progress. They discuss why these changes are necessary and how they can be implemented.\n- Continue : In the Continue phase, team members identify practices, processes, and behaviors that work well and must be continued. They discuss why these elements are important and how they can be reinforced.\n\nBy using a structured format like the Start-Stop-Continue model, teams can ensure that retrospectives are productive and focused. This model helps to facilitate discussion, identify the main takeaways, and identify actionable steps for future enhancements."
+      }
+    },
+    {
+      "id": "sec-4.8.2.3",
+      "type": "Recommendation",
+      "name": "Stay up-to-date with cloud technologies",
+      "properties": {
+        "toc_number": "4.8.2.3",
+        "anchor_id": "pillar-operational-excellence--continuously-improve-and-innovate--recommendations--stay-up-to-date-with-cloud-technologies",
+        "summary": "Recommends participating in conferences, training, and obtaining Google Cloud certifications to keep pace with technology advancements.",
+        "full_text": "To maximize the potential of Google Cloud services, you must keep up with the latest advancements, features, and best practices. This recommendation is relevant to the workforce focus area of operational readiness.\n\nParticipating in relevant conferences, webinars, and training sessions is a valuable way to expand your knowledge. These events provide opportunities to learn from Google Cloud experts, understand new capabilities, and engage with industry peers who might face similar challenges. By attending these sessions, you can gain insights into how to use new features effectively, optimize your cloud operations, and drive innovation within your organization.\n\nTo ensure that your team members keep up with cloud technologies, encourage them to obtain certifications and attend training courses. Google Cloud offers a wide range of certifications that validate skills and knowledge in specific cloud domains. Earning these certifications demonstrates commitment to excellence and provides tangible evidence of proficiency in cloud technologies. The training courses that are offered by Google Cloud and our partners delve deeper into specific topics. They provide direct experience and practical skills that can be immediately applied to real-world projects. By investing in the professional development of your team, you can foster a culture of continuous learning and ensure that everyone has the necessary skills to succeed in the cloud."
+      }
+    },
+    {
+      "id": "sec-4.8.2.4",
+      "type": "Recommendation",
+      "name": "Actively seek and incorporate feedback",
+      "properties": {
+        "toc_number": "4.8.2.4",
+        "anchor_id": "pillar-operational-excellence--continuously-improve-and-innovate--recommendations--actively-seek-and-incorporate-feedback",
+        "summary": "Recommends collecting and analyzing feedback via surveys, interviews, and forms from users and stakeholders to guide improvements.",
+        "full_text": "Collect feedback from users, stakeholders, and team members. Use the feedback to identify opportunities to improve your cloud solutions. This recommendation is relevant to the workforce focus area of operational readiness.\n\nThe feedback that you collect can help you to understand the evolving needs, issues, and expectations of the users of your solutions. This feedback serves as a valuable input to drive improvements and prioritize future enhancements. You can use various mechanisms to collect feedback:\n- Surveys are an effective way to gather quantitative data from a large number of users and stakeholders.\n- User interviews provide an opportunity for in-depth qualitative data collection. Interviews let you understand the specific challenges and experiences of individual users.\n- Feedback forms that are placed within the cloud solutions offer a convenient way for users to provide immediate feedback on their experience.\n- Regular meetings with team members can facilitate the collection of feedback on technical aspects and implementation challenges.\n\nThe feedback that you collect through these mechanisms must be analyzed and synthesized to identify common themes and patterns. This analysis can help you prioritize future enhancements based on the impact and feasibility of the suggested improvements. By addressing the needs and issues that are identified through feedback, you can ensure that your cloud solutions continue to meet the evolving requirements of your users and stakeholders."
+      }
+    },
+    {
+      "id": "sec-4.8.2.5",
+      "type": "Recommendation",
+      "name": "Measure and track progress",
+      "properties": {
+        "toc_number": "4.8.2.5",
+        "anchor_id": "pillar-operational-excellence--continuously-improve-and-innovate--recommendations--measure-and-track-progress",
+        "summary": "Recommends using KPIs, metrics, and tools like Cloud Monitoring and BigQuery to track operational performance and drive data-driven decisions.",
+        "full_text": "Key performance indicators (KPIs) and metrics are crucial for tracking progress and measuring the effectiveness of your cloud operations. KPIs are quantifiable measurements that reflect the overall performance. Metrics are specific data points that contribute to the calculation of KPIs. Review the metrics regularly and use them to identify opportunities for improvement and measure progress. Doing so helps you to continuously improve and optimize your cloud environment. This recommendation is relevant to these focus areas of operational readiness: governance and processes.\n\nA primary benefit of using KPIs and metrics is that they enable your organization to adopt a data-driven approach to cloud operations. By tracking and analyzing operational data, you can make informed decisions about how to improve the cloud environment. This data-driven approach helps you to identify trends, patterns, and anomalies that might not be visible without the use of systematic metrics.\n\nTo collect and analyze operational data, you can use tools like Cloud Monitoring and BigQuery. Monitoring enables real-time monitoring of cloud resources and services. BigQuery lets you store and analyze the data that you gather through monitoring. Using these tools together, you can create custom dashboards to visualize important metrics and trends.\n\nOperational dashboards can provide a centralized view of the most important metrics, which lets you quickly identify any areas that need attention. For example, a dashboard might include metrics like CPU utilization, memory usage, network traffic, and latency for a particular application or service. By monitoring these metrics, you can quickly identify any potential issues and take steps to resolve them."
+      }
+    },
+    {
+      "id": "prod-terraform",
+      "type": "GoogleCloudProduct",
+      "name": "Terraform",
+      "properties": {
+        "summary": "Declarative infrastructure as code tool for managing cloud resources on Google Cloud."
+      }
+    },
+    {
+      "id": "prod-git",
+      "type": "GoogleCloudProduct",
+      "name": "Git",
+      "properties": {
+        "summary": "Distributed version control system used for tracking code and configuration changes."
+      }
+    },
+    {
+      "id": "prod-cloud-build",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Build",
+      "properties": {
+        "summary": "Fully managed build service that executes build steps in a declarative manner."
+      }
+    },
+    {
+      "id": "prod-cloud-deploy",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Deploy",
+      "properties": {
+        "summary": "Serverless deployment service that automates application deployments across environments."
+      }
+    },
+    {
+      "id": "prod-puppet",
+      "type": "GoogleCloudProduct",
+      "name": "Puppet",
+      "properties": {
+        "summary": "Configuration management tool used to automate cloud resource provisioning and compliance."
+      }
+    },
+    {
+      "id": "prod-chef",
+      "type": "GoogleCloudProduct",
+      "name": "Chef",
+      "properties": {
+        "summary": "Configuration management tool for automating infrastructure setup and maintenance."
+      }
+    },
+    {
+      "id": "prod-ansible",
+      "type": "GoogleCloudProduct",
+      "name": "Ansible",
+      "properties": {
+        "summary": "Open-source software provisioning, configuration management, and application-deployment tool."
+      }
+    },
+    {
+      "id": "prod-vm-manager",
+      "type": "GoogleCloudProduct",
+      "name": "VM Manager",
+      "properties": {
+        "summary": "Google Cloud suite of tools for managing virtual machine operating systems and configurations."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sec-0",
+      "target": "sec-4",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-4",
+      "target": "sec-4.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4",
+      "target": "sec-4.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4",
+      "target": "sec-4.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4",
+      "target": "sec-4.4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-4.4",
+      "target": "sec-4.4.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4.4",
+      "target": "sec-4.4.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4.4",
+      "target": "sec-4.4.3",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-4.4.3",
+      "target": "sec-4.4.3.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.4.3",
+      "target": "sec-4.4.3.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.4.3",
+      "target": "sec-4.4.3.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.4.3",
+      "target": "sec-4.4.3.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.4.3",
+      "target": "sec-4.4.3.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.1",
+      "target": "skill-google-cloud-waf-operational-excellence",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-4",
+      "target": "skill-google-cloud-waf-operational-excellence",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-4.4.2",
+      "target": "tbl-4.4.2-01",
+      "type": "CONTAINS_TABLE"
+    },
+    {
+      "source": "tbl-4.4.2-01",
+      "target": "row-4.4.2-01-01",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-4.4.2-01",
+      "target": "row-4.4.2-01-02",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-4.4.2-01",
+      "target": "row-4.4.2-01-03",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-4.4.2-01",
+      "target": "row-4.4.2-01-04",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "row-4.4.2-01-01",
+      "target": "focus-workforce",
+      "type": "DEFINES_FOCUS_AREA"
+    },
+    {
+      "source": "row-4.4.2-01-02",
+      "target": "focus-processes",
+      "type": "DEFINES_FOCUS_AREA"
+    },
+    {
+      "source": "row-4.4.2-01-03",
+      "target": "focus-tooling",
+      "type": "DEFINES_FOCUS_AREA"
+    },
+    {
+      "source": "row-4.4.2-01-04",
+      "target": "focus-governance",
+      "type": "DEFINES_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.1",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.1",
+      "target": "metric-slo",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-4.4.3.1",
+      "target": "metric-sla",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-4.4.3.1",
+      "target": "metric-sli",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-4.4.3.1",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.4.3.2",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.2",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.2",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.4.3.3",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.3",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.4",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.4",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.4",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.4.3.4",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.4.3.5",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.4.3.5",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4",
+      "target": "persona-managers-and-leaders",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-4",
+      "target": "persona-cloud-operations-teams",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-4",
+      "target": "persona-sre",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-4",
+      "target": "persona-cloud-architects-and-engineers",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-4",
+      "target": "persona-devops-teams",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-4.5",
+      "target": "sec-4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-4.5",
+      "target": "sec-4.5.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4.5",
+      "target": "sec-4.5.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-4.5.2",
+      "target": "sec-4.5.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.5.2",
+      "target": "sec-4.5.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.5.2",
+      "target": "sec-4.5.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.5.2",
+      "target": "sec-4.5.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.5.2",
+      "target": "sec-4.5.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.6",
+      "target": "sec-4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-4.6",
+      "target": "sec-4.6.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4.6",
+      "target": "sec-4.6.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-4.6.2",
+      "target": "sec-4.6.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.6.2",
+      "target": "sec-4.6.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.6.2",
+      "target": "sec-4.6.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.6.2",
+      "target": "sec-4.6.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.6.2",
+      "target": "sec-4.6.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.5.2.1",
+      "target": "focus-workforce",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.1",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.1",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.2",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.2",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.3",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.3",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.4",
+      "target": "focus-workforce",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.4",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.4",
+      "target": "prod-google-workspace",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.5.2.5",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.5",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.5.2.5",
+      "target": "prod-cloud-run-functions",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.5.2.5",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.6.2.1",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.6.2.1",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.6.2.1",
+      "target": "prod-recommender",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.6.2.2",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.6.2.2",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.6.2.2",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.6.2.2",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.6.2.3",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.6.2.3",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.6.2.4",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.6.2.4",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.6.2.4",
+      "target": "prod-cloud-billing",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.6.2.5",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.6.2.5",
+      "target": "prod-cloud-billing",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7",
+      "target": "sec-4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-4.7",
+      "target": "sec-4.7.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4.7",
+      "target": "sec-4.7.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-4.7.2",
+      "target": "sec-4.7.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.7.2",
+      "target": "sec-4.7.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.7.2",
+      "target": "sec-4.7.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.7.2",
+      "target": "sec-4.7.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.7.2",
+      "target": "sec-4.7.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.8",
+      "target": "sec-4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-4.8",
+      "target": "sec-4.8.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-4.8",
+      "target": "sec-4.8.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-4.8.2",
+      "target": "sec-4.8.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.8.2",
+      "target": "sec-4.8.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.8.2",
+      "target": "sec-4.8.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.8.2",
+      "target": "sec-4.8.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.8.2",
+      "target": "sec-4.8.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-4.7.2.1",
+      "target": "prod-terraform",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.1",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.7.2.1",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.7.2.2",
+      "target": "prod-git",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.2",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.7.2.2",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.7.2.3",
+      "target": "prod-cloud-build",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.3",
+      "target": "prod-cloud-deploy",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.3",
+      "target": "prod-git",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.3",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.7.2.4",
+      "target": "prod-puppet",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.4",
+      "target": "prod-chef",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.4",
+      "target": "prod-ansible",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.4",
+      "target": "prod-vm-manager",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.7.2.4",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.7.2.5",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.7.2.5",
+      "target": "focus-tooling",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.8.2.1",
+      "target": "focus-workforce",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.8.2.2",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.8.2.2",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.8.2.3",
+      "target": "focus-workforce",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.8.2.4",
+      "target": "focus-workforce",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.8.2.5",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.8.2.5",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-4.8.2.5",
+      "target": "focus-governance",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-4.8.2.5",
+      "target": "focus-processes",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    }
+  ]
+}

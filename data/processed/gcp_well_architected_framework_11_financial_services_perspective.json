@@ -1,0 +1,1780 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "11. Financial services perspective",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "11",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "11 Financial services perspective (own content only; its subsections are extracted separately); 11.1 Contributors; 11.2 Contributors; 11.3 Financial services perspective: Operational excellence",
+      "11.4 Financial services perspective: Security, privacy, and compliance; 11.5 Financial services perspective: Reliability",
+      "11.6 Financial services perspective: Cost optimization; 11.7 Financial services perspective: Performance optimization"
+    ],
+    "token_usage": {
+      "prompt_tokens": 63133,
+      "output_tokens": 28108,
+      "cached_tokens": 0,
+      "total_tokens": 91241
+    },
+    "external_references": [
+      "sec-0"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "sec-11",
+      "type": "Perspective",
+      "name": "Financial services perspective",
+      "properties": {
+        "toc_number": "11",
+        "anchor_id": "persp-fsi",
+        "summary": "Describes principles and recommendations for designing, building, and managing financial services applications in Google Cloud.",
+        "full_text": "This document in the Google Cloud Well-Architected Framework describes principles and recommendations to help you to design, build, and manage financial services (FS) applications in Google Cloud that meet your operational, security, reliability, cost, and performance goals.\n\nThe target audience for this document includes decision makers, architects, administrators, developers, and operators who design, build, deploy, and maintain FS workloads in Google Cloud. Examples of FS organizations that could benefit from this guidance include banks, payment infrastructure players, insurance providers, and capital market operators.\n\nFS organizations have specific considerations, particularly for architecture and resilience. These considerations are primarily driven by regulatory, risk, and performance requirements. This document provides high-level guidance that's based on design considerations that we've observed across a wide range of FS customers globally. Whether your workloads are fully in the cloud or transitioning to hybrid or multi-cloud deployments, the guidance in this document helps you design workloads on Google Cloud to meet your regulatory requirements and diverse risk perspectives. The guidance might not address the unique challenges of every organization. It provides a foundation that addresses many of the primary regulatory requirements of FS organizations.\n\nA primary challenge in designing cloud workloads involves aligning cloud deployments with on-premises environments, especially when you aim for consistent approaches to security, reliability, and resilience. Cloud services create opportunities to fundamentally rethink your architecture in order to reduce management overhead, optimize cost, enhance security, and improve reliability and resilience.\n\nThe following pages describe principles and recommendations that are specific to FS workloads for each pillar of the Well-Architected Framework:"
+      }
+    },
+    {
+      "id": "sec-11.1",
+      "type": "Section",
+      "name": "Contributors",
+      "properties": {
+        "toc_number": "11.1",
+        "anchor_id": "persp-fsi--contributors",
+        "summary": "Lists authors and contributors for the financial services perspective.",
+        "full_text": "Authors:\n- Alex Stepney | Lead Principal Architect\n- Phil Bryan | EMEA FSI Lead Principal Architect\n- Stathis Onasoglou | EMEA FSI Principal Architect\n- Sam Moss | EMEA FinOps Professional Services Lead\n\nOther contributors:\n- Daniel Lees | Cloud Security Architect\n- Danielle Fisla | US FS Portfolio Lead, PSO\n- Filipe Gracio, PhD | Customer Engineer, AI/ML Specialist\n- Gino Pelliccia | Principal Architect\n- Henry Cheng | Principal Architect\n- John Bacon | Partner Solutions Architect\n- Jose Andrade | Customer Engineer, SRE Specialist\n- Kumar Dhanagopal | Cross-Product Solution Developer\n- Laura Hyatt | Customer Engineer, FSI\n- Michael Yang | Industry Solutions AI Consulting Lead, FSI\n- Nicolas Pintaux | Customer Engineer, Application Modernization Specialist\n- Omar Saenz | EMEA Partner Engineer, Security\n- Radhika Kanakam | Program Lead, Google Cloud Well-Architected Framework\n- Steve McGhee | Reliability Advocate\n- Tarun Sharma | Principal Architect\n- Yuriy Babenko | Customer Engineer, FSI"
+      }
+    },
+    {
+      "id": "sec-11.2",
+      "type": "Section",
+      "name": "Contributors",
+      "properties": {
+        "toc_number": "11.2",
+        "anchor_id": "persp-fsi--contributors-2",
+        "summary": "Lists authors and contributors for the financial services perspective.",
+        "full_text": "Authors:\n- Alex Stepney | Lead Principal Architect\n- Phil Bryan | EMEA FSI Lead Principal Architect\n- Stathis Onasoglou | EMEA FSI Principal Architect\n- Sam Moss | EMEA FinOps Professional Services Lead\n\nOther contributors:\n- Daniel Lees | Cloud Security Architect\n- Danielle Fisla | US FS Portfolio Lead, PSO\n- Filipe Gracio, PhD | Customer Engineer, AI/ML Specialist\n- Gino Pelliccia | Principal Architect\n- Henry Cheng | Principal Architect\n- John Bacon | Partner Solutions Architect\n- Jose Andrade | Customer Engineer, SRE Specialist\n- Kumar Dhanagopal | Cross-Product Solution Developer\n- Laura Hyatt | Customer Engineer, FSI\n- Michael Yang | Industry Solutions AI Consulting Lead, FSI\n- Nicolas Pintaux | Customer Engineer, Application Modernization Specialist\n- Omar Saenz | EMEA Partner Engineer, Security\n- Radhika Kanakam | Program Lead, Google Cloud Well-Architected Framework\n- Steve McGhee | Reliability Advocate\n- Tarun Sharma | Principal Architect\n- Yuriy Babenko | Customer Engineer, FSI"
+      }
+    },
+    {
+      "id": "sec-11.3",
+      "type": "Section",
+      "name": "Financial services perspective: Operational excellence",
+      "properties": {
+        "toc_number": "11.3",
+        "anchor_id": "persp-fsi--operational-excellence",
+        "summary": "Provides an overview of principles and recommendations for operational excellence in financial services workloads.",
+        "full_text": "This document in the Google Cloud Well-Architected Framework: Financial services (FS) perspective provides an overview of the principles and recommendations to build, deploy, and operate robust FS workloads in Google Cloud. These recommendations help you set up foundational elements like observability, automation, and scalability. The recommendations in this document align with the operational excellence pillar of the Well-Architected Framework.\n\nOperational excellence is critical for FS workloads in Google Cloud due to the highly regulated and sensitive nature of such workloads. Operational excellence ensures that cloud solutions can adapt to evolving needs and meet your requirements for value, performance, security, and reliability. Failures in these areas could result in significant financial losses, regulatory penalties, and reputational damage.\n\nOperational excellence provides the following benefits for FS workloads:\n- Maintain trust and reputation: Financial institutions rely heavily on their customers' trust. Operational disruptions or security breaches can severely erode this trust and cause customer attrition. Operational excellence helps to minimize these risks.\n- Meet stringent regulatory compliance requirements: Financial services are subject to numerous and complex regulations, such as the following:\n  - EU General Data Protection Regulation (GDPR)\n  - EU Digital Operational Resilience Act (DORA)\n  - California Consumer Privacy Act (CCPA)\n  - Industry-specific regulations\n  Robust operational processes, monitoring, and incident management are essential for demonstrating compliance with regulations and avoiding penalties.\n- Ensure business continuity and resilience : Financial markets and services often operate continuously. Therefore, high availability and effective disaster recovery are paramount. Operational excellence principles guide the design and implementation of resilient systems. The reliability pillar provides more guidance in this area.\n- Protect sensitive data : Financial institutions handle vast amounts of highly sensitive customer and financial data. Strong operational controls, security monitoring, and rapid incident response are crucial in order to prevent data breaches and maintain privacy. The security pillar provides more guidance in this area.\n- Optimize performance for critical applications : Many financial applications, such as trading platforms and real-time analytics, demand high performance and low latency. To meet these performance requirements, you need highly optimized compute, networking, and storage design. The performance optimization pillar provides more guidance in this area.\n- Manage costs effectively : In addition to security and reliability, financial institutions are also concerned with cost efficiency. Operational excellence includes practices for optimizing resource utilization and managing cloud spending. The cost optimization pillar provides more guidance in this area.\n\nThe operational excellence recommendations in this document are mapped to the following core principles:"
+      }
+    },
+    {
+      "id": "sec-11.3.1",
+      "type": "Principle",
+      "name": "Define SLAs and corresponding SLOs and SLIs",
+      "properties": {
+        "toc_number": "11.3.1",
+        "anchor_id": "persp-fsi--operational-excellence--define-slas-and-corresponding-slos-and-slis",
+        "summary": "Establishes service level agreements, objectives, and indicators for financial services workloads.",
+        "full_text": "Across many FS organizations, the availability of applications is typically classified based on recovery time objective (RTO) and recovery point objective (RPO) metrics. For business-critical applications that serve external customers, a service level agreement (SLA) might also be defined.\n\nSLAs need a framework of metrics that represents the behavior of the system from the user-satisfaction perspective. Site reliability engineering (SRE) practices offer a way to achieve the level of system reliability that you want. Creating a framework of metrics involves defining and monitoring key numerical indicators to understand system health from the user's perspective. For example, metrics like latency and error rates quantify how well a service is performing. These metrics are called service level indicators (SLIs). Developing effective SLIs is crucial, because they provide the raw data that's necessary to objectively assess reliability.\n\nTo define meaningful SLAs, SLIs, and SLOs, consider the following recommendations:\n- Develop and define SLIs for each critical service. Set target values that define the acceptable performance levels.\n- Develop and define the service level objectives (SLO) that correspond to the SLIs. For example, an SLO might state that 99.9% of requests must have a latency that's less than 200 milliseconds.\n- Identify the internal remedial actions that must be taken if a service doesn't meet the SLOs. For example, to improve the resilience of the platform, you might need to focus development resources on fixing issues.\n- Validate the SLA requirement for each service and recognize the SLA as the formal contract with the service users."
+      }
+    },
+    {
+      "id": "sec-11.3.1.1",
+      "type": "Recommendation",
+      "name": "Examples of service levels",
+      "properties": {
+        "toc_number": "11.3.1.1",
+        "anchor_id": "persp-fsi--operational-excellence--define-slas-and-corresponding-slos-and-slis--examples-of-service-levels",
+        "summary": "Provides concrete examples of SLIs, SLOs, and SLAs for a payment platform.",
+        "full_text": "Use SLI data to monitor whether systems are within the defined SLOs and to ensure that the SLAs are met. By using a set of well-defined SLIs, engineers and developers can monitor FS applications at the following levels:\n- Directly within the service that the applications are deployed on, such as Google Kubernetes Engine or Cloud Run.\n- By using logs that are provided by infrastructure components, such as the load balancer.\n\nOpenTelemetry provides an open source standard and a set of technologies to capture all types of telemetry including metrics, traces, and logs. Google Cloud Managed Service for Prometheus provides a fully-managed, highly scalable backend for metrics and operation of Prometheus at scale.\n\nFor more information about SLI, SLO, and error budgets, see the SRE handbook.\n\nTo develop effective alerting and monitoring dashboards and mechanisms, use Google Cloud Observability tools together with Cloud Monitoring. For information about security-specific monitoring and detection capabilities, see the security pillar."
+      }
+    },
+    {
+      "id": "tbl-11.3.1.1-01",
+      "type": "Table",
+      "name": "Payment Platform Service Levels Matrix",
+      "properties": {
+        "summary": "Examples of SLIs, SLOs, and SLAs for a payment platform across business metrics.",
+        "headers": [
+          "Business metric",
+          "SLI",
+          "SLO",
+          "SLA"
+        ]
+      }
+    },
+    {
+      "id": "row-11.3.1.1-01",
+      "type": "TableRow",
+      "name": "Payment transaction success",
+      "properties": {
+        "row_index": 1,
+        "columns": {
+          "Business metric": "Payment transaction success",
+          "SLI": "A quantitative measure of the percentage of all initiated payment transactions that are successfully processed and confirmed. Example: (number of successful transactions ÷ total number of valid transactions) × 100, measured over a rolling 5-minute window.",
+          "SLO": "An internal target to maintain a high percentage of successful payment transactions over a specific period. Example: Maintain a 99.98% payment transaction success rate over a rolling 30-day window, excluding invalid requests and planned maintenance.",
+          "SLA": "A contractual guarantee for the success rate and speed of payment transaction processing. Example: The service provider guarantees that 99.0% of payment transactions initiated by the client will be successfully processed and confirmed within one second."
+        },
+        "row_text": "For Payment transaction success, the SLI measures the percentage of successfully processed payment transactions; the SLO targets a 99.98% success rate over a rolling 30-day window; and the SLA guarantees 99.0% of transactions are processed within one second."
+      }
+    },
+    {
+      "id": "row-11.3.1.1-02",
+      "type": "TableRow",
+      "name": "Payment processing latency",
+      "properties": {
+        "row_index": 2,
+        "columns": {
+          "Business metric": "Payment processing latency",
+          "SLI": "The average time taken for a payment transaction to be processed from initiation by the client to final confirmation. Example: Average response time in milliseconds for transaction confirmation, measured over a rolling 5-minute window.",
+          "SLO": "An internal target for the speed at which payment transactions are processed. Example: Ensure that 99.5% of payment transactions are processed within 400 milliseconds over a rolling 30-day window.",
+          "SLA": "A contractual commitment to resolve critical payment processing issues within a specified timeframe. Example: For critical payment processing issues (defined as an outage that affects more than 1% of transactions), the service provider commits to a resolution time of within two hours from the time when the issue is reported or detected."
+        },
+        "row_text": "For Payment processing latency, the SLI tracks the average time for transaction confirmation; the SLO targets 99.5% processed within 400 milliseconds; and the SLA commits to resolving critical outages affecting >1% of transactions within two hours."
+      }
+    },
+    {
+      "id": "row-11.3.1.1-03",
+      "type": "TableRow",
+      "name": "Platform availability",
+      "properties": {
+        "row_index": 3,
+        "columns": {
+          "Business metric": "Platform availability",
+          "SLI": "The percentage of time when the core payment processing API and user interface are operational and accessible to clients. Example: (total operational time − downtime) ÷ total operational time × 100, measured per minute.",
+          "SLO": "An internal target for the uptime of the core payment platform. Example: Achieve 99.995% platform availability per calendar month, excluding scheduled maintenance windows.",
+          "SLA": "A formal, legally binding commitment to clients regarding the minimum uptime of the payment platform, including consequences for failure to meet. Example: The platform will maintain a minimum of 99.9% availability per calendar month, excluding scheduled maintenance windows. If the availability falls below the minimum level, the client will receive a service credit of 5% of the monthly service fee for each 0.1% drop."
+        },
+        "row_text": "For Platform availability, the SLI measures operational uptime percentage per minute; the SLO targets 99.995% uptime monthly; and the SLA guarantees a minimum 99.9% availability with service credits for drops."
+      }
+    },
+    {
+      "id": "sec-11.3.2",
+      "type": "Principle",
+      "name": "Define and test incident management processes",
+      "properties": {
+        "toc_number": "11.3.2",
+        "anchor_id": "persp-fsi--operational-excellence--define-and-test-incident-management-processes",
+        "summary": "Outlines processes for defining and testing incident management and system resilience.",
+        "full_text": "Well-defined and regularly tested incident management processes contribute directly to the value, performance, security, and reliability of the FS workloads in Google Cloud. These processes help financial institutions meet their stringent regulatory requirements, protect sensitive data, maintain business continuity, and uphold customer trust.\n\nRegular testing of incident management processes provides the following benefits:\n- Maintain performance under peak loads: Regular performance and load testing help financial institutions ensure that their cloud-based applications and infrastructure can handle peak transaction volumes, market volatility, and other high-demand scenarios without performance degradation. This capability is crucial for maintaining a seamless user experience and meeting the demands of financial markets.\n- Identify potential bottlenecks and limitations: Stress testing pushes systems to their limits, and it enables financial institutions to identify potential bottlenecks and performance limitations before they affect critical operations. This proactive approach enables financial institutions to adjust their infrastructure and applications for optimal performance and scalability.\n- Validate reliability and resilience : Regular testing, including chaos engineering or simulated failures, helps to validate the reliability and resilience of financial systems. This testing ensures that the systems can recover gracefully from failures and maintain high availability, which is essential for business continuity.\n- Perform effective capacity planning: Performance testing provides valuable data on resource utilization under different load conditions, which is crucial for accurate capacity planning. Financial institutions can use this data to proactively anticipate future capacity needs and to avoid performance issues due to resource constraints.\n- Deploy new features and code changes successfully: Integrating automated testing into CI/CD pipelines helps to ensure that changes and new deployments are thoroughly validated before they're released into production environments. This approach significantly reduces the risk of errors and regressions that could lead to operational disruptions.\n- Meet regulatory requirements for system stability: Financial regulations often require institutions to have robust testing practices to ensure the stability and reliability of their critical systems. Regular testing helps to demonstrate compliance with these requirements.\n\nTo define and test your incident management processes, consider the following recommendations."
+      }
+    },
+    {
+      "id": "sec-11.3.2.1",
+      "type": "Recommendation",
+      "name": "Establish clear incident response procedures",
+      "properties": {
+        "toc_number": "11.3.2.1",
+        "anchor_id": "persp-fsi--operational-excellence--define-and-test-incident-management-processes--establish-clear-incident-response-procedures",
+        "summary": "Recommends defining roles, communication protocols, and runbooks for incident response.",
+        "full_text": "A well-established set of incident response procedures involves the following elements:\n- Roles and responsibilities that are defined for incident commanders, investigators, communicators, and technical experts to ensure effective and coordinated response.\n- Communication protocols and escalation paths that are defined to ensure that information is shared promptly and effectively during incidents.\n- Procedures that are documented in a runbook or playbook that outlines the steps for communication, triage, investigation, and resolution.\n- Regular training and preparation that equips teams with the knowledge and skills to respond effectively."
+      }
+    },
+    {
+      "id": "sec-11.3.2.2",
+      "type": "Recommendation",
+      "name": "Implement performance and load testing regularly",
+      "properties": {
+        "toc_number": "11.3.2.2",
+        "anchor_id": "persp-fsi--operational-excellence--define-and-test-incident-management-processes--implement-performance-and-load-testing-regularly",
+        "summary": "Recommends simulating realistic traffic and stress testing to validate performance and capacity.",
+        "full_text": "Regular performance and load testing helps to ensure that cloud-based applications and infrastructure can handle peak loads and maintain optimal performance. Load testing simulates realistic traffic patterns. Stress testing exercises the system to its limits to identify potential bottlenecks and performance limitations. You can use products like Cloud Load Balancing and load testing services to simulate real-world traffic. Based on the test results, you can adjust your cloud infrastructure and applications for optimal performance and scalability. For example, you can adjust resource allocation or tune application configurations."
+      }
+    },
+    {
+      "id": "sec-11.3.2.3",
+      "type": "Recommendation",
+      "name": "Automate testing within CI/CD pipelines",
+      "properties": {
+        "toc_number": "11.3.2.3",
+        "anchor_id": "persp-fsi--operational-excellence--define-and-test-incident-management-processes--automate-testing-within-ci-cd-pipelines",
+        "summary": "Recommends incorporating automated unit, integration, and end-to-end testing into CI/CD pipelines.",
+        "full_text": "Incorporating automated testing into your CI/CD pipelines helps to ensure the quality and reliability of cloud applications by validating changes before deployment. This approach significantly reduces the risk of errors and regressions and it helps you to build a more stable and robust software system. You can incorporate different types of testing in your CI/CD pipelines, including unit testing, integration testing, and end-to-end testing. Use products like Cloud Build and Cloud Deploy to create and manage your CI/CD pipelines."
+      }
+    },
+    {
+      "id": "sec-11.3.3",
+      "type": "Principle",
+      "name": "Continuously improve and innovate",
+      "properties": {
+        "toc_number": "11.3.3",
+        "anchor_id": "persp-fsi--operational-excellence--continuously-improve-and-innovate",
+        "summary": "Focuses on ongoing enhancement, innovation, and learning culture for financial services workloads.",
+        "full_text": "For financial services workloads in the cloud, migrating to the cloud is merely the initial step. Ongoing enhancement and innovation are essential for the following reasons:\n- Accelerate innovation: Take advantage of new technologies like AI to improve your services.\n- Reduce costs: Eliminate inefficiencies and optimize resource use.\n- Enhance agility: Adapt to market and regulatory changes quickly.\n- Improve decision making: Use data analytics products like BigQuery and Looker to make informed choices.\n\nTo ensure continuous improvement and innovation, consider the following recommendations."
+      }
+    },
+    {
+      "id": "sec-11.3.3.1",
+      "type": "Recommendation",
+      "name": "Conduct regular retrospectives",
+      "properties": {
+        "toc_number": "11.3.3.1",
+        "anchor_id": "persp-fsi--operational-excellence--continuously-improve-and-innovate--conduct-regular-retrospectives",
+        "summary": "Recommends holding structured retrospectives to reflect on experiences and refine processes.",
+        "full_text": "Retrospectives are vital for continuously improving incident response procedures, and for optimizing testing strategies based on the outcomes of regular performance and load testing. To ensure that retrospectives are effective, do the following:\n- Give teams an opportunity to reflect on their experiences, identify what went well, and pinpoint areas for improvement.\n- Hold retrospectives after project milestones, major incidents, or significant testing cycles. Teams can learn from both successes and failures and continuously refine their processes and practices.\n- Use a structured approach like the start-stop-continue model to ensure that the retrospective sessions are productive and lead to actionable steps.\n- Use retrospectives to identify areas where automation of change management can be further enhanced to improve reliability and reduce risks."
+      }
+    },
+    {
+      "id": "sec-11.3.3.2",
+      "type": "Recommendation",
+      "name": "Foster a culture of learning",
+      "properties": {
+        "toc_number": "11.3.3.2",
+        "anchor_id": "persp-fsi--operational-excellence--continuously-improve-and-innovate--foster-a-culture-of-learning",
+        "summary": "Recommends adopting a blameless, psychologically safe environment that encourages exploration and knowledge sharing.",
+        "full_text": "A culture of learning facilitates safe exploration of new technologies in Google Cloud, such as AI and ML capabilities to enhance services like fraud detection and personalized financial advice. To promote a culture of learning, do the following:\n- Encourage teams to experiment, share knowledge, and learn continuously.\n- Adopt a blameless culture, where failures are viewed as opportunities for growth and improvement.\n- Create a psychologically safe environment that lets teams take risks and consider innovative solutions. Teams learn from both successes and failures, which leads to a more resilient and adaptable organization.\n- Develop a culture that facilitates sharing of knowledge gained from incident management processes and testing exercises."
+      }
+    },
+    {
+      "id": "sec-11.3.3.3",
+      "type": "Recommendation",
+      "name": "Stay up-to-date with cloud technologies",
+      "properties": {
+        "toc_number": "11.3.3.3",
+        "anchor_id": "persp-fsi--operational-excellence--continuously-improve-and-innovate--stay-up-to-date-with-cloud-technologies",
+        "summary": "Recommends staying informed on cloud advancements and training staff to leverage new features.",
+        "full_text": "Continuous learning is essential for understanding and implementing new security measures, leveraging advanced data analytics for better insights, and adopting innovative solutions that are relevant to financial services.\n- Maximize the potential of Google Cloud services by staying informed about the latest advancements, features, and best practices.\n- When new Google Cloud features and services are introduced, identify opportunities to further automate processes, enhance security, and improve the performance and scalability of your applications.\n- Participate in relevant conferences, webinars, and training sessions to expand your knowledge and understand new capabilities.\n- Encourage team members to obtain Google Cloud certifications to help ensure that the organization has the necessary skills for success in the cloud."
+      }
+    },
+    {
+      "id": "prod-gke",
+      "type": "GoogleCloudProduct",
+      "name": "Google Kubernetes Engine",
+      "properties": {
+        "summary": "Managed environment for deploying, managing, and scaling containerized applications using Kubernetes."
+      }
+    },
+    {
+      "id": "prod-cloud-run",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Run",
+      "properties": {
+        "summary": "Managed compute platform that enables running stateless containers directly on top of Google's scalable infrastructure."
+      }
+    },
+    {
+      "id": "prod-cloud-load-balancing",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Load Balancing",
+      "properties": {
+        "summary": "Software-defined, highly distributed managed load balancing service for Google Cloud workloads."
+      }
+    },
+    {
+      "id": "prod-cloud-build",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Build",
+      "properties": {
+        "summary": "Service that executes builds on Google Cloud infrastructure for continuous integration and delivery."
+      }
+    },
+    {
+      "id": "prod-cloud-deploy",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Deploy",
+      "properties": {
+        "summary": "Managed continuous delivery service optimized for GKE and other Google Cloud runtimes."
+      }
+    },
+    {
+      "id": "prod-bigquery",
+      "type": "GoogleCloudProduct",
+      "name": "BigQuery",
+      "properties": {
+        "summary": "Fully managed, serverless enterprise data warehouse for analytics."
+      }
+    },
+    {
+      "id": "prod-looker",
+      "type": "GoogleCloudProduct",
+      "name": "Looker",
+      "properties": {
+        "summary": "Enterprise enterprise business intelligence platform and data application platform."
+      }
+    },
+    {
+      "id": "prod-cloud-monitoring",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Monitoring",
+      "properties": {
+        "summary": "Observability service providing insights into performance, uptime, and health of cloud applications."
+      }
+    },
+    {
+      "id": "metric-slo",
+      "type": "MetricOrFramework",
+      "name": "Service Level Objective (SLO)",
+      "properties": {
+        "summary": "Target value or range of values for a service level that measures system reliability."
+      }
+    },
+    {
+      "id": "metric-sli",
+      "type": "MetricOrFramework",
+      "name": "Service Level Indicator (SLI)",
+      "properties": {
+        "summary": "Carefully defined quantitative measure of some aspect of the level of service that is provided."
+      }
+    },
+    {
+      "id": "metric-sla",
+      "type": "MetricOrFramework",
+      "name": "Service Level Agreement (SLA)",
+      "properties": {
+        "summary": "Explicit or implicit contract between a service provider and the end user establishing minimum performance expectations."
+      }
+    },
+    {
+      "id": "metric-rto",
+      "type": "MetricOrFramework",
+      "name": "Recovery Time Objective (RTO)",
+      "properties": {
+        "summary": "Maximum acceptable duration of time that a service can be down after a failure."
+      }
+    },
+    {
+      "id": "metric-rpo",
+      "type": "MetricOrFramework",
+      "name": "Recovery Point Objective (RPO)",
+      "properties": {
+        "summary": "Maximum targeted duration of data loss tolerable in the event of a disaster."
+      }
+    },
+    {
+      "id": "metric-opentelemetry",
+      "type": "MetricOrFramework",
+      "name": "OpenTelemetry",
+      "properties": {
+        "summary": "Open source observability framework and toolkit for creating and managing telemetry data."
+      }
+    },
+    {
+      "id": "metric-prometheus",
+      "type": "MetricOrFramework",
+      "name": "Google Cloud Managed Service for Prometheus",
+      "properties": {
+        "summary": "Fully-managed, highly scalable backend for Prometheus metrics."
+      }
+    },
+    {
+      "id": "sec-11.4",
+      "type": "Perspective",
+      "name": "Financial services perspective: Security, privacy, and compliance",
+      "properties": {
+        "toc_number": "11.4",
+        "anchor_id": "persp-fsi--security",
+        "summary": "Provides principles and recommendations to address security, privacy, and compliance requirements for financial services workloads in Google Cloud.",
+        "full_text": "This document in the Google Cloud Well-Architected Framework: Financial services (FS) perspective provides an overview of the principles and recommendations to address the security, privacy, and compliance requirements of financial services (FS) workloads in Google Cloud. The recommendations help you build resilient and compliant infrastructure, safeguard sensitive data, maintain customer trust, navigate the complex landscape of regulatory requirements, and effectively manage cyber threats. The recommendations in this document align with the security pillar of the Well-Architected Framework.\nSecurity in cloud computing is a critical concern for FS organizations, which are highly attractive to cybercriminals due to the vast amounts of sensitive data that they manage, including customer details and financial records. The consequences of a security breach are exceptionally severe, including significant financial losses, long-term reputational damage, and significant regulatory fines. Therefore, FS workloads need stringent security controls.\nTo help ensure comprehensive security and compliance, you need to understand the shared responsibilities between you (FS organizations) and Google Cloud. Google Cloud is responsible for securing the underlying infrastructure, including physical security and network security. You are responsible for securing data and applications, configuring access control, and configuring and managing security services. To support you in your security efforts, the Google Cloud partner ecosystem offers security integration and managed services.\nThe security recommendations in this document are mapped to the following core principles:\n- Implement security by design\n- Implement zero trust\n- Implement shift-left security\n- Implement preemptive cyber defense\n- Use AI securely and responsibly, and use AI for security\n- Meet regulatory, compliance, and privacy needs\n- Prioritize security initiatives"
+      }
+    },
+    {
+      "id": "sec-11.4.1",
+      "type": "Principle",
+      "name": "Implement security by design",
+      "properties": {
+        "toc_number": "11.4.1",
+        "anchor_id": "persp-fsi--security--implement-security-by-design",
+        "summary": "Integrates security throughout the development lifecycle to minimize vulnerabilities from the outset for financial workloads.",
+        "full_text": "Financial regulations like the Payment Card Industry Data Security Standard (PCI DSS), the Gramm-Leach-Bliley Act (GLBA) in the United States, and various national financial data protection laws mandate that security is integrated into systems from the outset. The security-by-design principle emphasizes the integration of security throughout the development lifecycle to help ensure that vulnerabilities are minimized from the outset.\nTo apply the security-by-design principle for your FS workloads in Google Cloud, consider the following recommendations:\n- Ensure that only necessary permissions are granted by applying the principle of least privilege through granular role-based access control (RBAC) in Identity and Access Management (IAM). The use of RBAC is a key requirement in many financial regulations.\n- Enforce security perimeters around your sensitive services and data within Google Cloud by using VPC Service Controls. The security perimeters help to segment and protect sensitive data and resources, and help to prevent data exfiltration and unauthorized access, as required by regulations.\n- Define security configurations as code by using infrastructure as code (IaC) tools like Terraform. This approach embeds security controls from the initial deployment phase, which helps to ensure consistency and auditability.\n- Scan your application code by integrating Static Application Security Testing (SAST) into the CI/CD pipeline with Cloud Build. Establish automated security gates to prevent the deployment of non-compliant code.\n- Provide a unified interface for security insights by using Security Command Center. The use of Security Command Center enables continuous monitoring and early detection of misconfigurations or threats that could lead to regulatory breaches. To meet the requirements of standards such as ISO 27001 and NIST 800-53, you can use posture management templates.\n- Track the reduction in vulnerabilities that are identified in production deployments and the percentage of IaC deployments that adhere to security best practices. You can detect and view vulnerabilities and information about compliance to security standards by using Security Command Center. For more information, see Vulnerability findings."
+      }
+    },
+    {
+      "id": "sec-11.4.2",
+      "type": "Principle",
+      "name": "Implement zero trust",
+      "properties": {
+        "toc_number": "11.4.2",
+        "anchor_id": "persp-fsi--security--implement-zero-trust",
+        "summary": "Advocates for continuous verification of every user and device to eliminate implicit trust and mitigate lateral movement.",
+        "full_text": "Modern financial regulations increasingly emphasize the need for stringent access controls and continuous verification. These requirements reflect the principle of zero trust, which aims to protect workloads against both internal and external threats and bad actors. The zero-trust principle advocates for continuous verification of every user and device, which eliminates implicit trust and mitigates lateral movement.\nTo implement zero trust, consider the following recommendations:\n- Enable context-aware access based on user identity, device security, location, and other factors by combining IAM controls with Chrome Enterprise Premium. This approach ensures continuous verification before access to financial data and systems is granted.\n- Provide secure and scalable identity and access management by configuring Identity Platform (or your external identity provider if you use Workforce Identity Federation). Set up multi-factor authentication (MFA) and other controls that are crucial to implement zero trust and help ensure regulatory compliance.\n- Implement MFA for all user accounts, especially for accounts with access to sensitive data or systems.\n- Support audits and investigations related to regulatory compliance by establishing comprehensive logging and monitoring of user access and network activity.\n- Enable private and secure communication between services within Google Cloud and on-premises environments without exposing the traffic to the public internet by using Private Service Connect.\n- Implement granular identity controls and authorize access at the application level by using Identity-Aware Proxy (IAP) rather than relying on network-based security mechanisms like VPN tunnels. This approach helps to reduce lateral movement within the environment."
+      }
+    },
+    {
+      "id": "sec-11.4.3",
+      "type": "Principle",
+      "name": "Implement shift-left security",
+      "properties": {
+        "toc_number": "11.4.3",
+        "anchor_id": "persp-fsi--security--implement-shift-left-security",
+        "summary": "Promotes early security testing and integration in the development lifecycle to reduce remediation costs and complexity.",
+        "full_text": "Financial regulators encourage proactive security measures. Identifying and addressing vulnerabilities early in the development lifecycle helps to reduce the risk of security incidents and the potential for non-compliance penalties. The principle of shift-left security promotes early security testing and integration, which helps to reduce the cost and complexity of remediation.\nTo implement shift-left security, consider the following recommendations:\n- Ensure automated security checks early in the development process by integrating security scanning tools, such as container vulnerability scanning and static code analysis, into the CI/CD pipeline with Cloud Build.\n- Ensure that only secure artifacts are deployed by using Artifact Registry to provide a secure and centralized repository for software packages and container images with integrated vulnerability scanning. Use virtual repositories to mitigate dependency confusion attacks by prioritizing your private artifacts over remote repositories.\n- Automatically scan web applications for common vulnerabilities by integrating Web Security Scanner, which is a part of Security Command Center, into your development pipelines.\n- Implement security checks for the source code, build process, and code provenance by using the Supply-chain Levels for Software Artifacts (SLSA) framework. Enforce the provenance of the workloads that run in your environments by using solutions such as Binary Authorization. Ensure that your workloads use only verified open-source software libraries by using Assured Open Source Software.\n- Track the number of vulnerabilities that are identified and remediated in your development lifecycle, the percentage of code deployments that pass security scans, and the reduction in security incidents caused by software vulnerabilities. Google Cloud provides tools to help with this tracking for different kinds of workloads. For example, for containerized workloads, use the container scanning feature of Artifact Registry."
+      }
+    },
+    {
+      "id": "sec-11.4.4",
+      "type": "Principle",
+      "name": "Implement preemptive cyber defense",
+      "properties": {
+        "toc_number": "11.4.4",
+        "anchor_id": "persp-fsi--security--implement-preemptive-cyber-defense",
+        "summary": "Focuses on proactive threat detection and response using advanced analytics and automation.",
+        "full_text": "Financial institutions are prime targets for sophisticated cyberattacks. Regulations often require robust threat intelligence and proactive defense mechanisms. Preemptive cyber defense focuses on proactive threat detection and response by using advanced analytics and automation.\nConsider the following recommendations:\n- Proactively identify and mitigate potential threats, by using the threat intelligence, incident response, and security validation services of Mandiant.\n- Protect web applications and APIs from web exploits and DDoS attacks at the network edge by using Google Cloud Armor.\n- Aggregate and prioritize security findings and recommendations by using Security Command Center, which enables security teams to proactively address potential risks.\n- Validate preemptive defenses and incident response plans by conducting regular security simulations and penetration testing.\n- Measure the time to detect and respond to security incidents, the effectiveness of DDoS mitigation efforts, and the number of prevented cyberattacks. You can get the required metrics and data from Google Security Operations SOAR dashboards."
+      }
+    },
+    {
+      "id": "sec-11.4.5",
+      "type": "Principle",
+      "name": "Use AI securely and responsibly, and use AI for security",
+      "properties": {
+        "toc_number": "11.4.5",
+        "anchor_id": "persp-fsi--security--use-ai-securely-and-responsibly-and-use-ai-for-security",
+        "summary": "Provides guidelines for ethical, transparent, and secure AI usage in financial workloads alongside leveraging AI for security analytics.",
+        "full_text": "AI and ML are increasingly used for financial services use cases such as fraud detection and algorithmic trading. Regulations require that these technologies be used ethically, transparently, and securely. AI can also help to enhance your security capabilities. Consider the following recommendations for using AI:\n- Develop and deploy ML models in a secure and governed environment by using Gemini Enterprise Agent Platform. Features like model explainability and fairness metrics can help to address responsible-AI concerns.\n- Leverage the security analytics and operations capabilities of Google Security Operations, which uses AI and ML to analyze large volumes of security data, detect anomalies, and automate threat response. These capabilities help to enhance your overall security posture and aid in compliance monitoring.\n- Establish clear governance policies for AI and ML development and deployment, including security and ethics-related considerations.\n- Align with the elements of the Secure AI Framework (SAIF), which provides a practical approach to address the security and risk concerns of AI systems.\n- Track the accuracy and effectiveness of AI-powered fraud detection systems, the reduction in false positives in security alerts, and the efficiency gains from AI-driven security automation."
+      }
+    },
+    {
+      "id": "sec-11.4.6",
+      "type": "Principle",
+      "name": "Meet regulatory, compliance, and privacy needs",
+      "properties": {
+        "toc_number": "11.4.6",
+        "anchor_id": "persp-fsi--security--meet-regulatory-compliance-and-privacy-needs",
+        "summary": "Establishes data governance policies and classification schemes to address regulatory, compliance, and privacy requirements.",
+        "full_text": "Financial services are subject to a vast array of regulations, including data residency requirements, specific audit trails, and data protection standards. To ensure that sensitive data is properly identified, protected, and managed, FS organizations need robust data governance policies and data classification schemes. Consider the following recommendations to help you meet regulatory requirements:\n- Set up data boundaries in Google Cloud for sensitive and regulated workloads by using Assured Workloads. Doing so helps you to meet government and industry-specific compliance requirements such as FedRAMP and CJIS.\n- Identify, classify, and protect sensitive data, including financial information, by implementing Sensitive Data Protection. Doing so helps you to meet data privacy regulations like GDPR and CCPA.\n- Track details of administrative activities and access to resources by using Cloud Audit Logs. These logs are crucial for meeting audit requirements that are stipulated by many financial regulations.\n- When you choose Google Cloud regions for your workloads and data, consider local regulations that are related to data residency. Google Cloud global infrastructure lets you choose regions that can help you to meet your data residency requirements.\n- Manage the keys that are used to encrypt sensitive financial data at rest and in transit by using Cloud Key Management Service. Such encryption is a fundamental requirement of many security and privacy regulations.\n- Implement the controls that are necessary to address your regulatory requirements. Validate that the controls work as expected. Get the controls validated again by an external auditor to prove to the regulator that your workloads are compliant with the regulations."
+      }
+    },
+    {
+      "id": "sec-11.4.7",
+      "type": "Principle",
+      "name": "Prioritize security initiatives",
+      "properties": {
+        "toc_number": "11.4.7",
+        "anchor_id": "persp-fsi--security--prioritize-security-initiatives",
+        "summary": "Recommends a phased approach to prioritize security initiatives based on risk assessment and regulatory mandates.",
+        "full_text": "Given the breadth of security requirements, financial institutions must prioritize initiatives that are based on risk assessment and regulatory mandates. We recommend the following phased approach:\n1. Establish a strong security foundation: Focus on the core areas of security, including identity and access management, network security, and data protection. This focus helps to build a robust security posture and helps to ensure comprehensive defense against evolving threats.\n2. Address critical regulations: Prioritize compliance with key regulations like PCI DSS, GDPR, and relevant national laws. Doing so helps to ensure data protection, mitigates legal risks, and builds trust with customers.\n3. Implement advanced security: Gradually adopt advanced security practices like zero trust, AI-driven security solutions, and proactive threat hunting."
+      }
+    },
+    {
+      "id": "sec-11.5",
+      "type": "Perspective",
+      "name": "Financial services perspective: Reliability",
+      "properties": {
+        "toc_number": "11.5",
+        "anchor_id": "persp-fsi--reliability",
+        "summary": "Outlines principles and recommendations for designing, deploying, and operating reliable financial services workloads in Google Cloud.",
+        "full_text": "This document in the Google Cloud Well-Architected Framework: Financial services (FS) perspective provides an overview of the principles and recommendations to design, deploy, and operate reliable FS workloads in Google Cloud. The document explores how to integrate advanced reliability practices and observability into your architectural blueprints. The recommendations in this document align with the reliability pillar of the Well-Architected Framework.\nFor financial institutions, reliable and resilient infrastructure is both a business need and a regulatory imperative. To ensure that FS workloads in Google Cloud are reliable, you must understand and mitigate potential failure points, deploy resources redundantly, and plan for recovery. Operational resilience is an outcome of reliability. It's the ability to absorb, adapt to, and recover from disruptions. Operational resilience helps FS organizations meet strict regulatory requirements. It also helps avoid intolerable harm to customers.\nThe key building blocks of reliability in Google Cloud are regions, zones, and the various location scopes of cloud resources: zonal, regional, multi-regional, global. You can improve availability by using managed services, distributing resources, implementing high-availability patterns, and automating processes."
+      }
+    },
+    {
+      "id": "sec-11.5.1",
+      "type": "Principle",
+      "name": "Regulatory requirements",
+      "properties": {
+        "toc_number": "11.5.1",
+        "anchor_id": "persp-fsi--reliability--regulatory-requirements",
+        "summary": "Surveys strict reliability mandates by regulatory agencies emphasizing operational resilience and technological risk management.",
+        "full_text": "FS organizations operate under strict reliability mandates by regulatory agencies such as the Federal Reserve System in the US, the European Banking Authority in the EU, and the Prudential Regulation Authority in the UK. Globally, regulators emphasize operational resilience, which is vital for financial stability and consumer protection. Operational resilience is the ability to withstand disruptions, recover effectively, and maintain critical services. This requires a harmonized approach for managing technological risks and dependencies on third parties.\nThe regulatory requirements across most jurisdictions have the following common themes:\n- Cybersecurity and technological resilience: Strengthening defenses against cyber threats and ensuring the resilience of IT systems.\n- Third-party risk management: Managing the risks associated with outsourcing services to providers of information and communication technology (ICT).\n- Business continuity and incident response: Robust planning to maintain critical operations during disruptions and to recover effectively.\n- Protecting financial stability: Ensuring the soundness and stability of the broader financial system.\nThe reliability recommendations in this document are mapped to the following core principles:\n- Prioritize multi-zone and multi-region deployments\n- Eliminate single points of failure (SPOFs)\n- Understand and manage aggregate availability\n- Implement a robust DR strategy\n- Leverage managed services\n- Automate the infrastructure provisioning and recovery processes"
+      }
+    },
+    {
+      "id": "sec-11.5.2",
+      "type": "Principle",
+      "name": "Prioritize multi-zone and multi-region deployments",
+      "properties": {
+        "toc_number": "11.5.2",
+        "anchor_id": "persp-fsi--reliability--prioritize-multi-zone-and-multi-region-deployments",
+        "summary": "Recommends multi-region topologies distributed across multiple zones to ensure resilience against zone and region outages.",
+        "full_text": "For critical financial services applications, we recommend that you use a multi-region topology that's distributed across at least two regions and across three zones within each region. This approach is important for resilience against zone and region outages. Regulations often prescribe this approach, because if a failure occurs in one zone or region, most jurisdictions consider a severe disruption to a second zone to be a plausible consequence. The rationale is that when one location fails, the other location might receive an exceptionally high amount of additional traffic.\nConsider the following recommendations to build resilience against zone and region outages:\n- Prefer resources that have a wider locational scope. Where possible, use regional resources instead of zonal resources, and use multi-regional or global resources instead of regional resources. This approach helps to avoid the need to restore operations by using backups.\n- In each region, leverage three zones rather than two. To handle failovers, overprovision capacity by a third more than the estimate.\n- Minimize manual recovery steps by implementing active-active deployments like the following examples:\n  - Distributed databases like Spanner provide built-in redundancy and synchronization across regions.\n  - The HA feature of Cloud SQL provides a topology that's near active-active, with read replicas across zones. It provides a recovery point objective (RPO) between regions that's close to 0.\n- Distribute user traffic across regions by using Cloud DNS, and deploy a regional load balancer in each region. A global load balancer is another option that you can consider depending on your requirements and criticality. For more information, see Benefits and risks of global load balancing for multi-region deployments.\n- To store data, use multi-region services like Spanner and Cloud Storage."
+      }
+    },
+    {
+      "id": "sec-11.5.3",
+      "type": "Principle",
+      "name": "Eliminate single points of failure",
+      "properties": {
+        "toc_number": "11.5.3",
+        "anchor_id": "persp-fsi--reliability--eliminate-single-points-of-failure",
+        "summary": "Advises distributing resources across different locations and using redundancy to prevent single points of failure.",
+        "full_text": "Distribute resources across different locations and use redundant resources to prevent any single point of failure (SPOF) from affecting the entire application stack.\nConsider the following recommendations to avoid SPOFs:\n- Avoid deploying just a single application server or database.\n- Ensure automatic recreation of failed VMs by using managed instance groups (MIGs).\n- Distribute traffic evenly across the available resources by implementing load balancing.\n- Use HA configurations for databases such as Cloud SQL.\n- Improve data availability by using regional persistent disks with synchronous replication.\nFor more information, see Design reliable infrastructure for your workloads in Google Cloud."
+      }
+    },
+    {
+      "id": "sec-11.5.4",
+      "type": "Principle",
+      "name": "Understand and manage aggregate availability",
+      "properties": {
+        "toc_number": "11.5.4",
+        "anchor_id": "persp-fsi--reliability--understand-and-manage-aggregate-availability",
+        "summary": "Explains how aggregate availability is affected by component tiers and discusses calculation and parallelization trade-offs.",
+        "full_text": "Be aware that the overall or aggregate availability of a system is affected by the availability of each tier or component of the system. The number of tiers in an application stack has an inverse relationship with the aggregate availability of the stack. Consider the following recommendations for managing aggregate availability:\n- Calculate the aggregate availability of a multi-tier stack by using the formula tier1_availability × tier2_availability × tierN_availability."
+      }
+    },
+    {
+      "id": "diag-11.5.4-01",
+      "type": "Diagram",
+      "name": "Aggregate availability formula for a multi-tier service",
+      "properties": {
+        "summary": "Formula illustrating aggregate availability calculation for a four-tier service.",
+        "alt_text": "The aggregate availability formula for a multi-tier service that has four services.",
+        "caption": "The aggregate availability formula for a multi-tier service that has four services.",
+        "asset_path": "https://docs.cloud.google.com/static/architecture/framework/perspectives/fsi/images/gcwaf-fsi-reliability-aggregate-availability.svg",
+        "visual_description": "Diagram showing four services in a chained tier calculation resulting in an aggregate availability lower than individual tier availabilities."
+      }
+    },
+    {
+      "id": "diag-11.5.4-02",
+      "type": "Diagram",
+      "name": "Chained vs parallelized services availability",
+      "properties": {
+        "summary": "Comparison of aggregate availability formulas between chained and parallelized services.",
+        "alt_text": "The aggregate availability formulas for chained services compared to parallelized services.",
+        "caption": "The aggregate availability formulas for chained services compared to parallelized services.",
+        "asset_path": "https://docs.cloud.google.com/static/architecture/framework/perspectives/fsi/images/gcwaf-fsi-reliability-chained-vs-parallelized.svg",
+        "visual_description": "Diagram comparing chained service architecture with parallelized service architecture and their respective availability mathematical formulas."
+      }
+    },
+    {
+      "id": "sec-11.5.5",
+      "type": "Principle",
+      "name": "Implement a robust DR strategy",
+      "properties": {
+        "toc_number": "11.5.5",
+        "anchor_id": "persp-fsi--reliability--implement-a-robust-dr-strategy",
+        "summary": "Establishes well-defined disaster recovery plans and strategies distinguishing between HA and DR.",
+        "full_text": "Create well-defined plans for different disaster scenarios, including zonal and regional outages. A well-defined disaster recovery (DR) strategy lets you recover from a disruption and resume normal operations with minimal impact.\nDR and high availability (HA) are different concepts. With cloud deployments, in general, DR applies to multi-region deployments and HA applies to regional deployments. These deployment archetypes support different replication mechanisms.\n- HA: Many managed services provide synchronous replication between zones within a single region by default. Such services support a zero or near-zero recovery time objective (RTO) and recovery point objective (RPO). This support lets you create an active-active deployment topology that doesn't have any SPOF.\n- DR: For workloads that are deployed across two or more regions, if you don't use multi-regional or global services, you must define a replication strategy. The replication strategy is typically asynchronous. Carefully assess how such replication affects the RTO and RPO for critical applications. Identify the manual or semi-automated operations that are necessary for failover.\nFor financial institutions, your choice of failover region might be limited by regulations about data sovereignty and data residency. If you need an active-active topology across two regions, we recommend that you choose managed multi-regional services, like Spanner and Cloud Storage, especially when data replication is critical.\nConsider the following recommendations:\n- Use managed multi-regional storage services for data.\n- Take snapshots of data in persistent disks and store the snapshots in multi-region locations.\n- When you use regional or zonal resources, set up data replication to other regions.\n- Validate that your DR plans are effective by testing the plan regularly.\n- Be aware of the RTO and RPO and their correlation to the impact tolerance that's stipulated by financial regulations in your jurisdiction.\nFor more information, see Architecting disaster recovery for cloud infrastructure outages."
+      }
+    },
+    {
+      "id": "sec-11.5.6",
+      "type": "Principle",
+      "name": "Leverage managed services",
+      "properties": {
+        "toc_number": "11.5.6",
+        "anchor_id": "persp-fsi--reliability--leverage-managed-services",
+        "summary": "Advocates for using managed services to benefit from built-in backups, high availability, scalability, and defined exit plans.",
+        "full_text": "Whenever possible, use managed services to take advantage of the built-in features for backups, HA, and scalability. Consider the following recommendations for using managed services:\n- Use managed services in Google Cloud. They provide HA that's backed by SLAs. They also offer built-in backup mechanisms and resilience features.\n- For data management, consider services like Cloud SQL, Cloud Storage, and Spanner.\n- For compute and application hosting, consider Compute Engine managed instance groups (MIGs) and Google Kubernetes Engine (GKE) clusters. Regional MIGs and GKE regional clusters are resilient to zone outages.\n- To improve resilience against region outages, use managed multi-regional services.\n- Identify the need for exit plans for services that have unique characteristics and define the required plans. Financial regulators like the FCA, PRA, and EBA require firms to have strategies and contingency plans for data retrieval and operational continuity if the relationship with a cloud provider ends. Firms must assess the exit feasibility before entering into cloud contracts and they must maintain the ability to change providers without operational disruption.\n- Verify that the services that you choose support exporting data to an open format like CSV, Parquet, and Avro. Verify whether the services are based on open technologies, like GKE support for the Open Container Initiative (OCI) format or Managed Service for Apache Airflow."
+      }
+    },
+    {
+      "id": "sec-11.5.7",
+      "type": "Principle",
+      "name": "Automate the infrastructure provisioning and recovery processes",
+      "properties": {
+        "toc_number": "11.5.7",
+        "anchor_id": "persp-fsi--reliability--automate-the-infrastructure-provisioning-and-recovery-proces",
+        "summary": "Uses automation tools such as Terraform, Eventarc, and workflows to minimize human error and accelerate recovery.",
+        "full_text": "Automation helps to minimize human errors and helps to reduce the time and resources that are necessary to respond to incidents. The use of automation can help to ensure faster recovery from failures and more consistent results. Consider the following recommendations to automate how you provision and recover resources:\n- Minimize human errors by using infrastructure as code (IaC) tools like Terraform.\n- Reduce manual intervention by automating failover processes. Automated responses can also help to reduce the impact of failures. For example, you can use Eventarc or Workflows to automatically trigger remedial actions in response to issues observed through audit logs.\n- Increase the capacity of your cloud resources during failover by using autoscaling.\n- Automatically apply policies and guardrails for regulatory requirements across your cloud topology during service deployment by adopting platform engineering."
+      }
+    },
+    {
+      "id": "prod-identity-and-access-management",
+      "type": "GoogleCloudProduct",
+      "name": "Identity and Access Management (IAM)",
+      "properties": {
+        "summary": "Google Cloud service for managing access control and granular role-based permissions."
+      }
+    },
+    {
+      "id": "prod-vpc-service-controls",
+      "type": "GoogleCloudProduct",
+      "name": "VPC Service Controls",
+      "properties": {
+        "summary": "Security perimeter tool in Google Cloud to prevent data exfiltration and unauthorized access."
+      }
+    },
+    {
+      "id": "prod-terraform",
+      "type": "GoogleCloudProduct",
+      "name": "Terraform",
+      "properties": {
+        "summary": "Infrastructure as code (IaC) tool used to define cloud configurations."
+      }
+    },
+    {
+      "id": "prod-security-command-center",
+      "type": "GoogleCloudProduct",
+      "name": "Security Command Center",
+      "properties": {
+        "summary": "Unified security and risk management platform for Google Cloud resources."
+      }
+    },
+    {
+      "id": "prod-chrome-enterprise-premium",
+      "type": "GoogleCloudProduct",
+      "name": "Chrome Enterprise Premium",
+      "properties": {
+        "summary": "Browser-based security and context-aware access control solution."
+      }
+    },
+    {
+      "id": "prod-identity-platform",
+      "type": "GoogleCloudProduct",
+      "name": "Identity Platform",
+      "properties": {
+        "summary": "Customer identity and access management platform on Google Cloud."
+      }
+    },
+    {
+      "id": "prod-private-service-connect",
+      "type": "GoogleCloudProduct",
+      "name": "Private Service Connect",
+      "properties": {
+        "summary": "Provides private and secure communication between services across networks."
+      }
+    },
+    {
+      "id": "prod-identity-aware-proxy",
+      "type": "GoogleCloudProduct",
+      "name": "Identity-Aware Proxy (IAP)",
+      "properties": {
+        "summary": "Controls access to cloud applications based on user identity and context."
+      }
+    },
+    {
+      "id": "prod-artifact-registry",
+      "type": "GoogleCloudProduct",
+      "name": "Artifact Registry",
+      "properties": {
+        "summary": "Secure and centralized repository for software packages and container images."
+      }
+    },
+    {
+      "id": "prod-binary-authorization",
+      "type": "GoogleCloudProduct",
+      "name": "Binary Authorization",
+      "properties": {
+        "summary": "Deploy-time security control that ensures only trusted container images are deployed."
+      }
+    },
+    {
+      "id": "prod-assured-open-source-software",
+      "type": "GoogleCloudProduct",
+      "name": "Assured Open Source Software",
+      "properties": {
+        "summary": "Provides verified and curated open-source software packages."
+      }
+    },
+    {
+      "id": "prod-mandiant",
+      "type": "GoogleCloudProduct",
+      "name": "Mandiant",
+      "properties": {
+        "summary": "Threat intelligence and incident response services."
+      }
+    },
+    {
+      "id": "prod-google-cloud-armor",
+      "type": "GoogleCloudProduct",
+      "name": "Google Cloud Armor",
+      "properties": {
+        "summary": "Network edge security service protecting against web exploits and DDoS attacks."
+      }
+    },
+    {
+      "id": "prod-google-security-operations",
+      "type": "GoogleCloudProduct",
+      "name": "Google Security Operations",
+      "properties": {
+        "summary": "AI-powered security analytics and operations platform."
+      }
+    },
+    {
+      "id": "prod-gemini-enterprise-agent-platform",
+      "type": "GoogleCloudProduct",
+      "name": "Gemini Enterprise Agent Platform",
+      "properties": {
+        "summary": "Governed environment for developing and deploying AI and ML models."
+      }
+    },
+    {
+      "id": "prod-assured-workloads",
+      "type": "GoogleCloudProduct",
+      "name": "Assured Workloads",
+      "properties": {
+        "summary": "Helps establish compliant data boundaries for sensitive and regulated workloads."
+      }
+    },
+    {
+      "id": "prod-sensitive-data-protection",
+      "type": "GoogleCloudProduct",
+      "name": "Sensitive Data Protection",
+      "properties": {
+        "summary": "Discovers, classifies, and protects sensitive data."
+      }
+    },
+    {
+      "id": "prod-cloud-audit-logs",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Audit Logs",
+      "properties": {
+        "summary": "Tracks administrative activities and resource access for auditing."
+      }
+    },
+    {
+      "id": "prod-cloud-kms",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Key Management Service",
+      "properties": {
+        "summary": "Manages cryptographic keys for data encryption."
+      }
+    },
+    {
+      "id": "prod-spanner",
+      "type": "GoogleCloudProduct",
+      "name": "Spanner",
+      "properties": {
+        "summary": "Globally distributed, horizontally scalable, relational database service."
+      }
+    },
+    {
+      "id": "prod-cloud-sql",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud SQL",
+      "properties": {
+        "summary": "Fully managed relational database service supporting high availability."
+      }
+    },
+    {
+      "id": "prod-cloud-storage",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Storage",
+      "properties": {
+        "summary": "Secure and durable object storage with multi-regional capabilities."
+      }
+    },
+    {
+      "id": "prod-migs",
+      "type": "GoogleCloudProduct",
+      "name": "Managed Instance Groups (MIGs)",
+      "properties": {
+        "summary": "Manages groups of virtual machine instances for high availability and autoscaling."
+      }
+    },
+    {
+      "id": "prod-eventarc",
+      "type": "GoogleCloudProduct",
+      "name": "Eventarc",
+      "properties": {
+        "summary": "Connects Google Cloud services with event-driven triggers."
+      }
+    },
+    {
+      "id": "prod-workflows",
+      "type": "GoogleCloudProduct",
+      "name": "Workflows",
+      "properties": {
+        "summary": "Orchestrates Google Cloud services and APIs."
+      }
+    },
+    {
+      "id": "sec-11.6",
+      "type": "PerspectivePillar",
+      "name": "Financial services perspective: Cost optimization",
+      "properties": {
+        "toc_number": "11.6",
+        "anchor_id": "persp-fsi--cost-optimization",
+        "summary": "Overview of principles and recommendations to optimize the cost of financial services workloads in Google Cloud.",
+        "full_text": "This document in the Google Cloud Well-Architected Framework: Financial services (FS) perspective provides an overview of principles and recommendations to optimize the cost of your FS workloads in Google Cloud. The recommendations in this document align with the cost optimization pillar of the Well-Architected Framework."
+      }
+    },
+    {
+      "id": "sec-11.6.1",
+      "type": "Section",
+      "name": "Identify waste by using Google Cloud tools",
+      "properties": {
+        "toc_number": "11.6.1",
+        "anchor_id": "persp-fsi--cost-optimization--identify-waste-by-using-google-cloud-tools",
+        "summary": "Recommendations on utilizing Google Cloud products, tools, and features to identify resource waste.",
+        "full_text": "Google Cloud provides several products, tools, and features to help you identify waste. Consider the following recommendations."
+      }
+    },
+    {
+      "id": "sec-11.6.1.1",
+      "type": "Recommendation",
+      "name": "Use automation and AI to systematically identify what to optimize",
+      "properties": {
+        "toc_number": "11.6.1.1",
+        "anchor_id": "persp-fsi--cost-optimization--identify-waste-by-using-google-cloud-tools--use-automation-and-ai-to-systematically-identify-what-to-opt",
+        "summary": "Leverage Active Assist for intelligent, automated recommendations to identify idle resources and underutilized commitments.",
+        "full_text": "Active Assist provides intelligent recommendations across services such as Cloud Run for microservices, BigQuery for data analytics, Compute Engine for core applications, and Cloud SQL for relational databases. Active Assist recommendations are provided at no cost and without any configuration by you. The recommendations help you to identify idle resources and underutilized commitments."
+      }
+    },
+    {
+      "id": "sec-11.6.1.2",
+      "type": "Recommendation",
+      "name": "Centralize FinOps monitoring and control through a unified interface",
+      "properties": {
+        "toc_number": "11.6.1.2",
+        "anchor_id": "persp-fsi--cost-optimization--identify-waste-by-using-google-cloud-tools--centralize-finops-monitoring-and-control-through-a-unified-i",
+        "summary": "Implement comprehensive cost monitoring using Cloud Billing reports and FinOps hub for internal finance teams and auditors.",
+        "full_text": "Cloud Billing reports and the FinOps hub let you implement comprehensive cost monitoring. This comprehensive view is vital for financial auditors and internal finance teams to track cloud spend, assess the financial posture, evaluate FinOps maturity across various business units or cost centers, and provide a consistent financial narrative."
+      }
+    },
+    {
+      "id": "sec-11.6.2",
+      "type": "Section",
+      "name": "Identify value by analyzing and enriching spend data",
+      "properties": {
+        "toc_number": "11.6.2",
+        "anchor_id": "persp-fsi--cost-optimization--identify-value-by-analyzing-and-enriching-spend-data",
+        "summary": "Holistic understanding of cloud spend and value using the DIKW pyramid and Google Cloud tools.",
+        "full_text": "Active Assist is effective at identifying obvious waste. However, pinpointing value can be more challenging, particularly when workloads are on unsuitable products or when the workloads lack clear alignment with business value. For FS workloads, business value extends beyond cost reduction. The value includes risk mitigation, regulatory adherence, and gaining competitive advantages."
+      }
+    },
+    {
+      "id": "diag-11.6.2",
+      "type": "Diagram",
+      "name": "DIKW pyramid for cloud spending data",
+      "properties": {
+        "anchor_id": "fig-dikw-pyramid",
+        "summary": "The data-information-knowledge-wisdom (DIKW) pyramid shows how to use cloud spending data to inform decisions.",
+        "alt_text": "The data-information-knowledge-wisdom (DIKW) pyramid shows how to use cloud spending data to inform decisions.",
+        "caption": "The data-information-knowledge-wisdom (DIKW) pyramid shows how to use cloud spending data to inform decisions.",
+        "asset_path": "https://docs.cloud.google.com/static/architecture/framework/perspectives/fsi/images/gcwaf-fsi-cost-optimization-dikw-pyramid.svg",
+        "visual_description": "A pyramid diagram detailing the progression from raw data through information and knowledge to wisdom for cloud spending insights."
+      }
+    },
+    {
+      "id": "sec-11.6.2.1",
+      "type": "Recommendation",
+      "name": "Analyze spend data that's provided by Google Cloud",
+      "properties": {
+        "toc_number": "11.6.2.1",
+        "anchor_id": "persp-fsi--cost-optimization--identify-value-by-analyzing-and-enriching-spend-data--analyze-spend-data-that-s-provided-by-google-cloud",
+        "summary": "Start with detailed Cloud Billing data exported to BigQuery and Monitoring logs.",
+        "full_text": "Start with detailed Cloud Billing data that's exported to BigQuery and data that's available in Monitoring logs. To derive actionable insights and make decisions, you need to structure this data and enrich it with business context."
+      }
+    },
+    {
+      "id": "sec-11.6.2.2",
+      "type": "Recommendation",
+      "name": "Visualize data through available tooling",
+      "properties": {
+        "toc_number": "11.6.2.2",
+        "anchor_id": "persp-fsi--cost-optimization--identify-value-by-analyzing-and-enriching-spend-data--visualize-data-through-available-tooling",
+        "summary": "Augment built-in Google Cloud dashboards with custom reporting using tools like Data Studio on top of BigQuery exports.",
+        "full_text": "Augment the built-in Google Cloud dashboards with custom reporting by using tools like Data Studio on top of BigQuery exports. Finance teams can build custom dashboards that contextualize cloud spend against financial metrics, regulatory reporting requirements, and business unit profitability. They can then provide a clear financial narrative for analysis and decision making by executive stakeholders."
+      }
+    },
+    {
+      "id": "sec-11.6.3",
+      "type": "Section",
+      "name": "Allocate spend to drive accountability",
+      "properties": {
+        "toc_number": "11.6.3",
+        "anchor_id": "persp-fsi--cost-optimization--allocate-spend-to-drive-accountability",
+        "summary": "Develop a robust cost-allocation practice by attaching business-relevant metadata and using project hierarchies.",
+        "full_text": "After you understand what's driving the cloud spend, you need to identify who is spending money and why. This level of understanding requires a robust cost-allocation practice, which involves attaching business-relevant metadata to cloud resources."
+      }
+    },
+    {
+      "id": "sec-11.6.4",
+      "type": "Section",
+      "name": "Drive accountability and motivate engineers to take action",
+      "properties": {
+        "toc_number": "11.6.4",
+        "anchor_id": "persp-fsi--cost-optimization--drive-accountability-and-motivate-engineers-to-take-action",
+        "summary": "Recommendations to drive accountability and motivate engineering teams to optimize cost.",
+        "full_text": "The cloud FinOps team is responsible for driving an organization to be conscious of costs and value. The individual product teams and engineering teams must take the required actions for cost optimization. These teams are also accountable for the cost behavior of the financial services workloads and for ensuring that their workloads provide the required business value."
+      }
+    },
+    {
+      "id": "sec-11.6.4.1",
+      "type": "Recommendation",
+      "name": "Establish a centralized FinOps team for governance",
+      "properties": {
+        "toc_number": "11.6.4.1",
+        "anchor_id": "persp-fsi--cost-optimization--drive-accountability-and-motivate-engineers-to-take-action--establish-a-centralized-finops-team-for-governance",
+        "summary": "Establish a dedicated FinOps team to build processes, define policies, and enforce cost accountability.",
+        "full_text": "Cloud FinOps practices don't grow organically. A dedicated FinOps team must define and establish FinOps practices by doing the following:"
+      }
+    },
+    {
+      "id": "sec-11.6.4.2",
+      "type": "Recommendation",
+      "name": "Get executive sponsorship and mandates",
+      "properties": {
+        "toc_number": "11.6.4.2",
+        "anchor_id": "persp-fsi--cost-optimization--drive-accountability-and-motivate-engineers-to-take-action--get-executive-sponsorship-and-mandates",
+        "summary": "Senior leadership must actively champion an organization-wide shift to a FinOps culture.",
+        "full_text": "Senior leadership, including the CTO, CFO, and CIO, must actively champion an organization-wide shift to a FinOps culture. Their support is crucial for prioritizing cost accountability, allocating resources for the FinOps program, ensuring cross-functional participation, and driving compliance with FinOps requirements."
+      }
+    },
+    {
+      "id": "sec-11.6.4.3",
+      "type": "Recommendation",
+      "name": "Incentivize teams to optimize cost",
+      "properties": {
+        "toc_number": "11.6.4.3",
+        "anchor_id": "persp-fsi--cost-optimization--drive-accountability-and-motivate-engineers-to-take-action--incentivize-teams-to-optimize-cost",
+        "summary": "Align team and individual goals with cost efficiency through financial reinvestment, gamification, and performance metrics.",
+        "full_text": "Engineers and engineering teams might not be self-motivated to focus on cost optimization. It's important to align team and individual goals with cost efficiency by implementing incentives such as the following:"
+      }
+    },
+    {
+      "id": "sec-11.6.4.4",
+      "type": "Recommendation",
+      "name": "Implement showback and chargeback techniques",
+      "properties": {
+        "toc_number": "11.6.4.4",
+        "anchor_id": "persp-fsi--cost-optimization--drive-accountability-and-motivate-engineers-to-take-action--implement-showback-and-chargeback-techniques",
+        "summary": "Provide clear visibility into owned cloud resources and assign financial responsibility using formal allocation rules.",
+        "full_text": "Ensure that teams have clear visibility into the cloud resources and costs that they own. Assign financial responsibility to the appropriate individuals within the teams. Use formal mechanisms to enforce rigorous tagging and implement transparent rules for allocating shared costs."
+      }
+    },
+    {
+      "id": "sec-11.6.5",
+      "type": "Section",
+      "name": "Focus on value and TCO rather than cost",
+      "properties": {
+        "toc_number": "11.6.5",
+        "anchor_id": "persp-fsi--cost-optimization--focus-on-value-and-tco-rather-than-cost",
+        "summary": "Evaluate cloud solutions considering long-term total cost of ownership (TCO) and managed services value.",
+        "full_text": "When you evaluate cloud solutions, consider the long-term total cost of ownership (TCO). For example, self-hosting a database for an application might seem to be cheaper than using a managed database service like Cloud SQL. However, to assess the long-term value and TCO, you must consider the hidden costs that are associated with self-hosted databases. Such costs include the dedicated engineering effort for patching, scaling, security hardening, and disaster recovery, which are critical requirements for FS workloads. Managed services provide significantly higher long-term value, which offsets the infrastructure costs. Managed services provide robust compliance capabilities, have built-in reliability features, and can help to reduce your operational overhead."
+      }
+    },
+    {
+      "id": "sec-11.6.5.1",
+      "type": "Recommendation",
+      "name": "Use product-specific techniques and tools for resource optimization",
+      "properties": {
+        "toc_number": "11.6.5.1",
+        "anchor_id": "persp-fsi--cost-optimization--focus-on-value-and-tco-rather-than-cost--use-product-specific-techniques-and-tools-for-resource-optim",
+        "summary": "Leverage cost-optimization tools and features provided by Google Cloud products across compute, storage, and analytics.",
+        "full_text": "Leverage cost-optimization tools and features that are provided by Google Cloud products, such as the following:"
+      }
+    },
+    {
+      "id": "sec-11.6.5.2",
+      "type": "Recommendation",
+      "name": "Take advantage of discounts",
+      "properties": {
+        "toc_number": "11.6.5.2",
+        "anchor_id": "persp-fsi--cost-optimization--focus-on-value-and-tco-rather-than-cost--take-advantage-of-discounts",
+        "summary": "Optimize billing rates using enterprise discounts, resource-based and spend-based CUDs, Spot VMs, and region selection.",
+        "full_text": "Ensure that the billing rate for your cloud resources is as low as possible by using discounts that Google offers. The individual product and engineering teams typically manage resource optimization. The central FinOps team is responsible for optimizing billing rates because they have visibility into resource requirements across the entire organization. Therefore, they can aggregate the requirements and maximize the commitment-based discounts."
+      }
+    },
+    {
+      "id": "sec-11.7",
+      "type": "PerspectivePillar",
+      "name": "Financial services perspective: Performance optimization",
+      "properties": {
+        "toc_number": "11.7",
+        "anchor_id": "persp-fsi--performance-optimization",
+        "summary": "Overview of principles and recommendations to optimize the performance of financial services workloads in Google Cloud.",
+        "full_text": "This document in the Google Cloud Well-Architected Framework: Financial services (FS) perspective provides an overview of principles and recommendations to optimize the performance of your FS workloads in Google Cloud. The recommendations in this document align with the performance optimization pillar of the Well-Architected Framework."
+      }
+    },
+    {
+      "id": "sec-11.7.1",
+      "type": "Section",
+      "name": "Align technology performance metrics with key business indicators",
+      "properties": {
+        "toc_number": "11.7.1",
+        "anchor_id": "persp-fsi--performance-optimization--align-technology-performance-metrics-with-key-business-indic",
+        "summary": "Map performance optimization to business-value outcomes, connecting initiatives to relevant OKRs and system-level performance.",
+        "full_text": "You can map performance optimization to business-value outcomes in several ways. For example, in a buy-side research desk, a business objective could be to optimize the output per research hour or to prioritize experiments from teams that have a proven track record, such as higher Sharpe ratios. On the sell side, you can use analytics to track client interest and accordingly prioritize the throughput to AI models that support the most interesting research."
+      }
+    },
+    {
+      "id": "sec-11.7.2",
+      "type": "Section",
+      "name": "Prioritize security without sacrificing performance for unproven risks",
+      "properties": {
+        "toc_number": "11.7.2",
+        "anchor_id": "persp-fsi--performance-optimization--prioritize-security-without-sacrificing-performance-for-unpr",
+        "summary": "Maintain high security and compliance standards without prematurely discarding high-value innovations due to unproven risks.",
+        "full_text": "Security and regulatory compliance in FS organizations must be unequivocally of a high standard. Maintaining a high standard is essential to avoid losing clients and to prevent irreparable damage to an organization's brand. Often, the highest value is derived through technology innovations such as generative AI and unique, managed services like Spanner. Don't automatically discard such technology options due to a blanket misconception about prohibitive operational risk or inadequate regulatory compliance posture."
+      }
+    },
+    {
+      "id": "sec-11.7.3",
+      "type": "Section",
+      "name": "Rethink your architecture to adapt to new opportunities and requirements",
+      "properties": {
+        "toc_number": "11.7.3",
+        "anchor_id": "persp-fsi--performance-optimization--rethink-your-architecture-to-adapt-to-new-opportunities-and",
+        "summary": "Periodically rethink architecture using a cloud-first approach to achieve transformative outcomes.",
+        "full_text": "Augmenting your current architectures with cloud-based capabilities can provide significant value. To achieve more transformative outcomes, you need to periodically rethink your architecture by using a cloud-first approach."
+      }
+    },
+    {
+      "id": "sec-11.7.3.1",
+      "type": "Recommendation",
+      "name": "Use cloud-based alternatives to on-premises HPC systems and schedulers",
+      "properties": {
+        "toc_number": "11.7.3.1",
+        "anchor_id": "persp-fsi--performance-optimization--rethink-your-architecture-to-adapt-to-new-opportunities-and--use-cloud-based-alternatives-to-on-premises-hpc-systems-and",
+        "summary": "Run HPC workloads in the cloud, burst on-premises workloads, or combine Kubernetes with Kueue for simulation.",
+        "full_text": "To take advantage of higher elasticity, improved security posture, and extensive monitoring and governance capabilities, you can run HPC workloads in the cloud or burst on-premises workloads to the cloud. However, for certain numerical modeling use cases like simulation of investment strategies or XVA modeling, combining Kubernetes with Kueue might offer a more powerful solution."
+      }
+    },
+    {
+      "id": "sec-11.7.3.2",
+      "type": "Recommendation",
+      "name": "Switch to graph-based programming for simulations",
+      "properties": {
+        "toc_number": "11.7.3.2",
+        "anchor_id": "persp-fsi--performance-optimization--rethink-your-architecture-to-adapt-to-new-opportunities-and--switch-to-graph-based-programming-for-simulations",
+        "summary": "Run Monte Carlo simulations and risk calculations efficiently using graph-based execution systems like Dataflow.",
+        "full_text": "Monte Carlo simulations might be much more performant in a graph-based execution system such as Dataflow. For example, HSBC uses Dataflow to run risk calculations 16 times faster compared to their previous approach."
+      }
+    },
+    {
+      "id": "sec-11.7.3.3",
+      "type": "Recommendation",
+      "name": "Run cloud-based exchanges and trading platforms",
+      "properties": {
+        "toc_number": "11.7.3.3",
+        "anchor_id": "persp-fsi--performance-optimization--rethink-your-architecture-to-adapt-to-new-opportunities-and--run-cloud-based-exchanges-and-trading-platforms",
+        "summary": "Replatform trading applications on the cloud to benefit from resilience, elasticity, and cloud-first trading engines.",
+        "full_text": "Conversations with Google Cloud customers reveal that the 80/20 Pareto principle applies to the performance requirements of markets and trading applications."
+      }
+    },
+    {
+      "id": "sec-11.7.4",
+      "type": "Section",
+      "name": "Future-proof your technology to meet present and future business needs",
+      "properties": {
+        "toc_number": "11.7.4",
+        "anchor_id": "persp-fsi--performance-optimization--future-proof-your-technology-to-meet-present-and-future-busi",
+        "summary": "Adopt modern approaches like Data-as-a-Service and API abstraction layers to eliminate commoditized legacy friction.",
+        "full_text": "Historically, many FS organizations built proprietary technologies to gain a competitive edge. For example, in the early 2000s, successful investment banks and trading firms had their own implementations of foundational technologies such as pub-sub systems and message brokers. With the evolution of open source technologies and the cloud, such technologies have become commodities and don't offer incremental business value."
+      }
+    },
+    {
+      "id": "sec-11.7.4.1",
+      "type": "Recommendation",
+      "name": "Adopt a data-as-a-service (DaaS) approach for faster time to market and cost transparency",
+      "properties": {
+        "toc_number": "11.7.4.1",
+        "anchor_id": "persp-fsi--performance-optimization--future-proof-your-technology-to-meet-present-and-future-busi--adopt-a-data-as-a-service-daas-approach-for-faster-time-to-m",
+        "summary": "Use BigQuery sharing to build analysis-ready DaaS platforms that eliminate redundant data pipelines and ease M&A integration.",
+        "full_text": "FS organizations often evolve through a combination of organic growth and mergers and acquisitions (M&A). As a result, the organizations need to integrate disparate technologies. They also need to manage duplicate resources, such as data vendors, data licenses, and integration points. Google Cloud provides opportunities to create differentiated value in post-merger integrations."
+      }
+    },
+    {
+      "id": "sec-11.7.4.2",
+      "type": "Recommendation",
+      "name": "Build an abstraction layer to isolate existing systems and address emerging business models",
+      "properties": {
+        "toc_number": "11.7.4.2",
+        "anchor_id": "persp-fsi--performance-optimization--future-proof-your-technology-to-meet-present-and-future-busi--build-an-abstraction-layer-to-isolate-existing-systems-and-a",
+        "summary": "Use an API management system or staging layer like Spanner to isolate legacy core systems and facilitate modernization.",
+        "full_text": "Increasingly, the competitive advantage for banks isn't the core banking system but their customer experience layer. However, legacy banking systems often use monolithic applications that were developed in languages like Cobol and are integrated across the entire banking value chain. This integration made it difficult to separate the layers of the value chain, so it was nearly impossible to upgrade and modernize such systems."
+      }
+    },
+    {
+      "id": "prod-active-assist",
+      "type": "GoogleCloudProduct",
+      "name": "Active Assist",
+      "properties": {
+        "summary": "Provides intelligent recommendations across Google Cloud services to identify idle resources and underutilized commitments."
+      }
+    },
+    {
+      "id": "prod-compute-engine",
+      "type": "GoogleCloudProduct",
+      "name": "Compute Engine",
+      "properties": {
+        "summary": "Secure and customizable virtual machine services running on Google's infrastructure."
+      }
+    },
+    {
+      "id": "prod-cloud-billing",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Billing",
+      "properties": {
+        "summary": "Provides cost management, reporting, and budget tracking features for Google Cloud usage."
+      }
+    },
+    {
+      "id": "prod-finops-hub",
+      "type": "GoogleCloudProduct",
+      "name": "FinOps hub",
+      "properties": {
+        "summary": "Centralized interface to assess financial posture and evaluate FinOps maturity."
+      }
+    },
+    {
+      "id": "prod-vmware-engine",
+      "type": "GoogleCloudProduct",
+      "name": "Google Cloud VMware Engine",
+      "properties": {
+        "summary": "Fully managed service that lets you run VMware workloads on Google Cloud."
+      }
+    },
+    {
+      "id": "prod-dataflow",
+      "type": "GoogleCloudProduct",
+      "name": "Dataflow",
+      "properties": {
+        "summary": "Managed service for executing wide variety of data processing patterns using Apache Beam."
+      }
+    },
+    {
+      "id": "prod-apigee",
+      "type": "GoogleCloudProduct",
+      "name": "Apigee",
+      "properties": {
+        "summary": "API management platform to secure, design, and manage APIs."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sec-0",
+      "target": "sec-11",
+      "type": "HAS_PERSPECTIVE"
+    },
+    {
+      "source": "sec-11",
+      "target": "sec-11.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11",
+      "target": "sec-11.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11",
+      "target": "sec-11.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.3",
+      "target": "sec-11.3.1",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.3",
+      "target": "sec-11.3.2",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.3",
+      "target": "sec-11.3.3",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.3.1",
+      "target": "sec-11.3.1.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.3.1.1",
+      "target": "tbl-11.3.1.1-01",
+      "type": "CONTAINS_TABLE"
+    },
+    {
+      "source": "tbl-11.3.1.1-01",
+      "target": "row-11.3.1.1-01",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-11.3.1.1-01",
+      "target": "row-11.3.1.1-02",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-11.3.1.1-01",
+      "target": "row-11.3.1.1-03",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "sec-11.3.2",
+      "target": "sec-11.3.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.3.2",
+      "target": "sec-11.3.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.3.2",
+      "target": "sec-11.3.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.3.3",
+      "target": "sec-11.3.3.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.3.3",
+      "target": "sec-11.3.3.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.3.3",
+      "target": "sec-11.3.3.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.3.1.1",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.3.1.1",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.3.1.1",
+      "target": "metric-opentelemetry",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-11.3.1.1",
+      "target": "metric-prometheus",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.3.1.1",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.3.2.2",
+      "target": "prod-cloud-load-balancing",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.3.2.3",
+      "target": "prod-cloud-build",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.3.2.3",
+      "target": "prod-cloud-deploy",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.3",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.3",
+      "target": "prod-looker",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4",
+      "target": "sec-11.4.1",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.4",
+      "target": "sec-11.4.2",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.4",
+      "target": "sec-11.4.3",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.4",
+      "target": "sec-11.4.4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.4",
+      "target": "sec-11.4.5",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.4",
+      "target": "sec-11.4.6",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.4",
+      "target": "sec-11.4.7",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.5",
+      "target": "sec-11.5.1",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.5",
+      "target": "sec-11.5.2",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.5",
+      "target": "sec-11.5.3",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.5",
+      "target": "sec-11.5.4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.5",
+      "target": "sec-11.5.5",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.5",
+      "target": "sec-11.5.6",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.5",
+      "target": "sec-11.5.7",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-11.4.1",
+      "target": "prod-identity-and-access-management",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.1",
+      "target": "prod-vpc-service-controls",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.1",
+      "target": "prod-terraform",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.1",
+      "target": "prod-cloud-build",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.1",
+      "target": "prod-security-command-center",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.2",
+      "target": "prod-identity-and-access-management",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.2",
+      "target": "prod-chrome-enterprise-premium",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.2",
+      "target": "prod-identity-platform",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.2",
+      "target": "prod-private-service-connect",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.2",
+      "target": "prod-identity-aware-proxy",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.3",
+      "target": "prod-cloud-build",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.3",
+      "target": "prod-artifact-registry",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.3",
+      "target": "prod-security-command-center",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.3",
+      "target": "prod-binary-authorization",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.3",
+      "target": "prod-assured-open-source-software",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.4",
+      "target": "prod-mandiant",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.4",
+      "target": "prod-google-cloud-armor",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.4",
+      "target": "prod-security-command-center",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.4",
+      "target": "prod-google-security-operations",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.5",
+      "target": "prod-gemini-enterprise-agent-platform",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.5",
+      "target": "prod-google-security-operations",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.6",
+      "target": "prod-assured-workloads",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.6",
+      "target": "prod-sensitive-data-protection",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.6",
+      "target": "prod-cloud-audit-logs",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.4.6",
+      "target": "prod-cloud-kms",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.2",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.2",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.2",
+      "target": "prod-cloud-storage",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.3",
+      "target": "prod-migs",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.3",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.4",
+      "target": "diag-11.5.4-01",
+      "type": "ILLUSTRATED_BY"
+    },
+    {
+      "source": "sec-11.5.4",
+      "target": "diag-11.5.4-02",
+      "type": "ILLUSTRATED_BY"
+    },
+    {
+      "source": "sec-11.5.5",
+      "target": "prod-cloud-storage",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.6",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.6",
+      "target": "prod-cloud-storage",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.6",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.6",
+      "target": "prod-migs",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.6",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.7",
+      "target": "prod-terraform",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.7",
+      "target": "prod-eventarc",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.5.7",
+      "target": "prod-workflows",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11",
+      "target": "sec-11.4",
+      "type": "HAS_PERSPECTIVE"
+    },
+    {
+      "source": "sec-11",
+      "target": "sec-11.5",
+      "type": "HAS_PERSPECTIVE"
+    },
+    {
+      "source": "sec-11.6",
+      "target": "sec-11.6.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.6.1",
+      "target": "sec-11.6.1.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6.1",
+      "target": "sec-11.6.1.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6",
+      "target": "sec-11.6.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.6.2",
+      "target": "diag-11.6.2",
+      "type": "ILLUSTRATED_BY"
+    },
+    {
+      "source": "diag-11.6.2",
+      "target": "sec-11.6.2",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "sec-11.6.2",
+      "target": "sec-11.6.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6.2",
+      "target": "sec-11.6.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6",
+      "target": "sec-11.6.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.6",
+      "target": "sec-11.6.4",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.6.4",
+      "target": "sec-11.6.4.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6.4",
+      "target": "sec-11.6.4.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6.4",
+      "target": "sec-11.6.4.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6.4",
+      "target": "sec-11.6.4.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6",
+      "target": "sec-11.6.5",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.6.5",
+      "target": "sec-11.6.5.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6.5",
+      "target": "sec-11.6.5.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.7",
+      "target": "sec-11.7.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.7",
+      "target": "sec-11.7.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.7",
+      "target": "sec-11.7.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.7.3",
+      "target": "sec-11.7.3.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.7.3",
+      "target": "sec-11.7.3.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.7.3",
+      "target": "sec-11.7.3.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.7",
+      "target": "sec-11.7.4",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-11.7.4",
+      "target": "sec-11.7.4.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.7.4",
+      "target": "sec-11.7.4.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-11.6.1.1",
+      "target": "prod-active-assist",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.1.1",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.1.1",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.1.1",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.1.1",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.1.2",
+      "target": "prod-cloud-billing",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.1.2",
+      "target": "prod-finops-hub",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.2.1",
+      "target": "prod-cloud-billing",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.2.1",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.2.1",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.2.2",
+      "target": "prod-looker",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.5",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.5.1",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.5.1",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.5.1",
+      "target": "prod-cloud-storage",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.5.1",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.6.5.1",
+      "target": "prod-vmware-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.7.2",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.7.3.2",
+      "target": "prod-dataflow",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.7.4.1",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.7.4.2",
+      "target": "prod-apigee",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-11.7.4.2",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Employee Self-Service HR Portal - Architecture Overview</title>
+</head>
+<body>
+  <h1 id="title">Employee Self-Service HR Portal - Architecture Overview</h1>
+  <p>Owner: Corporate IT. Draft 0.3.</p>
+
+  <h2 id="context">1. Context</h2>
+  <p>The portal lets 9,000 employees view payslips, request leave, and update personal details. It replaces an on-premises application and will run on Google Cloud.</p>
+
+  <h2 id="architecture">2. Architecture</h2>
+  <p>The portal is a web application on Compute Engine with a Cloud SQL for MySQL database in us-central1. Payslip PDFs are stored in Cloud Storage.</p>
+
+  <h2 id="operations">3. Operations</h2>
+  <p>We intend to define SLOs at some point. Monitoring will be considered once the portal is live. Infrastructure as code and CI/CD pipelines are desirable for the future. Incident management will follow the general IT process. Capacity planning is something we should look at. Postmortems may be introduced later.</p>
+
+  <h2 id="security">4. Security</h2>
+  <p>Security is important for HR data. Encryption is a topic we are aware of. Zero trust is an interesting idea for later. We know the data is sensitive and that data classification exists. Compliance with GDPR and other regulations should be checked. Vulnerability scanning might be useful. Threat modeling has not been done yet.</p>
+
+  <h2 id="reliability">5. Reliability</h2>
+  <p>The portal should be reliable. Backups are on our list. Disaster recovery and RTO and RPO targets need to be discussed with the business. High availability across zones could be added if needed. Failover testing is not planned.</p>
+
+  <h2 id="cost">6. Cost</h2>
+  <p>Cost should be kept under control. Labels and budgets could help. We have heard about committed use discounts. Rightsizing may be considered after go-live.</p>
+
+  <h2 id="performance">7. Performance</h2>
+  <p>Performance should be acceptable for employees. Autoscaling is an option we may look at. Load testing is not planned.</p>
+
+  <h2 id="sustainability">8. Sustainability</h2>
+  <p>Sustainability and the carbon footprint of the portal are topics the company cares about in general. Low-carbon regions were not considered.</p>
+</body>
+</html>

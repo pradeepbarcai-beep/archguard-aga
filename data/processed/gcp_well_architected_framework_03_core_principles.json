@@ -1,0 +1,157 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "3. Core principles",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "3",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "3 Core principles"
+    ],
+    "token_usage": {
+      "prompt_tokens": 13865,
+      "output_tokens": 2007,
+      "cached_tokens": 0,
+      "total_tokens": 15872
+    },
+    "external_references": [
+      "sec-0"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "sec-3",
+      "type": "Section",
+      "name": "Core principles",
+      "properties": {
+        "toc_number": "3",
+        "anchor_id": "framework--core-principles",
+        "summary": "Core foundational principles to review before exploring the Well-Architected Framework pillars.",
+        "full_text": "Before you explore the recommendations in each pillar of the Well-Architected Framework, review the following core principles:"
+      }
+    },
+    {
+      "id": "sec-3.1",
+      "type": "CorePrinciple",
+      "name": "Design for change",
+      "properties": {
+        "toc_number": "3.1",
+        "anchor_id": "framework--core-principles--design-for-change",
+        "summary": "Build development and production processes that enable regular delivery of small changes and fast feedback.",
+        "full_text": "No system is static. The needs of its users, the goals of the team that builds the system, and the system itself are constantly changing. With the need for change in mind, build a development and production process that enables teams to regularly deliver small changes and get fast feedback on those changes. Consistently demonstrating the ability to deploy changes helps to build trust with stakeholders, including the teams responsible for the system, and the users of the system. Using DORA's software delivery metrics can help your team monitor the speed, ease, and safety of making changes to the system."
+      }
+    },
+    {
+      "id": "sec-3.2",
+      "type": "CorePrinciple",
+      "name": "Document your architecture",
+      "properties": {
+        "toc_number": "3.2",
+        "anchor_id": "framework--core-principles--document-your-architecture",
+        "summary": "Establish clear, useful, and well-maintained documentation to enable team communication, collaboration, and informed design decisions.",
+        "full_text": "When you start to move your workloads to the cloud or build your applications, lack of documentation about the system can be a major obstacle. Documentation is especially important for correctly visualizing the architecture of your current deployments.\nQuality documentation isn't achieved by producing a specific amount of documentation, but by how clear content is, how useful it is, and how it's maintained as the system changes.\nA properly documented cloud architecture establishes a common language and standards, which enable cross-functional teams to communicate and collaborate effectively. The documentation also provides the information that's necessary to identify and guide future design decisions. Documentation should be written with your use cases in mind, to provide context for the design decisions.\nOver time, your design decisions will evolve and change. The change history provides the context that your teams require to align initiatives, avoid duplication, and measure performance changes effectively over time. Change logs are particularly valuable when you onboard a new cloud architect who is not yet familiar with your current design, strategy, or history.\nAnalysis by DORA has found a clear link between documentation quality and organizational performance — the organization's ability to meet their performance and profitability goals."
+      }
+    },
+    {
+      "id": "sec-3.3",
+      "type": "CorePrinciple",
+      "name": "Simplify your design and use fully managed services",
+      "properties": {
+        "toc_number": "3.3",
+        "anchor_id": "framework--core-principles--simplify-your-design-and-use-fully-managed-services",
+        "summary": "Keep architectures simple and utilize fully managed services to minimize operational risks and maintenance efforts.",
+        "full_text": "Simplicity is crucial for design. If your architecture is too complex to understand, it will be difficult to implement the design and manage it over time. Where feasible, use fully managed services to minimize the risks, time, and effort associated with managing and maintaining baseline systems.\nIf you're already running your workloads in production, test with managed services to see how they might help to reduce operational complexities. If you're developing new workloads, then start simple, establish a minimal viable product (MVP), and resist the urge to over-engineer. You can identify exceptional use cases, iterate, and improve your systems incrementally over time."
+      }
+    },
+    {
+      "id": "sec-3.4",
+      "type": "CorePrinciple",
+      "name": "Decouple your architecture",
+      "properties": {
+        "toc_number": "3.4",
+        "anchor_id": "framework--core-principles--decouple-your-architecture",
+        "summary": "Separate applications and service components into independent modules to increase delivery speed and flexibility.",
+        "full_text": "Research from DORA shows that architecture is an important predictor for achieving continuous delivery. Decoupling is a technique that's used to separate your applications and service components into smaller components that can operate independently. For example, you might separate a monolithic application stack into individual service components. In a loosely coupled architecture, an application can run its functions independently, regardless of the various dependencies.\nA decoupled architecture gives you increased flexibility to do the following:\n- Apply independent upgrades.\n- Enforce specific security controls.\n- Establish reliability goals for each subsystem.\n- Monitor health.\n- Granularly control performance and cost parameters.\nYou can start the decoupling process early in your design phase or incorporate it as part of your system upgrades as you scale."
+      }
+    },
+    {
+      "id": "sec-3.5",
+      "type": "CorePrinciple",
+      "name": "Use a stateless architecture",
+      "properties": {
+        "toc_number": "3.5",
+        "anchor_id": "framework--core-principles--use-a-stateless-architecture",
+        "summary": "Design applications without local dependencies using shared storage or cached services to improve reliability and scalability.",
+        "full_text": "A stateless architecture can increase both the reliability and scalability of your applications.\nStateful applications rely on various dependencies to perform tasks, such as local caching of data. Stateful applications often require additional mechanisms to capture progress and restart gracefully. Stateless applications can perform tasks without significant local dependencies by using shared storage or cached services. A stateless architecture enables your applications to scale up quickly with minimum boot dependencies. The applications can withstand hard restarts, have lower downtime, and provide better performance for end users."
+      }
+    },
+    {
+      "id": "metric-dora",
+      "type": "MetricOrFramework",
+      "name": "DORA's software delivery metrics",
+      "properties": {
+        "summary": "Metrics used to monitor the speed, ease, and safety of making changes to software systems."
+      }
+    },
+    {
+      "id": "persona-cloud-architect",
+      "type": "Persona",
+      "name": "Cloud architect",
+      "properties": {
+        "summary": "Technical professional responsible for designing cloud environments and guiding design decisions."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sec-0",
+      "target": "sec-3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-3",
+      "target": "sec-3.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-3",
+      "target": "sec-3.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-3",
+      "target": "sec-3.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-3",
+      "target": "sec-3.4",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-3",
+      "target": "sec-3.5",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-3.1",
+      "target": "metric-dora",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-3.2",
+      "target": "persona-cloud-architect",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-3.2",
+      "target": "metric-dora",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-3.4",
+      "target": "metric-dora",
+      "type": "REFERENCES"
+    }
+  ]
+}

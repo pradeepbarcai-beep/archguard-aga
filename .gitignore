@@ -1,0 +1,32 @@
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+*.py[cod]
+
+# ArchGuard runtime environment created by the archguard-setup skill
+.archguard/
+
+# APM install output when the package is installed into this repository for testing
+apm_modules/
+.agents/
+.claude/
+.github/agents/
+.github/instructions/
+.github/prompts/
+.github/skills/
+.cursor/
+.opencode/
+.mcp.json
+
+# Local Devin CLI session data and configuration
+.devin/
+
+# Generated assessment reports
+data/reports/*
+!data/reports/.gitkeep
+
+# Saved parts of unfinished knowledge graph extractions (kg_extraction resume data)
+data/processed/.partial/

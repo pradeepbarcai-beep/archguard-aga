@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fraud Detection Inference Service on Google Cloud</title>
+</head>
+<body>
+  <h1 id="title">Fraud Detection Inference Service on Google Cloud</h1>
+  <p>Owner: Risk Engineering. Version 1.4.</p>
+
+  <h2 id="context">1. Context</h2>
+  <p>The fraud detection service scores card transactions in real time for a regional bank. Every authorization request calls the service, which returns a fraud score within the authorization flow. The service is subject to PCI DSS and local financial regulations.</p>
+
+  <h2 id="architecture">2. Architecture</h2>
+  <figure>
+    <img src="fraud-architecture.png" alt="Cloud Run inference service in two regions behind an internal Application Load Balancer, Vertex AI Endpoints with GPU nodes, Cloud SQL for PostgreSQL with high availability, Memorystore feature cache">
+    <figcaption>Figure 1: Fraud scoring request path.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Component</th><th>Service</th></tr></thead>
+    <tbody>
+      <tr><td>API layer</td><td>Cloud Run services in europe-west1 and europe-west4</td></tr>
+      <tr><td>Model serving</td><td>Vertex AI Endpoints, n1-standard-16 with 2 x NVIDIA T4 GPUs, 6 replicas always on per region</td></tr>
+      <tr><td>Feature cache</td><td>Memorystore for Redis</td></tr>
+      <tr><td>Case data</td><td>Cloud SQL for PostgreSQL, regional high availability configuration with cross-region read replica</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="security">3. Security and compliance</h2>
+  <ul>
+    <li>All services run in a dedicated project inside a VPC Service Controls perimeter; Cloud Run uses internal ingress only and is reachable through the internal load balancer.</li>
+    <li>Each service uses a dedicated user-managed service account with least-privilege IAM roles; no service account keys exist.</li>
+    <li>Data at rest is encrypted with customer-managed encryption keys (CMEK) in Cloud KMS; card numbers are tokenized before reaching the service.</li>
+    <li>Secret Manager stores database credentials; access is audited with Cloud Audit Logs Data Access logs.</li>
+    <li>Security Command Center is enabled and findings are reviewed by the security operations team.</li>
+    <li>All data stays in EU regions to meet data residency regulations.</li>
+  </ul>
+
+  <h2 id="reliability">4. Reliability</h2>
+  <ul>
+    <li>The service is deployed active-active in europe-west1 and europe-west4. If one region fails, the load balancer routes traffic to the other region.</li>
+    <li>If the model endpoint times out after 150 ms, the API returns a rules-based fallback score so authorizations are never blocked.</li>
+    <li>Cloud SQL uses regional high availability with automatic failover, daily backups, and point-in-time recovery.</li>
+    <li>The availability target is 99.99% because the service is on the payment authorization critical path.</li>
+  </ul>
+
+  <h2 id="performance">5. Performance</h2>
+  <p>The p99 latency target is 100 ms. GPU nodes are used for all inference requests. The feature cache keeps the latest customer features in memory.</p>
+
+  <h2 id="deployment">6. Deployment and operations</h2>
+  <p>New model versions are trained by a data scientist in a notebook and uploaded manually to the endpoint through the console. Cloud Run revisions are deployed with gcloud commands from a developer laptop. Infrastructure was created manually and is documented in a wiki page. There is no dedicated monitoring dashboard; the team checks logs in Cloud Logging when the payments team reports a problem. Model accuracy is reviewed once a year.</p>
+
+  <h2 id="capacity">7. Capacity and cost</h2>
+  <p>To be safe during peak shopping periods, 6 GPU replicas per region are kept running at all times, sized for the expected peak of the year. Average utilization is about 12%. Cloud costs are paid by the central IT budget, and the team does not receive cost reports.</p>
+</body>
+</html>

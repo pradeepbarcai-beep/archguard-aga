@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Departmental File Server Lift-and-Shift</title>
+</head>
+<body>
+  <h1 id="title">Departmental File Server Lift-and-Shift</h1>
+  <p>Owner: Facilities Department. Version 1.0.</p>
+
+  <h2 id="context">1. Context</h2>
+  <p>The facilities department shares floor plans and contractor documents on an old Windows file server in the office. The hardware is out of support, so the server will be copied to Google Cloud as it is.</p>
+
+  <h2 id="architecture">2. Architecture</h2>
+  <p>A single Windows Server virtual machine on Compute Engine with a public IP address will run in one zone. The existing disk image is copied to the VM. Users connect to the file share over the internet.</p>
+
+  <h2 id="access">3. Access</h2>
+  <p>The administrator account and password from the old server are reused. Contractors receive the same shared login.</p>
+
+  <h2 id="operations">4. Operations</h2>
+  <p>The departmental IT contact logs in to the server when users report a problem. Changes are made by hand on the server.</p>
+
+  <h2 id="data">5. Data</h2>
+  <p>All files are kept forever. Nobody has checked which folders are still used.</p>
+
+  <h2 id="cost">6. Cost</h2>
+  <p>The server runs all the time on a large machine type so that it is never slow.</p>
+</body>
+</html>

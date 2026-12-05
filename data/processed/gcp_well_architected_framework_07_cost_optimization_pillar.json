@@ -1,0 +1,1158 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "7. Well-Architected Framework: Cost optimization pillar",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "7",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "7 Well-Architected Framework: Cost optimization pillar (own content only; its subsections are extracted separately); 7.1 Evaluate workloads using an agent skill; 7.2 Core principles; 7.3 Contributors; 7.4 Align cloud spending with business value; 7.5 Foster a culture of cost awareness",
+      "7.6 Optimize resource usage; 7.7 Optimize continuously"
+    ],
+    "token_usage": {
+      "prompt_tokens": 38848,
+      "output_tokens": 18750,
+      "cached_tokens": 0,
+      "total_tokens": 57598
+    },
+    "external_references": [
+      "sec-0"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "sec-7",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Cost optimization pillar",
+      "properties": {
+        "toc_number": "7",
+        "anchor_id": "pillar-cost-optimization",
+        "summary": "Describes principles and recommendations to optimize the cost of your workloads in Google Cloud.",
+        "full_text": "The cost optimization pillar in the Google Cloud Well-Architected Framework describes principles and recommendations to optimize the cost of your workloads in Google Cloud.\nThe intended audience includes the following:\n- CTOs, CIOs, CFOs, and other executives who are responsible for strategic cost management.\n- Architects, developers, administrators, and operators who make decisions that affect cost at all the stages of an organization's cloud journey.\nThe cost models for on-premises and cloud workloads differ significantly. On-premises IT costs include capital expenditure (CapEx) and operational expenditure (OpEx). On-premises hardware and software assets are acquired and the acquisition costs are depreciated over the operating life of the assets. In the cloud, the costs for most cloud resources are treated as OpEx, where costs are incurred when the cloud resources are consumed. This fundamental difference underscores the importance of the following core principles of cost optimization.\nNote: You might be able to classify the cost of some Google Cloud services (like Compute Engine sole-tenant nodes) as capital expenditure. For more information, see Sole-tenancy accounting FAQ.\nFor cost optimization principles and recommendations that are specific to AI and ML workloads, see AI and ML perspective: Cost optimization in the Well-Architected Framework."
+      }
+    },
+    {
+      "id": "sec-7.1",
+      "type": "Section",
+      "name": "Evaluate workloads using an agent skill",
+      "properties": {
+        "toc_number": "7.1",
+        "anchor_id": "pillar-cost-optimization--evaluate-workloads-using-an-agent-skill",
+        "summary": "Provides the agent skill configuration to evaluate workloads against the cost optimization pillar.",
+        "full_text": "To enable AI agents to evaluate your cloud workloads against the principles and recommendations in this pillar, use the google-cloud-waf-cost-optimization skill, which is available in the Google Agent Skills repository in GitHub.\nTo install the skill, run the following command in your agent's client or terminal:\nnpx skills add google/skills --skill google-cloud-waf-cost-optimization\nWhen prompted, specify the AI agents for which you want to install the skill and set the installation scope (project or global).\nIf you've already installed the skill, you can update it to the latest version by running the following command:\nnpx skills update\nNote: If npx is not available in your environment, install Node.js, which includes npm and npx."
+      }
+    },
+    {
+      "id": "sec-7.2",
+      "type": "Section",
+      "name": "Core principles",
+      "properties": {
+        "toc_number": "7.2",
+        "anchor_id": "pillar-cost-optimization--core-principles",
+        "summary": "Outlines the core principles of the cost optimization pillar mapped to cloud FinOps.",
+        "full_text": "The recommendations in the cost optimization pillar of the Well-Architected Framework are mapped to the following core principles:\n- Align cloud spending with business value: Ensure that your cloud resources deliver measurable business value by aligning IT spending with business objectives.\n- Foster a culture of cost awareness: Ensure that people across your organization consider the cost impact of their decisions and activities, and ensure that they have access to the cost information required to make informed decisions.\n- Optimize resource usage: Provision only the resources that you need, and pay only for the resources that you consume.\n- Optimize continuously: Continuously monitor your cloud resource usage and costs, and proactively make adjustments as needed to optimize your spending. This approach involves identifying and addressing potential cost inefficiencies before they become significant problems.\nThese principles are closely aligned with the core tenets of cloud FinOps. FinOps is relevant to any organization, regardless of its size or maturity in the cloud. By adopting these principles and following the related recommendations, you can control and optimize costs throughout your journey in the cloud."
+      }
+    },
+    {
+      "id": "sec-7.3",
+      "type": "Section",
+      "name": "Contributors",
+      "properties": {
+        "toc_number": "7.3",
+        "anchor_id": "pillar-cost-optimization--contributors",
+        "summary": "Lists authors and contributors for the cost optimization pillar.",
+        "full_text": "Author: Nicolas Pintaux | Customer Engineer, Application Modernization Specialist\nOther contributors:\n- Anuradha Bajpai | Solutions Architect\n- Daniel Lees | Cloud Security Architect\n- Eric Lam | Head of Google Cloud FinOps\n- Fernando Rubbo | Cloud Solutions Architect\n- Filipe Gracio, PhD | Customer Engineer, AI/ML Specialist\n- Gary Harmson | Principal Architect\n- Jose Andrade | Customer Engineer, SRE Specialist\n- Kent Hua | Solutions Manager\n- Kumar Dhanagopal | Cross-Product Solution Developer\n- Marwan Al Shawi | Partner Customer Engineer\n- Radhika Kanakam | Program Lead, Google Cloud Well-Architected Framework\n- Samantha He | Technical Writer\n- Steve McGhee | Reliability Advocate\n- Sergei Lilichenko | Solutions Architect\n- Wade Holmes | Global Solutions Director\n- Zach Seils | Networking Specialist"
+      }
+    },
+    {
+      "id": "sec-7.4",
+      "type": "Principle",
+      "name": "Align cloud spending with business value",
+      "properties": {
+        "toc_number": "7.4",
+        "anchor_id": "pillar-cost-optimization--align-cloud-spending-business-value",
+        "summary": "Provides recommendations to align your use of Google Cloud resources with your organization's business goals.",
+        "full_text": "This principle in the cost optimization pillar of the Google Cloud Well-Architected Framework provides recommendations to align your use of Google Cloud resources with your organization's business goals."
+      }
+    },
+    {
+      "id": "sec-7.4.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "7.4.1",
+        "anchor_id": "pillar-cost-optimization--align-cloud-spending-business-value--principle-overview",
+        "summary": "Overview of maximizing business value and minimizing total cost of ownership.",
+        "full_text": "To effectively manage cloud costs, you need to maximize the business value that the cloud resources provide and minimize the total cost of ownership (TCO). When you evaluate the resource options for your cloud workloads, consider not only the cost of provisioning and using the resources, but also the cost of managing them. For example, virtual machines (VMs) on Compute Engine might be a cost-effective option for hosting applications. However, when you consider the overhead to maintain, patch, and scale the VMs, the TCO can increase. On the other hand, serverless services like Cloud Run can offer greater business value. The lower operational overhead lets your team focus on core activities and helps to increase agility.\nTo ensure that your cloud resources deliver optimal value, evaluate the following factors:\n- Provisioning and usage costs: The expenses incurred when you purchase, provision, or consume resources.\n- Management costs: The recurring expenses for operating and maintaining resources, including tasks like patching, monitoring, and scaling.\n- Indirect costs: The costs that you might incur to manage issues like downtime, data loss, or security breaches.\n- Business impact: The potential benefits from the resources, like increased revenue, improved customer satisfaction, and faster time to market.\nBy aligning cloud spending with business value, you get the following benefits:\n- Value-driven decisions: Your teams are encouraged to prioritize solutions that deliver the greatest business value and to consider both short-term and long-term cost implications.\n- Informed resource choice: Your teams have the information and knowledge that they need to assess the business value and TCO of various deployment options, so they choose resources that are cost-effective.\n- Cross-team alignment: Cross-functional collaboration between business, finance, and technical teams ensures that cloud decisions are aligned with the overall objectives of the organization."
+      }
+    },
+    {
+      "id": "sec-7.4.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "7.4.2",
+        "anchor_id": "pillar-cost-optimization--align-cloud-spending-business-value--recommendations",
+        "summary": "Group of recommendations for aligning cloud spending with business objectives.",
+        "full_text": "To align cloud spending with business objectives, consider the following recommendations."
+      }
+    },
+    {
+      "id": "sec-7.4.2.1",
+      "type": "Recommendation",
+      "name": "Prioritize managed services and serverless products",
+      "properties": {
+        "toc_number": "7.4.2.1",
+        "anchor_id": "pillar-cost-optimization--align-cloud-spending-business-value--recommendations--prioritize-managed-services-and-serverless-products",
+        "summary": "Choose managed services and serverless products to reduce operational overhead.",
+        "full_text": "Whenever possible, choose managed services and serverless products to reduce operational overhead and maintenance costs. This choice lets your teams concentrate on their core business activities. They can accelerate the delivery of new features and functionalities, and help drive innovation and value.\nThe following are examples of how you can implement this recommendation:\n- To run PostgreSQL, MySQL, or Microsoft SQL Server databases, use Cloud SQL instead of deploying those databases on VMs.\n- To run and manage Kubernetes clusters, use Google Kubernetes Engine (GKE) Autopilot instead of deploying containers on VMs.\n- For your Apache Hadoop or Apache Spark processing needs, use Managed Service for Apache Spark. Per-second billing can help to achieve significantly lower TCO when compared to on-premises data lakes."
+      }
+    },
+    {
+      "id": "sec-7.4.2.2",
+      "type": "Recommendation",
+      "name": "Balance cost efficiency with business agility",
+      "properties": {
+        "toc_number": "7.4.2.2",
+        "anchor_id": "pillar-cost-optimization--align-cloud-spending-business-value--recommendations--balance-cost-efficiency-with-business-agility",
+        "summary": "Balance cost goals with the need for flexible infrastructure and rapid innovation.",
+        "full_text": "Controlling costs and optimizing resource utilization are important goals. However, you must balance these goals with the need for flexible infrastructure that lets you innovate rapidly, respond quickly to changes, and deliver value faster. The following are examples of how you can achieve this balance:\n- Adopt DORA metrics for software delivery performance. Metrics like change failure rate (CFR), time to detect (TTD), and time to restore (TTR) can help to identify and fix bottlenecks in your development and deployment processes. By reducing downtime and accelerating delivery, you can achieve both operational efficiency and business agility.\n- Follow Site Reliability Engineering (SRE) practices to improve operational reliability. SRE's focus on automation, observability, and incident response can lead to reduced downtime, lower recovery time, and higher customer satisfaction. By minimizing downtime and improving operational reliability, you can prevent revenue loss and avoid the need to overprovision resources as a safety net to handle outages."
+      }
+    },
+    {
+      "id": "sec-7.4.2.3",
+      "type": "Recommendation",
+      "name": "Enable self-service optimization",
+      "properties": {
+        "toc_number": "7.4.2.3",
+        "anchor_id": "pillar-cost-optimization--align-cloud-spending-business-value--recommendations--enable-self-service-optimization",
+        "summary": "Provide teams with self-service tools to provision, manage, and optimize resources autonomously.",
+        "full_text": "Encourage a culture of experimentation and exploration by providing your teams with self-service cost optimization tools, observability tools, and resource management platforms. Let them provision, manage, and optimize their cloud resources autonomously. This approach helps to foster a sense of ownership, accelerate innovation, and ensure that teams can respond quickly to changing needs while being mindful of cost efficiency."
+      }
+    },
+    {
+      "id": "sec-7.4.2.4",
+      "type": "Recommendation",
+      "name": "Adopt and implement FinOps",
+      "properties": {
+        "toc_number": "7.4.2.4",
+        "anchor_id": "pillar-cost-optimization--align-cloud-spending-business-value--recommendations--adopt-and-implement-finops",
+        "summary": "Establish a collaborative FinOps environment to balance cost and value.",
+        "full_text": "Adopt FinOps to establish a collaborative environment where everyone is empowered to make informed decisions that balance cost and value. FinOps fosters financial accountability and promotes effective cost optimization in the cloud."
+      }
+    },
+    {
+      "id": "sec-7.4.2.5",
+      "type": "Recommendation",
+      "name": "Promote a value-driven and TCO-aware mindset",
+      "properties": {
+        "toc_number": "7.4.2.5",
+        "anchor_id": "pillar-cost-optimization--align-cloud-spending-business-value--recommendations--promote-a-value-driven-and-tco-aware-mindset",
+        "summary": "Encourage holistic thinking around cloud spending emphasizing TCO and unit economics.",
+        "full_text": "Encourage your team members to adopt a holistic attitude toward cloud spending, with an emphasis on TCO and not just upfront costs. Use techniques like value stream mapping to visualize and analyze the flow of value through your software delivery process and to identify areas for improvement.\nGain a granular understanding of cost drivers by using unit costing for your applications and services. Adopt unit economics to balance costs against revenue or business metrics. By correlating cloud spending with business units of measure, such as revenue per customer or transaction volume, you can measure unit margins and verify that increasing spend is driven by profitable growth. When you balance cost against revenue, your organization can distinguish between operational inefficiency and healthy scaling. This helps you identify when further cloud investments are justified. For more information, see Maximize business value with cloud FinOps."
+      }
+    },
+    {
+      "id": "sec-7.5",
+      "type": "Principle",
+      "name": "Foster a culture of cost awareness",
+      "properties": {
+        "toc_number": "7.5",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness",
+        "summary": "Promote cost awareness across the organization and ensure teams have necessary cost data.",
+        "full_text": "This principle in the cost optimization pillar of the Google Cloud Well-Architected Framework provides recommendations to promote cost awareness across your organization and ensure that team members have the cost information that they need to make informed decisions.\nConventionally, the responsibility for cost management might be centralized to a few select stakeholders and primarily focused on initial project architecture decisions. However, team members across all cloud user roles (analyst, architect, developer, or administrator) can help to reduce the cost of your resources in Google Cloud. By sharing cost data appropriately, you can empower team members to make cost-effective decisions throughout their development and deployment processes."
+      }
+    },
+    {
+      "id": "sec-7.5.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "7.5.1",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--principle-overview",
+        "summary": "Overview of stakeholder cost visibility and organizational cost accountability.",
+        "full_text": "Stakeholders across various roles—product owners, developers, deployment engineers, administrators, and financial analysts—need visibility into relevant cost data and its relationship to business value. When provisioning and managing cloud resources, they need the following data:\n- Projected resource costs: Cost estimates at the time of design and deployment.\n- Real-time resource usage costs: Up-to-date cost data that can be used for ongoing monitoring and budget validation.\n- Costs mapped to business metrics: Insights into how cloud spending affects key performance indicators (KPIs), to enable teams to identify cost-effective strategies.\nEvery individual might not need access to raw cost data. However, promoting cost awareness across all roles is crucial because individual decisions can affect costs.\nBy promoting cost visibility and ensuring clear ownership of cost management practices, you ensure that everyone is aware of the financial implications of their choices and everyone actively contributes to the organization's cost optimization goals. Whether through a centralized FinOps team or a distributed model, establishing accountability is crucial for effective cost optimization efforts."
+      }
+    },
+    {
+      "id": "sec-7.5.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "7.5.2",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--recommendations",
+        "summary": "Group of recommendations for fostering a culture of cost awareness.",
+        "full_text": "To promote cost awareness and ensure that your team members have the cost information that they need to make informed decisions, consider the following recommendations."
+      }
+    },
+    {
+      "id": "sec-7.5.2.1",
+      "type": "Recommendation",
+      "name": "Provide organization-wide cost visibility",
+      "properties": {
+        "toc_number": "7.5.2.1",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--recommendations--provide-organization-wide-cost-visibility",
+        "summary": "Achieve organization-wide cost visibility through standardized calculation, tools, and transparency.",
+        "full_text": "To achieve organization-wide cost visibility, the teams that are responsible for cost management can take the following actions:\n- Standardize cost calculation and budgeting: Use a consistent method to determine the full costs of cloud resources, after factoring in discounts and shared costs. Establish clear and standardized budgeting processes that align with your organization's goals and enable proactive cost management.\n- Use standardized cost management and visibility tools : Use appropriate tools that provide real-time insights into cloud spending and generate regular (for example, weekly) cost progression snapshots. These tools enable proactive budgeting, forecasting, and identification of optimization opportunities. The tools could be cloud provider tools (like the Google Cloud Billing dashboard), third-party solutions, or open-source solutions like the Cost Attribution solution.\n- Implement a cost allocation system: Allocate a portion of the overall cloud budget to each team or project. Such an allocation gives the teams a sense of ownership over cloud spending and encourages them to make cost-effective decisions within their allocated budget.\n- Promote transparency: Encourage teams to discuss cost implications during the design and decision-making processes. Create a safe and supportive environment for sharing ideas and concerns related to cost optimization. Some organizations use positive reinforcement mechanisms like leaderboards or recognition programs. If your organization has restrictions on sharing raw cost data due to business concerns, explore alternative approaches for sharing cost information and insights. For example, consider sharing aggregated metrics (like the total cost for an environment or feature) or relative metrics (like the average cost per transaction or user)."
+      }
+    },
+    {
+      "id": "sec-7.5.2.2",
+      "type": "Recommendation",
+      "name": "Understand how cloud resources are billed",
+      "properties": {
+        "toc_number": "7.5.2.2",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--recommendations--understand-how-cloud-resources-are-billed",
+        "summary": "Use pricing calculators and product documentation to understand regional and usage-based billing.",
+        "full_text": "Pricing for Google Cloud resources might vary across regions. Some resources are billed monthly at a fixed price, and others might be billed based on usage. To understand how Google Cloud resources are billed, use the Google Cloud pricing calculator and product-specific pricing information (for example, Google Kubernetes Engine (GKE) pricing)."
+      }
+    },
+    {
+      "id": "sec-7.5.2.3",
+      "type": "Recommendation",
+      "name": "Understand resource-based cost optimization options",
+      "properties": {
+        "toc_number": "7.5.2.3",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--recommendations--understand-resource-based-cost-optimization-options",
+        "summary": "Explore resource-specific strategies like rightsizing, autoscaling, and serverless options.",
+        "full_text": "For each type of cloud resource that you plan to use, explore strategies to optimize utilization and efficiency. The strategies include rightsizing, autoscaling, and adopting serverless technologies where appropriate. The following are examples of cost optimization options for a few Google Cloud products:\n- Cloud Run lets you configure instance-based billing (where CPUs are always allocated across the instance lifecycle) to handle predictable, steady traffic loads more cost-effectively than the default request-based billing model.\n- You can purchase BigQuery capacity commitments to save money on data analysis.\n- GKE provides detailed metrics to help you understand cost optimization options.\n- Understand how network pricing can affect the cost of data transfers and how you can optimize costs for specific networking services. For example, you can reduce the data transfer costs for external Application Load Balancer by using Cloud CDN or Google Cloud Armor. For more information, see Ways to lower external Application Load Balancer costs."
+      }
+    },
+    {
+      "id": "sec-7.5.2.4",
+      "type": "Recommendation",
+      "name": "Understand discount-based cost optimization options",
+      "properties": {
+        "toc_number": "7.5.2.4",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--recommendations--understand-discount-based-cost-optimization-options",
+        "summary": "Familiarize yourself with Google Cloud discount programs like CUDs, sustained use discounts, and Spot VMs.",
+        "full_text": "Familiarize yourself with the discount programs that Google Cloud offers, such as the following examples:\n- Committed use discounts (CUDs): CUDs are suitable for resources that have predictable and steady usage. CUDs let you get significant reductions in price in exchange for committing to specific resource usage over a period (typically one to three years). You can also use CUD auto-renewal to avoid having to manually repurchase commitments when they expire.\n- Sustained use discounts: For certain Google Cloud products like Compute Engine and GKE, you can get automatic discount credits after continuous resource usage beyond specific duration thresholds.\n- Spot VMs: For fault-tolerant and flexible workloads, Spot VMs can help to reduce your Compute Engine costs. The cost of Spot VMs is significantly lower than regular VMs. However, Compute Engine might preemptively stop or delete Spot VMs to reclaim capacity. Spot VMs are suitable for batch jobs that can tolerate preemption and don't have high availability requirements.\n- Discounts for specific product options : Some managed services like BigQuery offer discounts when you purchase dedicated or autoscaling query processing capacity.\nEvaluate and choose the discount options that align with your workload characteristics and usage patterns."
+      }
+    },
+    {
+      "id": "sec-7.5.2.5",
+      "type": "Recommendation",
+      "name": "Incorporate cost estimates into architecture blueprints",
+      "properties": {
+        "toc_number": "7.5.2.5",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--recommendations--incorporate-cost-estimates-into-architecture-blueprints",
+        "summary": "Include cost estimates in architecture blueprints to compare options proactively.",
+        "full_text": "Encourage teams to develop architecture blueprints that include cost estimates for different deployment options and configurations. This practice empowers teams to compare costs proactively and make informed decisions that align with both technical and financial objectives."
+      }
+    },
+    {
+      "id": "sec-7.5.2.6",
+      "type": "Recommendation",
+      "name": "Use a consistent and standard set of labels for all your resources",
+      "properties": {
+        "toc_number": "7.5.2.6",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--recommendations--use-a-consistent-and-standard-set-of-labels-for-all-your-res",
+        "summary": "Use labels and tagging policies to track, allocate, and filter resource costs.",
+        "full_text": "You can use labels to track costs and to identify and classify resources. Specifically, you can use labels to allocate costs to different projects, departments, or cost centers. Defining a formal labeling policy that aligns with the needs of the main stakeholders in your organization helps to make costs visible more widely. You can also use labels to filter resource cost and usage data based on target audience.\nUse automation tools like Terraform to enforce labeling on every resource that is created. To enhance cost visibility and attribution further, you can use the tools provided by the open-source cost attribution solution."
+      }
+    },
+    {
+      "id": "sec-7.5.2.7",
+      "type": "Recommendation",
+      "name": "Share cost reports with team members",
+      "properties": {
+        "toc_number": "7.5.2.7",
+        "anchor_id": "pillar-cost-optimization--foster-culture-cost-awareness--recommendations--share-cost-reports-with-team-members",
+        "summary": "Share periodic reports, notifications, and dashboards to empower teams in cost ownership.",
+        "full_text": "By sharing cost reports with your team members, you empower them to take ownership of their cloud spending. This practice enables cost-effective decision making, continuous cost optimization, and systematic improvements to your cost allocation model.\nCost reports can be of several types, including the following:\n- Periodic cost reports: Regular reports inform teams about their current cloud spending. Conventionally, these reports might be spreadsheet exports. More effective methods include automated emails and specialized dashboards. To ensure that cost reports provide relevant and actionable information without overwhelming recipients with unnecessary detail, the reports must be tailored to the target audiences. Setting up tailored reports is a foundational step toward more real-time and interactive cost visibility and management.\n- Automated notifications: You can configure cost reports to proactively notify relevant stakeholders (for example, through email or chat) about cost anomalies, budget thresholds, or opportunities for cost optimization. By providing timely information directly to those who can act on it, automated alerts encourage prompt action and foster a proactive approach to cost optimization.\n- Google Cloud dashboards : You can use the built-in billing dashboards in Google Cloud to get insights into cost breakdowns and to identify opportunities for cost optimization. Google Cloud also provides FinOps hub to help you monitor savings and get recommendations for cost optimization. An AI engine powers the FinOps hub to recommend cost optimization opportunities for all the resources that are currently deployed. To control access to these recommendations, you can implement role-based access control (RBAC).\n- Custom dashboards : You can create custom dashboards by exporting cost data to an analytics database, like BigQuery. Use a visualization tool like Data Studio to connect to the analytics database to build interactive reports and enable fine-grained access control through role-based permissions.\n- Multicloud cost reports: For multicloud deployments, you need a unified view of costs across all the cloud providers to ensure comprehensive analysis, budgeting, and optimization. Use tools like BigQuery to centralize and analyze cost data from multiple cloud providers, and use Data Studio to build team-specific interactive reports."
+      }
+    },
+    {
+      "id": "prod-compute-engine",
+      "type": "GoogleCloudProduct",
+      "name": "Compute Engine",
+      "properties": {
+        "summary": "Secure and customizable compute service that lets you create and run virtual machines on Google infrastructure."
+      }
+    },
+    {
+      "id": "prod-cloud-run",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Run",
+      "properties": {
+        "summary": "Fully managed serverless platform for deploying containerized applications."
+      }
+    },
+    {
+      "id": "prod-cloud-sql",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud SQL",
+      "properties": {
+        "summary": "Fully managed relational database service for PostgreSQL, MySQL, and SQL Server."
+      }
+    },
+    {
+      "id": "prod-gke-autopilot",
+      "type": "GoogleCloudProduct",
+      "name": "Google Kubernetes Engine (GKE) Autopilot",
+      "properties": {
+        "summary": "Hands-off Kubernetes mode where Google manages the cluster configuration and node provisioning."
+      }
+    },
+    {
+      "id": "prod-dataproc",
+      "type": "GoogleCloudProduct",
+      "name": "Managed Service for Apache Spark",
+      "properties": {
+        "summary": "Managed Apache Spark and Apache Hadoop service on Google Cloud."
+      }
+    },
+    {
+      "id": "prod-bigquery",
+      "type": "GoogleCloudProduct",
+      "name": "BigQuery",
+      "properties": {
+        "summary": "Fully managed, enterprise data warehouse for analytics at petabyte scale."
+      }
+    },
+    {
+      "id": "prod-cloud-cdn",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud CDN",
+      "properties": {
+        "summary": "Content delivery network for serving web and video content with low latency."
+      }
+    },
+    {
+      "id": "prod-cloud-armor",
+      "type": "GoogleCloudProduct",
+      "name": "Google Cloud Armor",
+      "properties": {
+        "summary": "DDoS and web application firewall service."
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-cost-optimization",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-cost-optimization",
+      "properties": {
+        "summary": "Agent skill to evaluate cloud workloads against the cost optimization pillar.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-cost-optimization"
+      }
+    },
+    {
+      "id": "metric-dora",
+      "type": "MetricOrFramework",
+      "name": "DORA metrics",
+      "properties": {
+        "summary": "Metrics for software delivery performance including CFR, TTD, and TTR."
+      }
+    },
+    {
+      "id": "metric-slo",
+      "type": "MetricOrFramework",
+      "name": "SLO",
+      "properties": {
+        "summary": "Service Level Objective for operational reliability."
+      }
+    },
+    {
+      "id": "persona-cto",
+      "type": "Persona",
+      "name": "CTO",
+      "properties": {
+        "summary": "Chief Technology Officer responsible for strategic technology and cost management."
+      }
+    },
+    {
+      "id": "persona-architect",
+      "type": "Persona",
+      "name": "Architect",
+      "properties": {
+        "summary": "Professional responsible for designing cloud architecture and evaluating TCO."
+      }
+    },
+    {
+      "id": "persona-developer",
+      "type": "Persona",
+      "name": "Developer",
+      "properties": {
+        "summary": "Software engineer building cloud applications."
+      }
+    },
+    {
+      "id": "persona-sre",
+      "type": "Persona",
+      "name": "SRE Specialist",
+      "properties": {
+        "summary": "Site Reliability Engineer focused on reliability, observability, and automation."
+      }
+    },
+    {
+      "id": "sec-7.6",
+      "type": "Principle",
+      "name": "Optimize resource usage",
+      "properties": {
+        "toc_number": "7.6",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage",
+        "summary": "Provides recommendations to help you plan and provision resources to match requirements and consumption patterns.",
+        "full_text": "This principle in the cost optimization pillar of the Google Cloud Well-Architected Framework provides recommendations to help you plan and provision resources to match the requirements and consumption patterns of your cloud workloads."
+      }
+    },
+    {
+      "id": "sec-7.6.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "7.6.1",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--principle-overview",
+        "summary": "Overview of optimizing resource usage by understanding requirements and load patterns.",
+        "full_text": "To optimize the cost of your cloud resources, you need to thoroughly understand your workloads' resource requirements and load patterns. This understanding is the basis for a well-defined cost model that lets you forecast the total cost of ownership (TCO) and identify cost drivers throughout your cloud adoption journey. By proactively analyzing and forecasting cloud spending, you can make informed choices about resource provisioning, utilization, and cost optimization. This approach lets you control cloud spending, avoid overprovisioning, and ensure that cloud resources are aligned with the dynamic needs of your workloads and environments."
+      }
+    },
+    {
+      "id": "sec-7.6.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "7.6.2",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations",
+        "summary": "Recommendations for optimizing cloud resource usage.",
+        "full_text": "To effectively optimize cloud resource usage, consider the following recommendations."
+      }
+    },
+    {
+      "id": "sec-7.6.2.1",
+      "type": "Recommendation",
+      "name": "Choose environment-specific resources",
+      "properties": {
+        "toc_number": "7.6.2.1",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--choose-environment-specific-resources",
+        "summary": "Define environment-specific requirements based on business needs to maximize resource utilization.",
+        "full_text": "Each deployment environment has different requirements for availability, reliability, and scalability. For example, developers might prefer an environment that lets them rapidly deploy and run applications for short durations, but might not need high availability. On the other hand, a production environment typically needs high availability. To maximize the utilization of your resources, define environment-specific requirements based on your business needs. The following are examples of environment-specific requirements:\n- Production: High availability, predictable performance, operational stability, and security with robust resources.\n- Development and testing : Cost efficiency, flexible infrastructure with burstable capacity, and ephemeral infrastructure when data persistence isn't necessary.\n- Other environments (like staging and QA): Tailored resource allocation based on environment-specific requirements.\nNote: These requirements aren't exhaustive or prescriptive. They're meant to serve as examples to help you understand how requirements can vary based on the environment type."
+      }
+    },
+    {
+      "id": "sec-7.6.2.2",
+      "type": "Recommendation",
+      "name": "Choose workload-specific resources",
+      "properties": {
+        "toc_number": "7.6.2.2",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--choose-workload-specific-resources",
+        "summary": "Align resource choices with the specific requirements of each workload.",
+        "full_text": "Each of your cloud workloads might have different requirements for availability, scalability, security, and performance. To optimize costs, you need to align resource choices with the specific requirements of each workload. For example, a stateless application might not require the same level of availability or reliability as a stateful backend. The following subsections provide more examples of workload-specific requirements.\nNote: These requirements aren't exhaustive or prescriptive. They're meant to serve as examples to help you understand how requirements can vary based on the workload type."
+      }
+    },
+    {
+      "id": "sec-7.6.2.2.1",
+      "type": "Section",
+      "name": "Mission-critical workloads",
+      "properties": {
+        "toc_number": "7.6.2.2.1",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--choose-workload-specific-resources--mission-critical-workloads",
+        "summary": "Requirements and resource options for mission-critical workloads.",
+        "full_text": "- Workload requirements: Continuous availability, robust security, and high performance.\n- Resource options : Premium resources and managed services like Spanner for high availability and global consistency of data."
+      }
+    },
+    {
+      "id": "sec-7.6.2.2.2",
+      "type": "Section",
+      "name": "Non-critical workloads",
+      "properties": {
+        "toc_number": "7.6.2.2.2",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--choose-workload-specific-resources--non-critical-workloads",
+        "summary": "Requirements and resource options for non-critical workloads.",
+        "full_text": "- Workload requirements: Cost-efficient and autoscaling infrastructure.\n- Resource options : Resources with basic features and ephemeral resources like Spot VMs."
+      }
+    },
+    {
+      "id": "sec-7.6.2.2.3",
+      "type": "Section",
+      "name": "Event-driven workloads",
+      "properties": {
+        "toc_number": "7.6.2.2.3",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--choose-workload-specific-resources--event-driven-workloads",
+        "summary": "Requirements and resource options for event-driven workloads.",
+        "full_text": "- Workload requirements: Dynamic scaling based on the current demand for capacity and performance.\n- Resource options : Serverless services like Cloud Run and Cloud Run functions."
+      }
+    },
+    {
+      "id": "sec-7.6.2.2.4",
+      "type": "Section",
+      "name": "Experimental workloads",
+      "properties": {
+        "toc_number": "7.6.2.2.4",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--choose-workload-specific-resources--experimental-workloads",
+        "summary": "Requirements and resource options for experimental workloads.",
+        "full_text": "- Workload requirements: Low cost and flexible environment for rapid development, iteration, testing, and innovation.\n- Resource options : Resources with basic features, ephemeral resources like Spot VMs, and sandbox environments with defined spending limits.\nA benefit of the cloud is the opportunity to take advantage of the most appropriate computing power for a given workload. Some workloads are developed to take advantage of processor instruction sets, and others might not be designed in this way. Benchmark and profile your workloads accordingly. Categorize your workloads and make workload-specific resource choices (for example, choose appropriate machine families for Compute Engine VMs). This practice helps to optimize costs, enable innovation, and maintain the level of availability and performance that your workloads need.\nThe following are examples of how you can implement this recommendation:\n- For mission-critical workloads that serve globally distributed users, consider using Spanner. Spanner removes the need for complex database deployments by ensuring reliability and consistency of data in all regions.\n- For workloads with fluctuating load levels, use autoscaling to ensure that you don't incur costs when the load is low and yet maintain sufficient capacity to meet the current load. You can configure autoscaling for many Google Cloud services, including Compute Engine VMs, Google Kubernetes Engine (GKE) clusters, and Cloud Run. When you set up autoscaling, you can configure maximum scaling limits to ensure that costs remain within specified budgets."
+      }
+    },
+    {
+      "id": "sec-7.6.2.3",
+      "type": "Recommendation",
+      "name": "Select regions based on cost requirements",
+      "properties": {
+        "toc_number": "7.6.2.3",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--select-regions-based-on-cost-requirements",
+        "summary": "Evaluate regions to balance cost, sustainability, latency, and other factors.",
+        "full_text": "For your cloud workloads, carefully evaluate the available Google Cloud regions and choose regions that align with your cost objectives. The region with lowest cost might not offer optimal latency or it might not meet your sustainability requirements. Make informed decisions about where to deploy your workloads to achieve the desired balance. You can use the Google Cloud Region Picker to understand the trade-offs between cost, sustainability, latency, and other factors."
+      }
+    },
+    {
+      "id": "sec-7.6.2.4",
+      "type": "Recommendation",
+      "name": "Use built-in cost optimization options",
+      "properties": {
+        "toc_number": "7.6.2.4",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--use-built-in-cost-optimization-options",
+        "summary": "Leverage native product features to optimize resource usage and control costs.",
+        "full_text": "Google Cloud products provide built-in features to help you optimize resource usage and control costs. The following are examples of cost optimization features that you can use in some Google Cloud products:\nCompute Engine: Automatically add or remove VMs based on the current load by using autoscaling. Avoid overprovisioning by creating and using custom machine types that match your workload's requirements. For non-critical or fault-tolerant workloads, reduce costs by using Spot VMs. In development environments, reduce costs by limiting the run time of VMs or by suspending or stopping VMs when you don't need them.\nGKE: Automatically adjust the size of GKE clusters based on the current load by using cluster autoscaler. Automatically create and manage node pools based on workload requirements and ensure optimal resource utilization by using node auto-provisioning.\nCloud Storage: Automatically transition data to lower-cost storage classes based on the age of data or based on access patterns by using Object Lifecycle Management. Dynamically move data to the most cost-effective storage class based on usage patterns by using Autoclass.\nBigQuery: Reduce query processing costs for steady-state workloads by using capacity-based pricing. Optimize query performance and costs by using partitioning and clustering techniques.\nGoogle Cloud VMware Engine: Reduce VMware costs by using cost-optimization strategies like CUDs, optimizing storage consumption, and rightsizing ESXi clusters."
+      }
+    },
+    {
+      "id": "sec-7.6.2.5",
+      "type": "Recommendation",
+      "name": "Optimize resource sharing",
+      "properties": {
+        "toc_number": "7.6.2.5",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--optimize-resource-sharing",
+        "summary": "Deploy multiple applications or services on shared infrastructure to maximize utilization.",
+        "full_text": "To maximize the utilization of cloud resources, you can deploy multiple applications or services on the same infrastructure, while still meeting the security and other requirements of the applications. For example, in development and testing environments, you can use the same cloud infrastructure to test all the components of an application. For the production environment, you can deploy each component on a separate set of resources to limit the extent of impact in case of incidents.\nThe following are examples of how you can implement this recommendation:\n- Use a single Cloud SQL instance for multiple non-production environments.\n- Enable multiple development teams to share a GKE cluster by using the fleet team management feature in GKE with appropriate access controls.\n- Use GKE Autopilot to take advantage of cost-optimization techniques like bin packing and autoscaling that GKE implements by default.\n- For AI and ML workloads, save GPU costs by using GPU-sharing strategies like multi-instance GPUs, time-sharing GPUs, and NVIDIA MPS."
+      }
+    },
+    {
+      "id": "sec-7.6.2.6",
+      "type": "Recommendation",
+      "name": "Develop and maintain reference architectures",
+      "properties": {
+        "toc_number": "7.6.2.6",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--develop-and-maintain-reference-architectures",
+        "summary": "Create and maintain a repository of reference architectures tailored to environments and workloads.",
+        "full_text": "Create and maintain a repository of reference architectures that are tailored to meet the requirements of different deployment environments and workload types. To streamline the design and implementation process for individual projects, the blueprints can be centrally managed by a team like a Cloud Center of Excellence (CCoE). Project teams can choose suitable blueprints based on clearly defined criteria, to ensure architectural consistency and adoption of best practices. For requirements that are unique to a project, the project team and the central architecture team should collaborate to design new reference architectures. You can share the reference architectures across the organization to foster knowledge sharing and expand the repository of available solutions. This approach ensures consistency, accelerates development, simplifies decision-making, and promotes efficient resource utilization.\nReview the reference architectures provided by Google for various use cases and technologies. These reference architectures incorporate best practices for resource selection, sizing, configuration, and deployment. By using these reference architectures, you can accelerate your development process and achieve cost savings from the start."
+      }
+    },
+    {
+      "id": "sec-7.6.2.7",
+      "type": "Recommendation",
+      "name": "Enforce cost discipline by using organization policies",
+      "properties": {
+        "toc_number": "7.6.2.7",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--enforce-cost-discipline-by-using-organization-policies",
+        "summary": "Use organization policies to limit locations and products to cost-effective solutions.",
+        "full_text": "Consider using organization policies to limit the available Google Cloud locations and products that team members can use. These policies help to ensure that teams adhere to cost-effective solutions and provision resources in locations that are aligned with your cost optimization goals."
+      }
+    },
+    {
+      "id": "sec-7.6.2.8",
+      "type": "Recommendation",
+      "name": "Estimate realistic budgets and set financial boundaries",
+      "properties": {
+        "toc_number": "7.6.2.8",
+        "anchor_id": "pillar-cost-optimization--optimize-resource-usage--recommendations--estimate-realistic-budgets-and-set-financial-boundaries",
+        "summary": "Develop detailed budgets, spending limits, and quotas to prevent overspending.",
+        "full_text": "Develop detailed budgets for each project, workload, and deployment environment. Make sure that the budgets cover all aspects of cloud operations, including infrastructure costs, software licenses, personnel, and anticipated growth. To prevent overspending and ensure alignment with your financial goals, establish clear spending limits or thresholds for projects, services, or specific resources. Monitor cloud spending regularly against these limits. You can use proactive quota alerts to identify potential cost overruns early and take timely corrective action.\nIn addition to setting budgets, you can use quotas and limits to help enforce cost discipline and prevent unexpected spikes in spending. You can exercise granular control over resource consumption by setting quotas at various levels, including projects, services, and even specific resource types.\nThe following are examples of how you can implement this recommendation:\n- Project-level quotas: Set spending limits or resource quotas at the project level to establish overall financial boundaries and control resource consumption across all the services within the project.\n- Service-specific quotas: Configure quotas for specific Google Cloud services like Compute Engine or BigQuery to limit the number of instances, CPUs, or storage capacity that can be provisioned.\n- Resource type-specific quotas: Apply quotas to individual resource types like Compute Engine VMs, Cloud Storage buckets, Cloud Run instances, or GKE nodes to restrict their usage and prevent unexpected cost overruns.\n- Quota alerts: Get notifications when your quota usage (at the project level) reaches a percentage of the maximum value.\nBy using quotas and limits in conjunction with budgeting and monitoring, you can create a proactive and multi-layered approach to cost control. This approach helps to ensure that your cloud spending remains within defined boundaries and aligns with your business objectives. Remember, these cost controls are not permanent or rigid. To ensure that the cost controls remain aligned with current industry standards and reflect your evolving business needs, you must review the controls regularly and adjust them to include new technologies and best practices."
+      }
+    },
+    {
+      "id": "sec-7.7",
+      "type": "Principle",
+      "name": "Optimize continuously",
+      "properties": {
+        "toc_number": "7.7",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously",
+        "summary": "Recommendations to optimize cloud deployment costs based on evolving business goals.",
+        "full_text": "This principle in the cost optimization pillar of the Google Cloud Well-Architected Framework provides recommendations to help you optimize the cost of your cloud deployments based on constantly changing and evolving business goals.\nAs your business grows and evolves, your cloud workloads need to adapt to changes in resource requirements and usage patterns. To derive maximum value from your cloud spending, you must maintain cost-efficiency while continuing to support business objectives. This requires a proactive and adaptive approach that focuses on continuous improvement and optimization."
+      }
+    },
+    {
+      "id": "sec-7.7.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "7.7.1",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously--principle-overview",
+        "summary": "Overview of continuous optimization through proactive monitoring and analysis.",
+        "full_text": "To optimize cost continuously, you must proactively monitor and analyze your cloud environment and make suitable adjustments to meet current requirements. Focus your monitoring efforts on key performance indicators (KPIs) that directly affect your end users' experience, align with your business goals, and provide insights for continuous improvement. This approach lets you identify and address inefficiencies, adapt to changing needs, and continuously align cloud spending with strategic business goals. To balance comprehensive observability with cost effectiveness, understand the costs and benefits of monitoring resource usage and use appropriate process-improvement and optimization strategies."
+      }
+    },
+    {
+      "id": "sec-7.7.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "7.7.2",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously--recommendations",
+        "summary": "Recommendations for continuous monitoring and cost optimization.",
+        "full_text": "To effectively monitor your Google Cloud environment and optimize cost continuously, consider the following recommendations."
+      }
+    },
+    {
+      "id": "sec-7.7.2.1",
+      "type": "Recommendation",
+      "name": "Focus on business-relevant metrics",
+      "properties": {
+        "toc_number": "7.7.2.1",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously--recommendations--focus-on-business-relevant-metrics",
+        "summary": "Identify metrics important for business, customers, and operations like user experience, DORA, and SRE metrics.",
+        "full_text": "Effective monitoring starts with identifying the metrics that are most important for your business and customers. These metrics include the following:\n- User experience metrics: Latency, error rates, throughput, and customer satisfaction metrics are useful for understanding your end users' experience when using your applications.\n- Business outcome metrics: Revenue, customer growth, and engagement can be correlated with resource usage to identify opportunities for cost optimization.\n- DevOps Research & Assessment (DORA) metrics: Metrics like deployment frequency, lead time for changes, change failure rate, and time to restore provide insights into the efficiency and reliability of your software delivery process. By improving these metrics, you can increase productivity, reduce downtime, and optimize cost.\n- Site Reliability Engineering (SRE) metrics: Error budgets help teams to quantify and manage the acceptable level of service disruption. By establishing clear expectations for reliability, error budgets empower teams to innovate and deploy changes more confidently, knowing their safety margin. This proactive approach promotes a balance between innovation and stability, helping prevent excessive operational costs associated with major outages or prolonged downtime."
+      }
+    },
+    {
+      "id": "sec-7.7.2.2",
+      "type": "Recommendation",
+      "name": "Use observability for resource optimization",
+      "properties": {
+        "toc_number": "7.7.2.2",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously--recommendations--use-observability-for-resource-optimization",
+        "summary": "Use resource utilization metrics and cloud recommendations to identify bottlenecks and underutilized resources.",
+        "full_text": "The following are recommendations to use observability to identify resource bottlenecks and underutilized resources in your cloud deployments:\n- Monitor resource utilization : Use resource utilization metrics to identify Google Cloud resources that are underutilized. For example, use metrics like CPU and memory utilization to identify idle VM resources. For Google Kubernetes Engine (GKE), you can view a detailed breakdown of costs and cost-related optimization metrics. For Google Cloud VMware Engine, review resource utilization to optimize CUDs, storage consumption, and ESXi right-sizing.\n- Use cloud recommendations : Active Assist is a portfolio of intelligent tools that help you optimize your cloud operations. These tools provide actionable recommendations to reduce costs, increase performance, improve security, and even make sustainability-focused decisions. For example, VM rightsizing insights can help to optimize resource allocation and avoid unnecessary spending.\n- Correlate resource utilization with performance: Analyze the relationship between resource utilization and application performance to determine whether you can downgrade to less expensive resources without affecting the user experience."
+      }
+    },
+    {
+      "id": "sec-7.7.2.3",
+      "type": "Recommendation",
+      "name": "Balance troubleshooting needs with cost",
+      "properties": {
+        "toc_number": "7.7.2.3",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously--recommendations--balance-troubleshooting-needs-with-cost",
+        "summary": "Balance detailed observability data collection with storage costs using sampling and aggregation.",
+        "full_text": "Detailed observability data can help with diagnosing and troubleshooting issues. However, storing excessive amounts of observability data or exporting unnecessary data to external monitoring tools can lead to unnecessary costs. For efficient troubleshooting, consider the following recommendations:\n- Collect sufficient data for troubleshooting: Ensure that your monitoring solution captures enough data to efficiently diagnose and resolve issues when they arise. This data might include logs, traces, and metrics at various levels of granularity.\n- Use sampling and aggregation: Balance the need for detailed data with cost considerations by using sampling and aggregation techniques. This approach lets you collect representative data without incurring excessive storage costs.\n- Understand the pricing models of your monitoring tools and services: Evaluate different monitoring solutions and choose options that align with your project's specific needs, budget, and usage patterns. Consider factors like data volume, retention requirements, and the required features when making your selection.\n- Regularly review your monitoring configuration: Avoid collecting excessive data by removing unnecessary metrics or logs."
+      }
+    },
+    {
+      "id": "sec-7.7.2.4",
+      "type": "Recommendation",
+      "name": "Tailor data collection to roles and set role-specific retention policies",
+      "properties": {
+        "toc_number": "7.7.2.4",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously--recommendations--tailor-data-collection-to-roles-and-set-role-specific-retent",
+        "summary": "Customize data collection and retention policies based on role requirements and regulations.",
+        "full_text": "Consider the specific data needs of different roles. For example, developers might primarily need access to traces and application-level logs, whereas IT administrators might focus on system logs and infrastructure metrics. By tailoring data collection, you can reduce unnecessary storage costs and avoid overwhelming users with irrelevant information.\nAdditionally, you can define retention policies based on the needs of each role and any regulatory requirements. For example, developers might need access to detailed logs for a shorter period, while financial analysts might require longer-term data."
+      }
+    },
+    {
+      "id": "sec-7.7.2.5",
+      "type": "Recommendation",
+      "name": "Consider regulatory and compliance requirements",
+      "properties": {
+        "toc_number": "7.7.2.5",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously--recommendations--consider-regulatory-and-compliance-requirements",
+        "summary": "Align monitoring and data retention practices with industry or regional regulations while maintaining cost efficiency.",
+        "full_text": "In certain industries, regulatory requirements mandate data retention. To avoid legal and financial risks, you need to ensure that your monitoring and data retention practices help you adhere to relevant regulations. At the same time, you need to maintain cost efficiency. Consider the following recommendations:\n- Determine the specific data retention requirements for your industry or region, and ensure that your monitoring strategy meets those requirements.\n- Implement appropriate data archival and retrieval mechanisms to meet audit and compliance needs while minimizing storage costs."
+      }
+    },
+    {
+      "id": "sec-7.7.2.6",
+      "type": "Recommendation",
+      "name": "Implement smart alerting",
+      "properties": {
+        "toc_number": "7.7.2.6",
+        "anchor_id": "pillar-cost-optimization--optimize-continuously--recommendations--implement-smart-alerting",
+        "summary": "Design intelligent alerting systems to prioritize critical issues with higher business impact.",
+        "full_text": "Alerting helps to detect and resolve issues in a timely manner. However, a balance is necessary between an approach that keeps you informed, and one that overwhelms you with notifications. By designing intelligent alerting systems, you can prioritize critical issues that have higher business impact. Consider the following recommendations:\n- Prioritize issues that affect customers: Design alerts that trigger rapidly for issues that directly affect the customer experience, like website outages, slow response times, or transaction failures.\n- Tune for temporary problems: Use appropriate thresholds and delay mechanisms to avoid unnecessary alerts for temporary problems or self-healing system issues that don't affect customers.\n- Customize alert severity: Ensure that the most urgent issues receive immediate attention by differentiating between critical and noncritical alerts.\n- Use notification channels wisely: Choose appropriate channels for alert notifications (email, SMS, or paging) based on the severity and urgency of the alerts."
+      }
+    },
+    {
+      "id": "prod-spanner",
+      "type": "GoogleCloudProduct",
+      "name": "Spanner",
+      "properties": {
+        "summary": "Managed relational database service providing high availability and global consistency."
+      }
+    },
+    {
+      "id": "prod-spot-vms",
+      "type": "GoogleCloudProduct",
+      "name": "Spot VMs",
+      "properties": {
+        "summary": "Cost-effective Compute Engine VM instances for fault-tolerant workloads."
+      }
+    },
+    {
+      "id": "prod-cloud-run-functions",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Run functions",
+      "properties": {
+        "summary": "Serverless function execution environment for building event-driven applications."
+      }
+    },
+    {
+      "id": "prod-gke",
+      "type": "GoogleCloudProduct",
+      "name": "Google Kubernetes Engine",
+      "properties": {
+        "summary": "Managed Kubernetes service for running containerized applications at scale."
+      }
+    },
+    {
+      "id": "prod-cloud-storage",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Storage",
+      "properties": {
+        "summary": "Unified object storage for developers and enterprises."
+      }
+    },
+    {
+      "id": "prod-vmware-engine",
+      "type": "GoogleCloudProduct",
+      "name": "Google Cloud VMware Engine",
+      "properties": {
+        "summary": "Fully managed VMware service on Google Cloud."
+      }
+    },
+    {
+      "id": "prod-active-assist",
+      "type": "GoogleCloudProduct",
+      "name": "Active Assist",
+      "properties": {
+        "summary": "Portfolio of intelligent tools providing actionable recommendations to optimize cloud operations."
+      }
+    },
+    {
+      "id": "metric-sre",
+      "type": "MetricOrFramework",
+      "name": "SRE metrics",
+      "properties": {
+        "summary": "Site Reliability Engineering metrics including error budgets to quantify service disruption."
+      }
+    },
+    {
+      "id": "persona-it-admin",
+      "type": "Persona",
+      "name": "IT administrators",
+      "properties": {
+        "summary": "Professionals managing system infrastructure, logs, and infrastructure metrics."
+      }
+    },
+    {
+      "id": "persona-financial-analyst",
+      "type": "Persona",
+      "name": "Financial analysts",
+      "properties": {
+        "summary": "Personnel tracking costs, budgets, and longer-term financial data."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sec-0",
+      "target": "sec-7",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-7",
+      "target": "sec-7.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7",
+      "target": "sec-7.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7",
+      "target": "sec-7.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7",
+      "target": "sec-7.4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-7",
+      "target": "sec-7.5",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-7",
+      "target": "sec-7.6",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-7.1",
+      "target": "skill-google-cloud-waf-cost-optimization",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-7.4",
+      "target": "sec-7.4.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7.4",
+      "target": "sec-7.4.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-7.4.2",
+      "target": "sec-7.4.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.4.2",
+      "target": "sec-7.4.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.4.2",
+      "target": "sec-7.4.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.4.2",
+      "target": "sec-7.4.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.4.2",
+      "target": "sec-7.4.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.4.2.1",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.4.2.1",
+      "target": "prod-gke-autopilot",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.4.2.1",
+      "target": "prod-dataproc",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.4.2.2",
+      "target": "metric-dora",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-7.5",
+      "target": "sec-7.5.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7.5",
+      "target": "sec-7.5.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-7.5.2",
+      "target": "sec-7.5.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.5.2",
+      "target": "sec-7.5.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.5.2",
+      "target": "sec-7.5.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.5.2",
+      "target": "sec-7.5.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.5.2",
+      "target": "sec-7.5.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.5.2",
+      "target": "sec-7.5.2.6",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.5.2",
+      "target": "sec-7.5.2.7",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.5.2.3",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.5.2.3",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.5.2.3",
+      "target": "prod-cloud-cdn",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.5.2.3",
+      "target": "prod-cloud-armor",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.5.2.4",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7",
+      "target": "sec-7.7",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-7.6",
+      "target": "sec-7.6.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7.6",
+      "target": "sec-7.6.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-7.6.2",
+      "target": "sec-7.6.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.6.2",
+      "target": "sec-7.6.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.6.2.2",
+      "target": "sec-7.6.2.2.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7.6.2.2",
+      "target": "sec-7.6.2.2.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7.6.2.2",
+      "target": "sec-7.6.2.2.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7.6.2.2",
+      "target": "sec-7.6.2.2.4",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7.6.2",
+      "target": "sec-7.6.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.6.2",
+      "target": "sec-7.6.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.6.2",
+      "target": "sec-7.6.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.6.2",
+      "target": "sec-7.6.2.6",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.6.2",
+      "target": "sec-7.6.2.7",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.6.2",
+      "target": "sec-7.6.2.8",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.7",
+      "target": "sec-7.7.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-7.7",
+      "target": "sec-7.7.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-7.7.2",
+      "target": "sec-7.7.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.7.2",
+      "target": "sec-7.7.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.7.2",
+      "target": "sec-7.7.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.7.2",
+      "target": "sec-7.7.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.7.2",
+      "target": "sec-7.7.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.7.2",
+      "target": "sec-7.7.2.6",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-7.6.2.2.1",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.2.2",
+      "target": "prod-spot-vms",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.2.3",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.2.3",
+      "target": "prod-cloud-run-functions",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.2.4",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.2.4",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.2.4",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.2.4",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.4",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.4",
+      "target": "prod-spot-vms",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.4",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.4",
+      "target": "prod-cloud-storage",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.4",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.4",
+      "target": "prod-vmware-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.5",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.5",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.8",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.8",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.8",
+      "target": "prod-cloud-storage",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.8",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.6.2.8",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.7.2.1",
+      "target": "metric-dora",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.7.2.1",
+      "target": "metric-sre",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.7.2.2",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.7.2.2",
+      "target": "prod-vmware-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.7.2.2",
+      "target": "prod-active-assist",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.7.2.4",
+      "target": "persona-developer",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.7.2.4",
+      "target": "persona-it-admin",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-7.7.2.4",
+      "target": "persona-financial-analyst",
+      "type": "RECOMMENDS_PRODUCT"
+    }
+  ]
+}

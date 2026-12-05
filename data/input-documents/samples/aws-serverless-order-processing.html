@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Serverless Order Processing on AWS</title>
+</head>
+<body>
+  <h1 id="title">Serverless Order Processing on AWS</h1>
+  <p>Workload: Order Management. Cloud provider: Amazon Web Services. Reviewed against the AWS Well-Architected Framework.</p>
+
+  <h2 id="overview">1. Overview</h2>
+  <p>The order processing workload accepts orders from the e-commerce frontend, validates payment, reserves inventory, and notifies the fulfilment system. It is built on AWS serverless services in the eu-west-1 Region.</p>
+
+  <h2 id="architecture">2. Architecture</h2>
+  <figure>
+    <img src="aws-orders.png" alt="Amazon API Gateway, AWS Lambda functions, AWS Step Functions workflow, Amazon DynamoDB tables, Amazon SQS queues, Amazon EventBridge, Amazon SNS">
+    <figcaption>Figure 1: Event-driven order workflow on AWS.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Function</th><th>AWS service</th></tr></thead>
+    <tbody>
+      <tr><td>API</td><td>Amazon API Gateway (REST) with AWS WAF</td></tr>
+      <tr><td>Business logic</td><td>AWS Lambda (Python 3.12)</td></tr>
+      <tr><td>Orchestration</td><td>AWS Step Functions Standard workflows</td></tr>
+      <tr><td>Data</td><td>Amazon DynamoDB with on-demand capacity and point-in-time recovery</td></tr>
+      <tr><td>Messaging</td><td>Amazon SQS with dead-letter queues, Amazon EventBridge, Amazon SNS</td></tr>
+      <tr><td>Identity</td><td>Amazon Cognito user pools, AWS IAM roles per function</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="operational-excellence">3. Operational Excellence pillar (AWS)</h2>
+  <p>Infrastructure is deployed with AWS CDK through AWS CodePipeline. Amazon CloudWatch dashboards and alarms track error rates and latency; AWS X-Ray provides distributed tracing. Runbooks are stored in AWS Systems Manager.</p>
+
+  <h2 id="security">4. Security pillar (AWS)</h2>
+  <p>Each Lambda function has its own IAM execution role with least privilege. Data in DynamoDB is encrypted with AWS KMS customer managed keys. AWS CloudTrail logs all API calls, and Amazon GuardDuty is enabled for threat detection.</p>
+
+  <h2 id="reliability">5. Reliability pillar (AWS)</h2>
+  <p>The workload runs across three Availability Zones in eu-west-1. DynamoDB global tables replicate data to eu-central-1 for disaster recovery. SQS dead-letter queues capture failed messages, and Step Functions retries transient failures.</p>
+
+  <h2 id="performance">6. Performance Efficiency pillar (AWS)</h2>
+  <p>Lambda provisioned concurrency is used for the checkout function to avoid cold starts. DynamoDB Accelerator (DAX) caches inventory reads.</p>
+
+  <h2 id="cost">7. Cost Optimization pillar (AWS)</h2>
+  <p>On-demand DynamoDB capacity and pay-per-request Lambda keep costs proportional to traffic. AWS Cost Explorer and AWS Budgets track spend, and Savings Plans cover the baseline.</p>
+
+  <h2 id="sustainability">8. Sustainability pillar (AWS)</h2>
+  <p>Lambda functions run on Graviton (arm64) processors for better energy efficiency. The Customer Carbon Footprint Tool is reviewed quarterly.</p>
+
+  <h2 id="notes">9. Notes</h2>
+  <p>There are no plans to run this workload on Google Cloud. Multi-cloud portability was not a design goal.</p>
+</body>
+</html>

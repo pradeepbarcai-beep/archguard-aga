@@ -1,0 +1,513 @@
+{
+  "provenance": {
+    "document_id": "gcp-well-architected-framework",
+    "title": "Google Cloud Well-Architected Framework",
+    "source_ref": "https://docs.cloud.google.com/architecture/framework"
+  },
+  "sections": [
+    {
+      "section_id": "sec-1",
+      "section_number": "1",
+      "title": "Well-Architected Framework pillars and perspectives",
+      "parent_section_id": null,
+      "summary": "Introduces the framework's pillars and cross-pillar perspectives for organizing architecture recommendations.",
+      "key_statements": [
+        {
+          "statement": "The framework organizes recommendations into pillars and cross-pillar perspectives.",
+          "entity_ids": ["sec-4", "sec-5", "sec-6", "sec-7", "sec-8", "sec-9", "sec-10", "sec-11"]
+        }
+      ],
+      "tables": [],
+      "diagrams": [
+        {
+          "diagram_id": "diagram-sec-1-framework",
+          "title": "Well-Architected Framework",
+          "image_ref": "https://docs.cloud.google.com/static/architecture/framework/images/af-infographic.svg"
+        }
+      ]
+    },
+    {
+      "section_id": "sec-2",
+      "section_number": "2",
+      "title": "Agent skills",
+      "parent_section_id": null,
+      "summary": "Lists Google Cloud Well-Architected Framework agent skills by pillar.",
+      "key_statements": [
+        {
+          "statement": "The table maps six framework pillars to corresponding Google Cloud Well-Architected Framework agent skill names.",
+          "entity_ids": [
+            "google-cloud-waf-operational-excellence",
+            "google-cloud-waf-security",
+            "google-cloud-waf-reliability",
+            "google-cloud-waf-cost-optimization",
+            "google-cloud-waf-performance-optimization",
+            "google-cloud-waf-sustainability"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "table-sec-2-1",
+          "caption": "Pillar, and link to skill in GitHub",
+          "columns": ["Pillar, and link to skill in GitHub", "SKILL_NAME"]
+        }
+      ],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-3",
+      "section_number": "3",
+      "title": "Core principles",
+      "parent_section_id": null,
+      "summary": "Presents core principles to review before exploring recommendations in the framework's pillars.",
+      "key_statements": [
+        {
+          "statement": "The document presents core principles before the pillar-specific recommendations.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-4",
+      "section_number": "4",
+      "title": "Well-Architected Framework: Operational excellence pillar",
+      "parent_section_id": null,
+      "summary": "Provides recommendations for operating Google Cloud workloads efficiently.",
+      "key_statements": [
+        {
+          "statement": "The operational excellence pillar provides recommendations for operating workloads efficiently on Google Cloud.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-5",
+      "section_number": "5",
+      "title": "Well-Architected Framework: Security, privacy, and compliance pillar",
+      "parent_section_id": null,
+      "summary": "Provides guidance for designing, deploying, and operating cloud workloads to meet security, privacy, and compliance requirements.",
+      "key_statements": [
+        {
+          "statement": "The pillar addresses security, privacy, and compliance requirements for cloud workloads.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-6",
+      "section_number": "6",
+      "title": "Well-Architected Framework: Reliability pillar",
+      "parent_section_id": null,
+      "summary": "Provides principles and recommendations for designing, deploying, and managing reliable Google Cloud workloads.",
+      "key_statements": [
+        {
+          "statement": "The reliability pillar provides principles and recommendations for reliable workloads in Google Cloud.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-7",
+      "section_number": "7",
+      "title": "Well-Architected Framework: Cost optimization pillar",
+      "parent_section_id": null,
+      "summary": "Describes principles and recommendations for optimizing workload costs in Google Cloud.",
+      "key_statements": [
+        {
+          "statement": "The cost optimization pillar describes recommendations for optimizing the cost of Google Cloud workloads.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-8",
+      "section_number": "8",
+      "title": "Well-Architected Framework: Performance optimization pillar",
+      "parent_section_id": null,
+      "summary": "Provides recommendations for optimizing the performance of workloads in Google Cloud.",
+      "key_statements": [
+        {
+          "statement": "The performance optimization pillar provides recommendations for Google Cloud workloads.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-9",
+      "section_number": "9",
+      "title": "Well-Architected Framework: Sustainability pillar",
+      "parent_section_id": null,
+      "summary": "Provides recommendations for designing, building, and managing energy-efficient and carbon-aware Google Cloud workloads.",
+      "key_statements": [
+        {
+          "statement": "The sustainability pillar addresses energy efficiency and carbon awareness for Google Cloud workloads.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-10",
+      "section_number": "10",
+      "title": "AI and ML perspective",
+      "parent_section_id": null,
+      "summary": "Describes principles and recommendations for designing, building, and managing AI and ML workloads in Google Cloud.",
+      "key_statements": [
+        {
+          "statement": "The AI and ML perspective addresses AI and ML workload design, building, and management in Google Cloud.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-11",
+      "section_number": "11",
+      "title": "Financial services perspective",
+      "parent_section_id": null,
+      "summary": "Describes principles and recommendations for financial services applications in Google Cloud.",
+      "key_statements": [
+        {
+          "statement": "The financial services perspective addresses operational, security, reliability, cost, and performance goals for applications in Google Cloud.",
+          "entity_ids": []
+        }
+      ],
+      "tables": [],
+      "diagrams": []
+    },
+    {
+      "section_id": "sec-12",
+      "section_number": "12",
+      "title": "Footnotes",
+      "parent_section_id": null,
+      "summary": "Contains footnotes and references used by the document.",
+      "key_statements": [],
+      "tables": [],
+      "diagrams": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sec-1",
+      "label": "Section",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {
+        "display_name": "Well-Architected Framework pillars and perspectives"
+      }
+    },
+    {
+      "id": "sec-2",
+      "label": "Section",
+      "section_id": "sec-2",
+      "source_kind": "prose",
+      "source_ref_id": "sec-2",
+      "properties": {
+        "display_name": "Agent skills"
+      }
+    },
+    {
+      "id": "sec-3",
+      "label": "Section",
+      "section_id": "sec-3",
+      "source_kind": "prose",
+      "source_ref_id": "sec-3",
+      "properties": {
+        "display_name": "Core principles"
+      }
+    },
+    {
+      "id": "sec-4",
+      "label": "Section",
+      "section_id": "sec-4",
+      "source_kind": "prose",
+      "source_ref_id": "sec-4",
+      "properties": {
+        "display_name": "Well-Architected Framework: Operational excellence pillar"
+      }
+    },
+    {
+      "id": "sec-5",
+      "label": "Section",
+      "section_id": "sec-5",
+      "source_kind": "prose",
+      "source_ref_id": "sec-5",
+      "properties": {
+        "display_name": "Well-Architected Framework: Security, privacy, and compliance pillar"
+      }
+    },
+    {
+      "id": "sec-6",
+      "label": "Section",
+      "section_id": "sec-6",
+      "source_kind": "prose",
+      "source_ref_id": "sec-6",
+      "properties": {
+        "display_name": "Well-Architected Framework: Reliability pillar"
+      }
+    },
+    {
+      "id": "sec-7",
+      "label": "Section",
+      "section_id": "sec-7",
+      "source_kind": "prose",
+      "source_ref_id": "sec-7",
+      "properties": {
+        "display_name": "Well-Architected Framework: Cost optimization pillar"
+      }
+    },
+    {
+      "id": "sec-8",
+      "label": "Section",
+      "section_id": "sec-8",
+      "source_kind": "prose",
+      "source_ref_id": "sec-8",
+      "properties": {
+        "display_name": "Well-Architected Framework: Performance optimization pillar"
+      }
+    },
+    {
+      "id": "sec-9",
+      "label": "Section",
+      "section_id": "sec-9",
+      "source_kind": "prose",
+      "source_ref_id": "sec-9",
+      "properties": {
+        "display_name": "Well-Architected Framework: Sustainability pillar"
+      }
+    },
+    {
+      "id": "sec-10",
+      "label": "Section",
+      "section_id": "sec-10",
+      "source_kind": "prose",
+      "source_ref_id": "sec-10",
+      "properties": {
+        "display_name": "AI and ML perspective"
+      }
+    },
+    {
+      "id": "sec-11",
+      "label": "Section",
+      "section_id": "sec-11",
+      "source_kind": "prose",
+      "source_ref_id": "sec-11",
+      "properties": {
+        "display_name": "Financial services perspective"
+      }
+    },
+    {
+      "id": "sec-12",
+      "label": "Section",
+      "section_id": "sec-12",
+      "source_kind": "prose",
+      "source_ref_id": "sec-12",
+      "properties": {
+        "display_name": "Footnotes"
+      }
+    },
+    {
+      "id": "google-cloud-waf-operational-excellence",
+      "label": "ConfigItem",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {
+        "display_name": "google-cloud-waf-operational-excellence"
+      }
+    },
+    {
+      "id": "google-cloud-waf-security",
+      "label": "ConfigItem",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {
+        "display_name": "google-cloud-waf-security"
+      }
+    },
+    {
+      "id": "google-cloud-waf-reliability",
+      "label": "ConfigItem",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {
+        "display_name": "google-cloud-waf-reliability"
+      }
+    },
+    {
+      "id": "google-cloud-waf-cost-optimization",
+      "label": "ConfigItem",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {
+        "display_name": "google-cloud-waf-cost-optimization"
+      }
+    },
+    {
+      "id": "google-cloud-waf-performance-optimization",
+      "label": "ConfigItem",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {
+        "display_name": "google-cloud-waf-performance-optimization"
+      }
+    },
+    {
+      "id": "google-cloud-waf-sustainability",
+      "label": "ConfigItem",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {
+        "display_name": "google-cloud-waf-sustainability"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "MENTIONS",
+      "from": "sec-1",
+      "to": "sec-4",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-1",
+      "to": "sec-5",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-1",
+      "to": "sec-6",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-1",
+      "to": "sec-7",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-1",
+      "to": "sec-8",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-1",
+      "to": "sec-9",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-1",
+      "to": "sec-10",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-1",
+      "to": "sec-11",
+      "section_id": "sec-1",
+      "source_kind": "prose",
+      "source_ref_id": "sec-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-2",
+      "to": "google-cloud-waf-operational-excellence",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-2",
+      "to": "google-cloud-waf-security",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-2",
+      "to": "google-cloud-waf-reliability",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-2",
+      "to": "google-cloud-waf-cost-optimization",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-2",
+      "to": "google-cloud-waf-performance-optimization",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {}
+    },
+    {
+      "type": "MENTIONS",
+      "from": "sec-2",
+      "to": "google-cloud-waf-sustainability",
+      "section_id": "sec-2",
+      "source_kind": "table",
+      "source_ref_id": "table-sec-2-1",
+      "properties": {}
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+MIME-Version: 1.0
+Content-Location: file:///C:/6EC490D4/HowtoPublishanArtifact.htm
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="utf-8"
+
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office"
+xmlns:dt=3D"uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns=3D"http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=3DContent-Type content=3D"text/html; charset=3Dutf-8">
+<meta name=3DProgId content=3DOneNote.File>
+<meta name=3DGenerator content=3D"Microsoft OneNote 15">
+<link id=3DMain-File rel=3DMain-File href=3DHowtoPublishanArtifact.htm>
+<link rel=3DFile-List href=3D"HowtoPublishanArtifact_files/filelist.xml">
+</head>
+
+<body lang=3Den-US style=3D'font-family:Calibri;font-size:11.0pt'>
+
+<div style=3D'direction:ltr;border-width:100%'>
+
+<div style=3D'direction:ltr;margin-top:0in;margin-left:0in;width:7.9125in'>
+
+<div style=3D'direction:ltr;margin-top:0in;margin-left:.3104in;width:.5631i=
+n'>
+
+<p style=3D'margin:0in;font-family:"Calibri Light";font-size:20.0pt'>&nbsp;=
+</p>
+
+</div>
+
+<div style=3D'direction:ltr;margin-top:.0423in;margin-left:.3104in;width:2.=
+4354in'>
+
+<p style=3D'margin:0in;font-family:Calibri;font-size:10.0pt;color:#767676'>=
+Friday,
+December 4, 2026</p>
+
+<p style=3D'margin:0in;font-family:Calibri;font-size:10.0pt;color:#767676'>=
+11:57
+AM</p>
+
+</div>
+
+<div style=3D'direction:ltr;margin-top:.434in;margin-left:0in;width:7.9125i=
+n'>
+
+<ul style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;margin-bottom:=
+0in'>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:18.0pt;color:black'><span style=3D'font-weight:bold'>How to Publ=
+ish an
+ Artifact</span></p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>The Agentic AI Artifacts Repository enables
+ official entities=E2=80=94Business Lines, Capabilities, and other teams=E2=
+=80=94to publish
+ artifacts such as Skills, Agents, Prompts, and MCP servers. It promotes
+ knowledge sharing within the Capgemini community.</p>
+ <p style=3D'margin-top:18pt;margin-bottom:9pt;font-family:-apple-system;
+ font-size:15.0pt;color:black'>Prerequisites</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>Before publishing an artifact, ensure you ha=
+ve:</p>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>SSO
+      authentication</span><span style=3D'font-family:-apple-system;font-si=
+ze:
+      10.5pt'> =E2=80=94 You must be logged in via Capgemini SSO to submit =
+artifacts</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Git
+      repository</span><span style=3D'font-family:-apple-system;font-size:1=
+0.5pt'>
+      =E2=80=94 Artifact must be in a Git repository with read access for C=
+apgemini
+      users</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>No
+      duplicate</span><span style=3D'font-family:-apple-system;font-size:10=
+.5pt'>
+      =E2=80=94 Check that an artifact with the same name doesn't already e=
+xist in the
+      catalog</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Clean
+      artifact</span><span style=3D'font-family:-apple-system;font-size:10.=
+5pt'>
+      =E2=80=94 No malicious scripts, and includes a proper </span><span
+      style=3D'font-family:ui-monospace;font-size:9.0pt'>README.md</span><s=
+pan
+      style=3D'font-family:-apple-system;font-size:10.5pt'> file</span></li>
+ </ul>
+ <p style=3D'margin-top:18pt;margin-bottom:9pt;font-family:-apple-system;
+ font-size:15.0pt;color:black'>What Can You Publish?</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>The catalog supports the following artifact
+ types:</p>
+ <div style=3D'direction:ltr'>
+ <table border=3D1 cellpadding=3D0 cellspacing=3D0 valign=3Dtop style=3D'di=
+rection:ltr;
+  border-collapse:collapse;border-style:solid;border-color:#A3A3A3;border-w=
+idth:
+  1pt' title=3D"" summary=3D"">
+  <tr>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   vertical-align:top;width:.6673in;padding:2.0pt 3.0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:9.0pt'>Type</p>
+   </td>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   vertical-align:top;width:2.8604in;padding:2.0pt 3.0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:9.0pt'>Description<=
+/p>
+   </td>
+  </tr>
+  <tr>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   background-color:white;vertical-align:top;width:.6673in;padding:2.0pt 3.=
+0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:10.5pt'><span
+   style=3D'font-weight:bold'>Skill</span></p>
+   </td>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   background-color:white;vertical-align:top;width:2.9298in;padding:2.0pt 3=
+.0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:10.5pt'>Reusable AI=
+ agent
+   capabilities for specific tasks</p>
+   </td>
+  </tr>
+  <tr>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   background-color:white;vertical-align:top;width:.6673in;padding:2.0pt 3.=
+0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:10.5pt'><span
+   style=3D'font-weight:bold'>Agent</span></p>
+   </td>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   background-color:white;vertical-align:top;width:2.8604in;padding:2.0pt 3=
+.0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:10.5pt'>Full AI age=
+nt
+   configurations</p>
+   </td>
+  </tr>
+  <tr>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   background-color:white;vertical-align:top;width:.677in;padding:2.0pt 3.0=
+pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:10.5pt'><span
+   style=3D'font-weight:bold'>Prompt</span></p>
+   </td>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   background-color:white;vertical-align:top;width:2.8513in;padding:2.0pt 3=
+.0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:10.5pt'>Prompt temp=
+lates
+   and instructions</p>
+   </td>
+  </tr>
+  <tr>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   background-color:white;vertical-align:top;width:.6673in;padding:2.0pt 3.=
+0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:10.5pt'><span
+   style=3D'font-weight:bold'>MCP</span></p>
+   </td>
+   <td style=3D'border-style:solid;border-color:#A3A3A3;border-width:1pt;
+   background-color:white;vertical-align:top;width:2.8604in;padding:2.0pt 3=
+.0pt 2.0pt 3.0pt'>
+   <p style=3D'margin:0in;font-family:Calibri;font-size:10.5pt'>Model Conte=
+xt
+   Protocol server packages</p>
+   </td>
+  </tr>
+ </table>
+ </div>
+ <p style=3D'margin-top:18pt;margin-bottom:9pt;font-family:-apple-system;
+ font-size:15.0pt;color:black'>Publishing Process</p>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>Step 1: Prepare Your Artifact</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>Ensure your artifact follows the required
+ structure:</p>
+ <p style=3D'margin:0in;font-family:ui-monospace;font-size:9.0pt;color:blac=
+k'>your-artifact/<br
+ />
+  =E2=94=9C=E2=94=80=E2=94=80 README.md<span style=3D'mso-spacerun:yes'>=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 </span>#
+ Documentation<br />
+  =E2=94=9C=E2=94=80=E2=94=80 apm.yml<span style=3D'mso-spacerun:yes'>=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 </spa=
+n># Metadata
+ (generated by apm init)<br />
+  =E2=94=94=E2=94=80=E2=94=80 .apm/<span style=3D'mso-spacerun:yes'>=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 </span># APM package
+ data<br />
+  <span style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0 </span>=E2=94=9C=E2=
+=94=80=E2=94=80 skills/<span
+ style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 </span># Skill definitions<br />
+  <span style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0 </span>=E2=94=82<span=
+ style=3D'mso-spacerun:yes'>=C2=A0=C2=A0
+ </span>=E2=94=94=E2=94=80=E2=94=80 scripts/<span style=3D'mso-spacerun:yes=
+'>=C2=A0=C2=A0=C2=A0 </span># Scripts for
+ skills<br />
+  <span style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0 </span>=E2=94=9C=E2=
+=94=80=E2=94=80 agents/<span
+ style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 </span># Agent configurations<br />
+  <span style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0 </span>=E2=94=9C=E2=
+=94=80=E2=94=80 prompts/<span
+ style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 </sp=
+an># Prompt templates<br />
+  <span style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0 </span>=E2=94=94=E2=
+=94=80=E2=94=80 mcp/<span
+ style=3D'mso-spacerun:yes'>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 </span># MCP server configs<br />
+  </p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>Your artifact should include one or more of
+ these subdirectories depending on what you're publishing.</p>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>Step 2: Initialize Metadata</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>In your artifact folder, run:</p>
+ <p style=3D'margin:0in;font-family:ui-monospace;font-size:9.0pt;color:blac=
+k'>apm
+ init</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;color:black'><span
+ style=3D'font-family:-apple-system;font-size:10.5pt'>This creates or updat=
+es the
+ </span><span style=3D'font-family:ui-monospace;font-size:9.0pt'>apm.yml</s=
+pan><span
+ style=3D'font-family:-apple-system;font-size:10.5pt'> file. Follow the pro=
+mpts
+ to provide:</span></p>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Name</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Uniqu=
+e identifier
+      (alphanumeric, hyphens, underscores only)</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Version</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Seman=
+tic version
+      (e.g., </span><span style=3D'font-family:ui-monospace;font-size:9.0pt=
+'>1.0.0</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>)</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Description</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Brief=
+ summary of
+      what the artifact does</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Author</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Name =
+of the creator
+      or team</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Target</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Multi=
+ple selection
+      available for targets. ex: Copilot, Claude, etc</span></li>
+ </ul>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>Step 3: Tag a Release</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;color:black'><span
+ style=3D'font-family:-apple-system;font-size:10.5pt'>APM resolves package
+ versions from git tags, not from the version field in </span><span
+ style=3D'font-family:ui-monospace;font-size:9.0pt'>apm.yml</span><span
+ style=3D'font-family:-apple-system;font-size:10.5pt'>. Always tag your
+ repository before publishing.</span></p>
+ <p style=3D'margin:0in;font-family:ui-monospace;font-size:9.0pt;color:blac=
+k'>git
+ add .<br />
+  git commit -m &quot;feat: initial artifact version&quot;<br />
+  git tag v1.0.0<br />
+  git push origin main --tags</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;color:black'><span
+ style=3D'font-weight:bold;font-style:italic;font-family:-apple-system;
+ font-size:10.5pt'>Note:</span><span style=3D'font-style:italic;font-family=
+:-apple-system;
+ font-size:10.5pt'> The git tag version (e.g., </span><span style=3D'font-s=
+tyle:
+ italic;font-family:ui-monospace;font-size:9.0pt'>v1.0.0</span><span
+ style=3D'font-style:italic;font-family:-apple-system;font-size:10.5pt'>) s=
+hould
+ match the version in your </span><span style=3D'font-style:italic;font-fam=
+ily:
+ ui-monospace;font-size:9.0pt'>apm.yml</span><span style=3D'font-style:ital=
+ic;
+ font-family:-apple-system;font-size:10.5pt'> for consistency.</span></p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>For subsequent updates, use appropriate comm=
+it
+ messages:</p>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:ui-monospace;font-size:9.0pt'>feat: add new feat=
+ure</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> for new feature=
+s</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:ui-monospace;font-size:9.0pt'>fix: bug descripti=
+on</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> for bug fixes</=
+span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:ui-monospace;font-size:9.0pt'>chore: update
+      dependencies</span><span style=3D'font-family:-apple-system;font-size=
+:10.5pt'>
+      for maintenance tasks</span></li>
+ </ul>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>Step 4: Submit via Web Interface</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>Navigate to the catalog and click <span
+ style=3D'font-weight:bold'>Submit Artifact</span> in the header.</p>
+ <ol type=3D1 style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;marg=
+in-bottom:
+  0in;font-family:Calibri;font-size:10.5pt;font-weight:bold;font-style:norm=
+al'>
+  <li value=3D1 style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;
+      margin-top:0pt;margin-bottom:12pt;font-weight:bold;color:black'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt;font-weight:bold;
+      font-style:normal;font-weight:bold;font-family:-apple-system;font-siz=
+e:
+      10.5pt'>Repository URL</span><span style=3D'font-family:-apple-system;
+      font-size:10.5pt;font-weight:normal;font-style:normal;font-weight:nor=
+mal;
+      font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Enter the path=
+ to your
+      artifact (e.g., </span><a
+      href=3D"https://assets.engine.capgemini.com/engine_LUISALVE/roll-dice=
+.git"><span
+      style=3D'font-family:ui-monospace;font-size:9.0pt;font-family:ui-mono=
+space;
+      font-size:9.0pt'>https://assets.engine.capgemini.com/engine_LUISALVE/=
+roll-dice.git</span></a><span
+      style=3D'font-family:-apple-system;font-size:10.5pt;font-weight:norma=
+l;
+      font-style:normal;font-weight:normal;font-family:-apple-system;
+      font-size:10.5pt'>)</span></li>
+ </ol>
+ <ol type=3D1 style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;marg=
+in-bottom:
+  0in;font-family:Calibri;font-size:10.5pt;font-weight:normal;font-style:no=
+rmal'>
+  <li value=3D2 style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;
+      margin-top:0pt;margin-bottom:12pt;color:black'><span style=3D'font-fa=
+mily:
+      -apple-system;font-size:10.5pt;font-weight:normal;font-style:normal;
+      font-family:-apple-system;font-size:10.5pt'>(Optional) Click </span><=
+span
+      style=3D'font-family:-apple-system;font-size:10.5pt;font-weight:bold;
+      font-style:normal;font-weight:bold;font-family:-apple-system;font-siz=
+e:
+      10.5pt'>Fetch Info</span><span style=3D'font-family:-apple-system;
+      font-size:10.5pt;font-weight:normal;font-style:normal;font-family:-ap=
+ple-system;
+      font-size:10.5pt'> to auto-populate name, description, and tags from =
+your
+      </span><span style=3D'font-family:ui-monospace;font-size:9.0pt;font-w=
+eight:
+      normal;font-style:normal;font-family:ui-monospace;font-size:9.0pt'>ap=
+m.yml</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt;font-weight:norma=
+l;
+      font-style:normal;font-family:-apple-system;font-size:10.5pt'>.</span=
+></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;margin-to=
+p:
+      0pt;margin-bottom:12pt;color:black'><span style=3D'font-family:-apple=
+-system;
+      font-size:10.5pt'>Complete (or confirm) the remaining fields:</span><=
+/li>
+ </ol>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Artifact
+      Name</span><span style=3D'font-family:-apple-system;font-size:10.5pt'=
+> =E2=80=94
+      Edit if needed (must be unique)</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Description</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Edit =
+if needed</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Category</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Choos=
+e the most
+      relevant category</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Type</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Type =
+is
+      automatically detected from the repository folder structure</span></l=
+i>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Tags</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Add r=
+elevant tags
+      for searchability. Use existing or add new if needed</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Capability
+      / Business line</span><span style=3D'font-family:-apple-system;font-s=
+ize:
+      10.5pt'> =E2=80=94 Select at least one ER&amp;D business line the art=
+ifact
+      belongs to. Its code (for example AIE or PSE) is shown on the artifact
+      card</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Recommended</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> =E2=80=94 Shown=
+ to admins
+      only. Recommended artifacts get a badge and are listed first</span></=
+li>
+ </ul>
+ <ol type=3D1 style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;marg=
+in-bottom:
+  0in;font-family:Calibri;font-size:10.5pt;font-weight:normal;font-style:no=
+rmal'>
+  <li value=3D4 style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;
+      margin-top:0pt;margin-bottom:12pt;color:black'><span style=3D'font-fa=
+mily:
+      -apple-system;font-size:10.5pt;font-weight:normal;font-style:normal;
+      font-family:-apple-system;font-size:10.5pt'>Click </span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt;font-weight:bold;
+      font-style:normal;font-weight:bold;font-family:-apple-system;font-siz=
+e:
+      10.5pt'>Submit</span><span style=3D'font-family:-apple-system;font-si=
+ze:
+      10.5pt;font-weight:normal;font-style:normal;font-family:-apple-system;
+      font-size:10.5pt'> to publish.</span></li>
+ </ol>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>Step 5: Verify Publication</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>After successful submission:</p>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>The artifact app=
+ears
+      in the catalog immediately</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>You are recorded=
+ as
+      the publisher (linked to your SSO identity)</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Verify by search=
+ing
+      for the artifact name in the catalog</span></li>
+ </ul>
+ <p style=3D'margin-top:18pt;margin-bottom:9pt;font-family:-apple-system;
+ font-size:15.0pt;color:black'>Best Practices</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>Consider these recommendations when publishi=
+ng:</p>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Clear
+      naming</span><span style=3D'font-family:-apple-system;font-size:10.5p=
+t'> -
+      Use descriptive, memorable names</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Good
+      documentation</span><span style=3D'font-family:-apple-system;font-siz=
+e:
+      10.5pt'> - Provide comprehensive README and usage examples</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Version
+      management</span><span style=3D'font-family:-apple-system;font-size:1=
+0.5pt'>
+      - Follow semantic versioning principles</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Regular
+      updates</span><span style=3D'font-family:-apple-system;font-size:10.5=
+pt'> -
+      Keep your artifact up to date</span></li>
+ </ul>
+ <p style=3D'margin-top:18pt;margin-bottom:9pt;font-family:-apple-system;
+ font-size:15.0pt;color:black'>Editing an Existing Artifact</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>To edit an artifact you've published:</p>
+ <ol type=3D1 style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;marg=
+in-bottom:
+  0in;font-family:Calibri;font-size:10.5pt;font-weight:normal;font-style:no=
+rmal'>
+  <li value=3D1 style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;
+      color:black'><span style=3D'font-family:-apple-system;font-size:10.5p=
+t;
+      font-weight:normal;font-style:normal;font-family:-apple-system;
+      font-size:10.5pt'>Find your artifact in the catalog</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Click to open the
+      detail modal</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Click </span><sp=
+an
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Edit</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Modify descripti=
+on,
+      category, tags, or Capability / Business line (admins can also change
+      Recommended)</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Click </span><sp=
+an
+      style=3D'font-weight:bold;font-family:-apple-system;font-size:10.5pt'=
+>Submit</span><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'> to save changes=
+</span></li>
+ </ol>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'><span style=3D'font-weight:bold;font-style:i=
+talic'>Note:</span><span
+ style=3D'font-style:italic'> The artifact name and repository URL cannot be
+ changed after publication.</span></p>
+ <p style=3D'margin-top:18pt;margin-bottom:9pt;font-family:-apple-system;
+ font-size:15.0pt;color:black'>Troubleshooting</p>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>&quot;Authentication required&quot; or not
+ logged in</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>You must be logged in via Capgemini SSO to
+ submit artifacts. If you see an authentication error:</p>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Ensure you're lo=
+gged
+      into the portal</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Refresh the page=
+ and
+      try again</span></li>
+ </ul>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>&quot;Package name already exists&quot;</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;font-family:-apple-system;
+ font-size:10.5pt;color:black'>An artifact with this name already exists in=
+ the
+ catalog. Choose a different name or contact the original publisher to
+ collaborate.</p>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>&quot;Invalid characters in name&quot;</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;color:black'><span
+ style=3D'font-family:-apple-system;font-size:10.5pt'>Artifact names can on=
+ly
+ contain letters, numbers, hyphens (</span><span style=3D'font-family:ui-mo=
+nospace;
+ font-size:9.0pt'>-</span><span style=3D'font-family:-apple-system;font-siz=
+e:
+ 10.5pt'>), and underscores (</span><span style=3D'font-family:ui-monospace;
+ font-size:9.0pt'>_</span><span style=3D'font-family:-apple-system;font-siz=
+e:
+ 10.5pt'>). Spaces, dots, and special characters are not allowed.</span></p>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>&quot;Invalid repository URL&quot;</p>
+ <p style=3D'margin-top:0pt;margin-bottom:12pt;color:black'><span
+ style=3D'font-family:-apple-system;font-size:10.5pt'>Ensure you're providi=
+ng the
+ </span><span style=3D'font-weight:bold;font-family:-apple-system;font-size=
+:10.5pt'>relative
+ path</span><span style=3D'font-family:-apple-system;font-size:10.5pt'> (e.=
+g., </span><span
+ style=3D'font-family:ui-monospace;font-size:9.0pt'>ai-hub/capgemini/my-ski=
+ll</span><span
+ style=3D'font-family:-apple-system;font-size:10.5pt'>), not a full URL. The
+ catalog prepends the base URL automatically.</span></p>
+ <p style=3D'margin-top:12pt;margin-bottom:6pt;font-family:-apple-system;
+ font-size:13.5pt;color:black'>&quot;Permission denied&quot;</p>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Verify the Git
+      repository exists and is accessible</span></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle;color:bla=
+ck'><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Ensure Capgemini=
+ users
+      have read access to the repository</span></li>
+ </ul>
+ <p style=3D'margin-top:18pt;margin-bottom:9pt;font-family:-apple-system;
+ font-size:15.0pt;color:black'>Additional Resources</p>
+ <ul type=3Ddisc style=3D'direction:ltr;unicode-bidi:embed;margin-top:0in;
+  margin-bottom:0in'>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle'><a
+      href=3D"https://capgemini.sharepoint.com/sites/ERDGlobalOperations/en=
+gindus/SitePages/GenAI-For-Software-Engineering.aspx"><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Software Enginee=
+ring
+      Industrialization Portal</span></a></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle'><a
+      href=3D"https://assets.engine.capgemini.com/"><span style=3D'font-fam=
+ily:
+      -apple-system;font-size:10.5pt'>Assets Platform</span></a></li>
+  <li style=3D'margin-top:0;margin-bottom:0;vertical-align:middle'><a
+      href=3D"https://capgemini.sharepoint.com/:b:/s/ERDGlobalOperations/en=
+gindus/IQCqmcBa5sXyRriK6HBW9EPbAfdMKBZu_zdu9zGWDa33m1w?e=3D2FI9sk"><span
+      style=3D'font-family:-apple-system;font-size:10.5pt'>Agentic AI Artif=
+acts
+      Repository Playbook</span></a></li>
+ </ul>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<p style=3D'margin:0in'>&nbsp;</p>
+
+<p style=3D'text-align:left;margin:0in;font-family:Arial;font-size:9pt;
+color:#969696;direction:ltr'>Created with OneNote.</p>
+
+</div>
+
+</body>
+
+</html>

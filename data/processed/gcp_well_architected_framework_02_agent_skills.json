@@ -1,0 +1,334 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "2. Agent skills",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "2",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "2 Agent skills"
+    ],
+    "token_usage": {
+      "prompt_tokens": 13472,
+      "output_tokens": 3406,
+      "cached_tokens": 0,
+      "total_tokens": 16878
+    },
+    "external_references": [
+      "sec-0"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "sec-2",
+      "type": "Section",
+      "name": "Agent skills",
+      "properties": {
+        "toc_number": "2",
+        "anchor_id": "framework--agent-skills",
+        "summary": "Describes how to use google-cloud-waf-* agent skills to evaluate cloud workloads against Well-Architected Framework pillars.",
+        "full_text": "To enable AI agents to evaluate your cloud workloads against the principles and recommendations in each pillar of the Well-Architected Framework, use the google-cloud-waf-* agent skills1 that are available in the Google Agent Skills repository in GitHub.\nTo install a specific Well-Architected Framework pillar skill, run the following command in your agent's client or terminal. When prompted, specify the AI agents for which you want to install the skill and set the installation scope (project or global).\nnpx skills add google/skills --skill SKILL_NAME\nIn the preceding command, replace SKILL_NAME with the name of the skill that you want to install, from the following table.\nIf you've already installed skills, you can update them to the latest version by running the following command:\nnpx skills update\nNote: If npx is not available in your environment, install Node.js, which includes npm and npx.\nTip: To install all of the available Google skills across all your agents and workspaces without being prompted to choose the agents and workspaces, run npx skills add google/skills --all\nEach Well-Architected Framework skill includes the following information for a specific pillar:\n- An overview of the pillar, its core principles, and links to AI-friendly documentation for each principle.\n- Examples of Google Cloud products and features that are relevant to the pillar.\n- Assessment questions that agents can ask to understand the requirements of a workload.\n- A validation checklist that agents can use to evaluate an architecture's alignment with the principles and recommendations in the pillar."
+      }
+    },
+    {
+      "id": "tbl-2-01",
+      "type": "Table",
+      "name": "Agent Skills Mapping Matrix",
+      "properties": {
+        "summary": "Maps Well-Architected Framework pillars to their corresponding SKILL_NAME in GitHub.",
+        "headers": [
+          "Pillar, and link to skill in GitHub",
+          "SKILL_NAME"
+        ]
+      }
+    },
+    {
+      "id": "row-2-01-01",
+      "type": "TableRow",
+      "name": "Operational Excellence Skill",
+      "properties": {
+        "row_index": 1,
+        "columns": {
+          "Pillar, and link to skill in GitHub": "Operational excellence",
+          "SKILL_NAME": "google-cloud-waf-operational-excellence"
+        },
+        "row_text": "For the Operational excellence pillar, the skill name is google-cloud-waf-operational-excellence."
+      }
+    },
+    {
+      "id": "row-2-01-02",
+      "type": "TableRow",
+      "name": "Security, Privacy, and Compliance Skill",
+      "properties": {
+        "row_index": 2,
+        "columns": {
+          "Pillar, and link to skill in GitHub": "Security, privacy, and compliance",
+          "SKILL_NAME": "google-cloud-waf-security"
+        },
+        "row_text": "For the Security, privacy, and compliance pillar, the skill name is google-cloud-waf-security."
+      }
+    },
+    {
+      "id": "row-2-01-03",
+      "type": "TableRow",
+      "name": "Reliability Skill",
+      "properties": {
+        "row_index": 3,
+        "columns": {
+          "Pillar, and link to skill in GitHub": "Reliability",
+          "SKILL_NAME": "google-cloud-waf-reliability"
+        },
+        "row_text": "For the Reliability pillar, the skill name is google-cloud-waf-reliability."
+      }
+    },
+    {
+      "id": "row-2-01-04",
+      "type": "TableRow",
+      "name": "Cost Optimization Skill",
+      "properties": {
+        "row_index": 4,
+        "columns": {
+          "Pillar, and link to skill in GitHub": "Cost optimization",
+          "SKILL_NAME": "google-cloud-waf-cost-optimization"
+        },
+        "row_text": "For the Cost optimization pillar, the skill name is google-cloud-waf-cost-optimization."
+      }
+    },
+    {
+      "id": "row-2-01-05",
+      "type": "TableRow",
+      "name": "Performance Optimization Skill",
+      "properties": {
+        "row_index": 5,
+        "columns": {
+          "Pillar, and link to skill in GitHub": "Performance optimization",
+          "SKILL_NAME": "google-cloud-waf-performance-optimization"
+        },
+        "row_text": "For the Performance optimization pillar, the skill name is google-cloud-waf-performance-optimization."
+      }
+    },
+    {
+      "id": "row-2-01-06",
+      "type": "TableRow",
+      "name": "Sustainability Skill",
+      "properties": {
+        "row_index": 6,
+        "columns": {
+          "Pillar, and link to skill in GitHub": "Sustainability",
+          "SKILL_NAME": "google-cloud-waf-sustainability"
+        },
+        "row_text": "For the Sustainability pillar, the skill name is google-cloud-waf-sustainability."
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-operational-excellence",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-operational-excellence",
+      "properties": {
+        "summary": "Agent skill for evaluating workloads against the Operational Excellence pillar.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-operational-excellence"
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-security",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-security",
+      "properties": {
+        "summary": "Agent skill for evaluating workloads against the Security, privacy, and compliance pillar.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-security"
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-reliability",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-reliability",
+      "properties": {
+        "summary": "Agent skill for evaluating workloads against the Reliability pillar.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-reliability"
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-cost-optimization",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-cost-optimization",
+      "properties": {
+        "summary": "Agent skill for evaluating workloads against the Cost optimization pillar.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-cost-optimization"
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-performance-optimization",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-performance-optimization",
+      "properties": {
+        "summary": "Agent skill for evaluating workloads against the Performance optimization pillar.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-performance-optimization"
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-sustainability",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-sustainability",
+      "properties": {
+        "summary": "Agent skill for evaluating workloads against the Sustainability pillar.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-sustainability"
+      }
+    },
+    {
+      "id": "sec-4",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Operational excellence pillar",
+      "properties": {
+        "toc_number": "4",
+        "summary": "Operational excellence pillar parent structural node."
+      }
+    },
+    {
+      "id": "sec-5",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Security, privacy, and compliance pillar",
+      "properties": {
+        "toc_number": "5",
+        "summary": "Security, privacy, and compliance pillar parent structural node."
+      }
+    },
+    {
+      "id": "sec-6",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Reliability pillar",
+      "properties": {
+        "toc_number": "6",
+        "summary": "Reliability pillar parent structural node."
+      }
+    },
+    {
+      "id": "sec-7",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Cost optimization pillar",
+      "properties": {
+        "toc_number": "7",
+        "summary": "Cost optimization pillar parent structural node."
+      }
+    },
+    {
+      "id": "sec-8",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Performance optimization pillar",
+      "properties": {
+        "toc_number": "8",
+        "summary": "Performance optimization pillar parent structural node."
+      }
+    },
+    {
+      "id": "sec-9",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Sustainability pillar",
+      "properties": {
+        "toc_number": "9",
+        "summary": "Sustainability pillar parent structural node."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sec-0",
+      "target": "sec-2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-2",
+      "target": "tbl-2-01",
+      "type": "CONTAINS_TABLE"
+    },
+    {
+      "source": "tbl-2-01",
+      "target": "row-2-01-01",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-2-01",
+      "target": "row-2-01-02",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-2-01",
+      "target": "row-2-01-03",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-2-01",
+      "target": "row-2-01-04",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-2-01",
+      "target": "row-2-01-05",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "tbl-2-01",
+      "target": "row-2-01-06",
+      "type": "HAS_ROW"
+    },
+    {
+      "source": "row-2-01-01",
+      "target": "skill-google-cloud-waf-operational-excellence",
+      "type": "MAPS_TO_SKILL"
+    },
+    {
+      "source": "row-2-01-02",
+      "target": "skill-google-cloud-waf-security",
+      "type": "MAPS_TO_SKILL"
+    },
+    {
+      "source": "row-2-01-03",
+      "target": "skill-google-cloud-waf-reliability",
+      "type": "MAPS_TO_SKILL"
+    },
+    {
+      "source": "row-2-01-04",
+      "target": "skill-google-cloud-waf-cost-optimization",
+      "type": "MAPS_TO_SKILL"
+    },
+    {
+      "source": "row-2-01-05",
+      "target": "skill-google-cloud-waf-performance-optimization",
+      "type": "MAPS_TO_SKILL"
+    },
+    {
+      "source": "row-2-01-06",
+      "target": "skill-google-cloud-waf-sustainability",
+      "type": "MAPS_TO_SKILL"
+    },
+    {
+      "source": "sec-4",
+      "target": "skill-google-cloud-waf-operational-excellence",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-5",
+      "target": "skill-google-cloud-waf-security",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-6",
+      "target": "skill-google-cloud-waf-reliability",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-7",
+      "target": "skill-google-cloud-waf-cost-optimization",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-8",
+      "target": "skill-google-cloud-waf-performance-optimization",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-9",
+      "target": "skill-google-cloud-waf-sustainability",
+      "type": "EVALUATED_BY_SKILL"
+    }
+  ]
+}

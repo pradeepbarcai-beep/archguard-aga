@@ -1,0 +1,234 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "1. Well-Architected Framework pillars and perspectives",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "1",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "1 Well-Architected Framework pillars and perspectives"
+    ],
+    "token_usage": {
+      "prompt_tokens": 13372,
+      "output_tokens": 2248,
+      "cached_tokens": 0,
+      "total_tokens": 15620
+    },
+    "external_references": [
+      "sec-0"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "sec-1",
+      "type": "Section",
+      "name": "Well-Architected Framework pillars and perspectives",
+      "properties": {
+        "toc_number": "1",
+        "anchor_id": "framework--well-architected-framework-pillars-and-perspectives",
+        "summary": "The recommendations in the Well-Architected Framework are organized into pillars and cross-pillar perspectives.",
+        "full_text": "The recommendations in the Well-Architected Framework are organized into pillars and cross-pillar perspectives, as shown in the following diagram.\nA pillar in the Well-Architected Framework provides principles and recommendations for a specific non-functional focus area: security, reliability, performance, cost, operations, or sustainability.\nA perspective in the Well-Architected Framework is a cross-pillar view of recommendations for a specific technology, domain, or sector. The recommendations in a perspective align with the general principles and recommendations in the pillars.\nFor example, the financial services (FS) perspective recommends a disaster recovery strategy that meets regulatory requirements for data residency. This FS-specific recommendation aligns with the reliability pillar's principle about realistic targets, because the data residency requirements influence the choice of failover region and, consequently, the recovery objectives."
+      }
+    },
+    {
+      "id": "sec-1.1",
+      "type": "Section",
+      "name": "Pillars",
+      "properties": {
+        "toc_number": "1.1",
+        "anchor_id": "framework--well-architected-framework-pillars-and-perspectives--pillars",
+        "summary": "Defines the core pillars of the Well-Architected Framework covering operational excellence, security, reliability, cost optimization, performance optimization, and sustainability.",
+        "full_text": "Operational excellence: Efficiently deploy, operate, monitor, and manage your cloud workloads.\nSecurity, privacy, and compliance: Maximize the security of your data and workloads in the cloud, design for privacy, and align with regulatory requirements and standards.\nReliability: Design and operate resilient and highly available workloads in the cloud.\nCost optimization: Maximize the business value of your investment in Google Cloud.\nPerformance optimization: Design and tune your cloud resources for optimal performance.\nSustainability: Build and manage cloud workloads that are environmentally sustainable."
+      }
+    },
+    {
+      "id": "sec-1.2",
+      "type": "Section",
+      "name": "Cross-pillar perspectives",
+      "properties": {
+        "toc_number": "1.2",
+        "anchor_id": "framework--well-architected-framework-pillars-and-perspectives--cross-pillar-perspectives",
+        "summary": "Defines cross-pillar perspectives for specific technologies and sectors like AI and ML and Financial services.",
+        "full_text": "AI and ML: A cross-pillar view of technology-specific recommendations for AI and ML workloads.\nFinancial services: A cross-pillar view of recommendations for FS workloads."
+      }
+    },
+    {
+      "id": "pillar-operational-excellence",
+      "type": "Pillar",
+      "name": "Operational excellence",
+      "properties": {
+        "summary": "Efficiently deploy, operate, monitor, and manage your cloud workloads."
+      }
+    },
+    {
+      "id": "pillar-security",
+      "type": "Pillar",
+      "name": "Security, privacy, and compliance",
+      "properties": {
+        "summary": "Maximize the security of your data and workloads in the cloud, design for privacy, and align with regulatory requirements and standards."
+      }
+    },
+    {
+      "id": "pillar-reliability",
+      "type": "Pillar",
+      "name": "Reliability",
+      "properties": {
+        "summary": "Design and operate resilient and highly available workloads in the cloud."
+      }
+    },
+    {
+      "id": "pillar-cost-optimization",
+      "type": "Pillar",
+      "name": "Cost optimization",
+      "properties": {
+        "summary": "Maximize the business value of your investment in Google Cloud."
+      }
+    },
+    {
+      "id": "pillar-performance-optimization",
+      "type": "Pillar",
+      "name": "Performance optimization",
+      "properties": {
+        "summary": "Design and tune your cloud resources for optimal performance."
+      }
+    },
+    {
+      "id": "pillar-sustainability",
+      "type": "Pillar",
+      "name": "Sustainability",
+      "properties": {
+        "summary": "Build and manage cloud workloads that are environmentally sustainable."
+      }
+    },
+    {
+      "id": "persp-ai-ml",
+      "type": "Perspective",
+      "name": "AI and ML",
+      "properties": {
+        "summary": "A cross-pillar view of technology-specific recommendations for AI and ML workloads."
+      }
+    },
+    {
+      "id": "persp-fsi",
+      "type": "Perspective",
+      "name": "Financial services",
+      "properties": {
+        "summary": "A cross-pillar view of recommendations for FS workloads."
+      }
+    },
+    {
+      "id": "diag-af-infographic",
+      "type": "Diagram",
+      "name": "Well-Architected Framework Infographic",
+      "properties": {
+        "anchor_id": "fig-af-infographic",
+        "summary": "Visual representation showing how the Well-Architected Framework is organized into pillars and cross-pillar perspectives.",
+        "alt_text": "Well-Architected Framework.",
+        "asset_path": "https://docs.cloud.google.com/static/architecture/framework/images/af-infographic.svg",
+        "visual_description": "An architectural infographic illustrating the organization of the Google Cloud Well-Architected Framework into six core pillars and various cross-pillar perspectives."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sec-0",
+      "target": "sec-1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-1",
+      "target": "sec-1.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-1",
+      "target": "sec-1.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-1.1",
+      "target": "pillar-operational-excellence",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-1.1",
+      "target": "pillar-security",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-1.1",
+      "target": "pillar-reliability",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-1.1",
+      "target": "pillar-cost-optimization",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-1.1",
+      "target": "pillar-performance-optimization",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-1.1",
+      "target": "pillar-sustainability",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-1.2",
+      "target": "persp-ai-ml",
+      "type": "HAS_PERSPECTIVE"
+    },
+    {
+      "source": "sec-1.2",
+      "target": "persp-fsi",
+      "type": "HAS_PERSPECTIVE"
+    },
+    {
+      "source": "sec-1",
+      "target": "diag-af-infographic",
+      "type": "ILLUSTRATED_BY"
+    },
+    {
+      "source": "diag-af-infographic",
+      "target": "pillar-operational-excellence",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "diag-af-infographic",
+      "target": "pillar-security",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "diag-af-infographic",
+      "target": "pillar-reliability",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "diag-af-infographic",
+      "target": "pillar-cost-optimization",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "diag-af-infographic",
+      "target": "pillar-performance-optimization",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "diag-af-infographic",
+      "target": "pillar-sustainability",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "diag-af-infographic",
+      "target": "persp-ai-ml",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "diag-af-infographic",
+      "target": "persp-fsi",
+      "type": "DEPICTS"
+    }
+  ]
+}

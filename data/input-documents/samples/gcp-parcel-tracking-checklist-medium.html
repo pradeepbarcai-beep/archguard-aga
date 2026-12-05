@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Parcel Tracking Platform on Google Cloud</title>
+</head>
+<body>
+  <h1 id="title">Parcel Tracking Platform on Google Cloud</h1>
+  <p>Owner: Logistics Engineering. Version 2.0.</p>
+
+  <h2 id="context">1. Context</h2>
+  <p>The platform ingests scan events from 12,000 delivery vans and sorting centers and shows parcel status to customers on the web and in the mobile app. It handles about 2,500 events per second on normal days and 8,000 during the holiday season.</p>
+
+  <h2 id="architecture">2. Architecture</h2>
+  <figure>
+    <img src="tracking-architecture.png" alt="Scanner devices publish to Pub/Sub, Cloud Run services process events into Firestore and BigQuery, external Application Load Balancer serves the tracking API from Cloud Run in europe-west3 across three zones">
+    <figcaption>Figure 1: Event ingestion and tracking API.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Component</th><th>Service</th></tr></thead>
+    <tbody>
+      <tr><td>Event ingestion</td><td>Pub/Sub topics per event type</td></tr>
+      <tr><td>Event processing</td><td>Cloud Run services and Cloud Run jobs</td></tr>
+      <tr><td>Tracking store</td><td>Firestore in Native mode, regional location europe-west3</td></tr>
+      <tr><td>Analytics</td><td>BigQuery</td></tr>
+      <tr><td>Tracking API</td><td>Cloud Run behind an external Application Load Balancer</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="operations">3. Operations</h2>
+  <ul>
+    <li>The tracking API has an SLO of 99.9% successful requests and p95 latency below 400 ms, measured in Cloud Monitoring.</li>
+    <li>Cloud Monitoring and Cloud Logging dashboards show ingestion lag, error rates, and latency for every service.</li>
+    <li>Before the holiday season we run a load test at 10,000 events per second against the staging environment.</li>
+    <li>On-call engineers follow runbooks for the ten most common alerts, and incidents have a named incident commander.</li>
+    <li>Major incidents get a postmortem that lists root causes and follow-up actions.</li>
+    <li>Cloud Run autoscaling adjusts the number of instances to the event volume.</li>
+    <li>All infrastructure is defined in Terraform and stored in Git together with the application code.</li>
+    <li>A Cloud Build pipeline runs unit and integration tests on every merge and deploys to staging automatically; production deployments are triggered manually after a smoke test.</li>
+    <li>The team holds a retrospective at the end of every sprint.</li>
+  </ul>
+
+  <h2 id="security">4. Security</h2>
+  <ul>
+    <li>Each Cloud Run service runs with its own service account with only the roles it needs.</li>
+    <li>Data is encrypted at rest with Google-managed keys, and all external traffic uses HTTPS.</li>
+    <li>Cloud Armor in front of the load balancer applies the OWASP preconfigured rules and rate limiting.</li>
+    <li>Developers sign in with Google accounts protected by 2-step verification.</li>
+    <li>Container images are stored in Artifact Registry with vulnerability scanning enabled, but findings do not block deployments yet.</li>
+    <li>Customer addresses are personal data under GDPR; all resources are created in EU regions.</li>
+    <li>We plan to evaluate VPC Service Controls next year.</li>
+  </ul>
+
+  <h2 id="reliability">5. Reliability</h2>
+  <ul>
+    <li>Reliability is measured by the share of tracking page requests that return the current parcel status within 400 ms.</li>
+    <li>An error budget policy freezes feature releases when the monthly error budget of the tracking API is spent.</li>
+    <li>All services run in europe-west3 across three zones; Cloud Run and Firestore replicate across zones automatically.</li>
+    <li>Load balancer health checks remove unhealthy Cloud Run revisions.</li>
+    <li>Services are stateless; all state is stored in Firestore, so Cloud Run can add or remove instances at any time.</li>
+    <li>Event processing is split into independent services for ingestion, enrichment, and notification that scale separately.</li>
+    <li>Alerts fire on SLO burn rate rather than on individual errors to reduce alert fatigue.</li>
+    <li>Event consumers retry failed messages with exponential backoff, and messages that fail five times go to a dead-letter topic.</li>
+    <li>Firestore point-in-time recovery is enabled with a 7-day window, and a daily managed export is written to Cloud Storage.</li>
+    <li>There is no secondary region; a full regional outage would stop tracking updates until the region recovers.</li>
+  </ul>
+
+  <h2 id="performance">6. Performance</h2>
+  <ul>
+    <li>Peak season is planned in advance: Cloud Run maximum instances and Pub/Sub quotas are raised four weeks before peak.</li>
+    <li>Event processing is serverless with Pub/Sub and Cloud Run, so it scales with the load.</li>
+    <li>Services communicate only through Pub/Sub events, so they are loosely coupled.</li>
+    <li>Event enrichment runs concurrently, with 80 concurrent requests per Cloud Run instance.</li>
+    <li>The tracking API is defined with an OpenAPI specification, and internal events use versioned Avro schemas.</li>
+    <li>The performance goal is p95 tracking API latency below 400 ms and ingestion lag below 30 seconds.</li>
+    <li>Latency and throughput are monitored in Cloud Monitoring dashboards.</li>
+  </ul>
+
+  <h2 id="cost">7. Cost</h2>
+  <ul>
+    <li>Managed and serverless services (Cloud Run, Pub/Sub, Firestore, BigQuery) were chosen to keep operational overhead low.</li>
+    <li>All resources have team and environment labels.</li>
+    <li>A Cloud Billing budget alerts the team lead at 100% of the monthly budget.</li>
+    <li>Cost is reviewed when the monthly invoice arrives.</li>
+  </ul>
+
+  <h2 id="sustainability">8. Sustainability</h2>
+  <p>Sustainability has not been assessed for this platform. Old BigQuery partitions expire after 13 months.</p>
+</body>
+</html>

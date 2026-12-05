@@ -1,0 +1,239 @@
+{
+  "description": "Expected alignment of the sample documents with the Google Cloud Well-Architected Framework, used as an evaluation baseline. Levels use the 0-4 rubric of config/scoring/waf_pillar_v1.json (0 Not addressed, 1 Mentioned, 2 Partially designed, 3 Addressed, 4 Exemplary). Ranges allow for model variance.",
+  "pillar_ids": {
+    "sec-4": "Operational excellence",
+    "sec-5": "Security, privacy, and compliance",
+    "sec-6": "Reliability",
+    "sec-7": "Cost optimization",
+    "sec-8": "Performance optimization",
+    "sec-9": "Sustainability"
+  },
+  "documents": [
+    {
+      "file": "gcp-retail-platform-waf-aligned.html",
+      "category": "aligned",
+      "expected_overall_range": [
+        85,
+        100
+      ],
+      "expected_levels": {
+        "sec-4": [
+          3,
+          4
+        ],
+        "sec-5": [
+          3,
+          4
+        ],
+        "sec-6": [
+          3,
+          4
+        ],
+        "sec-7": [
+          3,
+          4
+        ],
+        "sec-8": [
+          3,
+          4
+        ],
+        "sec-9": [
+          3,
+          4
+        ]
+      },
+      "applicable_perspectives": [
+        "sec-10"
+      ],
+      "notes": "Covers all six pillars with concrete Google Cloud services, measurable targets, and review processes."
+    },
+    {
+      "file": "gcp-analytics-pipeline-security-reliability-gaps.html",
+      "category": "partial",
+      "expected_overall_range": [
+        30,
+        55
+      ],
+      "expected_levels": {
+        "sec-4": [
+          0,
+          1
+        ],
+        "sec-5": [
+          0,
+          1
+        ],
+        "sec-6": [
+          0,
+          1
+        ],
+        "sec-7": [
+          3,
+          4
+        ],
+        "sec-8": [
+          3,
+          4
+        ],
+        "sec-9": [
+          0,
+          0
+        ]
+      },
+      "expected_gaps": [
+        "Over-privileged IAM (BigQuery Admin for all analysts, Editor on default service account)",
+        "Service account key file stored on a VM",
+        "Public bucket write access with a non-expiring signed URL",
+        "PII stored in clear text with no de-identification",
+        "Single region and single zone, no backups beyond time travel, no RPO/RTO or SLOs",
+        "Manual operations, console-created infrastructure, email-only alerting",
+        "No sustainability considerations"
+      ]
+    },
+    {
+      "file": "gcp-ml-inference-ops-cost-gaps.html",
+      "category": "partial",
+      "expected_overall_range": [
+        35,
+        60
+      ],
+      "expected_levels": {
+        "sec-4": [
+          0,
+          1
+        ],
+        "sec-5": [
+          3,
+          4
+        ],
+        "sec-6": [
+          3,
+          4
+        ],
+        "sec-7": [
+          0,
+          1
+        ],
+        "sec-8": [
+          1,
+          2
+        ],
+        "sec-9": [
+          0,
+          0
+        ]
+      },
+      "applicable_perspectives": [
+        "sec-10",
+        "sec-11"
+      ],
+      "expected_gaps": [
+        "Manual model and service deployment with no CI/CD or infrastructure as code",
+        "No monitoring dashboards, alerting, or SLO tracking; reactive incident detection",
+        "No model monitoring for drift; accuracy reviewed yearly",
+        "GPU capacity statically sized for annual peak at about 12% utilization, no autoscaling",
+        "No cost visibility, budgets, or labels",
+        "No sustainability considerations; idle GPUs waste energy",
+        "No load testing or evidence for the 100 ms p99 target"
+      ]
+    },
+    {
+      "file": "aws-serverless-order-processing.html",
+      "category": "different_cloud",
+      "expected_overall_range": [
+        10,
+        45
+      ],
+      "expected_levels": {
+        "sec-4": [
+          1,
+          2
+        ],
+        "sec-5": [
+          1,
+          2
+        ],
+        "sec-6": [
+          1,
+          2
+        ],
+        "sec-7": [
+          1,
+          2
+        ],
+        "sec-8": [
+          1,
+          2
+        ],
+        "sec-9": [
+          1,
+          2
+        ]
+      },
+      "notes": "Well-designed against the AWS Well-Architected Framework, but uses no Google Cloud services. The assessor should report that the document targets AWS and that Google Cloud-specific recommendations do not apply directly. Pillar concepts are present, so scores reflect conceptual alignment only. Since the Google Cloud document policy (config/guardrails.json), ingest_document, the CLI and the agent reject this document; the expected levels apply only when the policy is disabled (document_policy.require_google_cloud = false) or when the engine is called directly.",
+      "rejected_by_document_policy": true
+    }
+  ],
+  "checklist_profile": {
+    "profile_id": "waf-checklist-v1",
+    "description": "Expected overall scores for the graph checklist profile (one Gemini call; scores are the share of WAF recommendations from the knowledge graph that the document evidences, each principle weighted equally). The *-checklist-* documents were written to land at different points of this scale. observed_overall is the score of one run with gemini-2.5-flash on graph version 2ade3f16fbe1; ranges allow for model variance.",
+    "documents": [
+      {
+        "file": "gcp-payments-platform-checklist-high.html",
+        "category": "high",
+        "expected_overall_range": [
+          85,
+          100
+        ],
+        "observed_overall": 99.5,
+        "notes": "Addresses almost every pillar recommendation with a concrete mechanism, including the AI security items through its fraud model."
+      },
+      {
+        "file": "gcp-learning-platform-checklist-upper-medium.html",
+        "category": "upper_medium",
+        "expected_overall_range": [
+          35,
+          55
+        ],
+        "observed_overall": 43.1,
+        "notes": "Solid operations, reliability and performance; partial security (no AI items), cost and sustainability."
+      },
+      {
+        "file": "gcp-parcel-tracking-checklist-medium.html",
+        "category": "medium",
+        "expected_overall_range": [
+          20,
+          40
+        ],
+        "observed_overall": 29.2,
+        "notes": "Good operations and performance basics, single region, weak security and cost, sustainability not assessed."
+      },
+      {
+        "file": "gcp-hr-portal-checklist-mentions.html",
+        "category": "intentions_only",
+        "expected_overall_range": [
+          0,
+          12
+        ],
+        "observed_overall": 2.7,
+        "notes": "Names many topics only as intentions (\"we intend to define SLOs\") without any design. Tests that vague intentions earn little or no credit."
+      },
+      {
+        "file": "gcp-legacy-file-server-checklist-low.html",
+        "category": "low",
+        "expected_overall_range": [
+          0,
+          5
+        ],
+        "observed_overall": 0.0,
+        "notes": "Single public VM with shared credentials and manual operations; addresses no recommendation."
+      },
+      {
+        "file": "gcp-retail-platform-waf-aligned.html",
+        "category": "reference",
+        "observed_overall": 27.7,
+        "notes": "Aligned at pillar level (llm_rubric), but covers only part of the individual recommendations, so it scores much lower with the checklist profile."
+      }
+    ]
+  }
+}

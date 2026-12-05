@@ -1,0 +1,54 @@
+name: archguard-aga
+version: 1.0.0
+description: Architecture Governance Agent (ArchGuard-AGA) assessing software architecture documents against the Google Cloud Well-Architected Framework (WAF) Neo4j knowledge graph.
+author: "Pradeep Kumar <pradeep.o.kumar@capgemini.com>"
+# Capgemini catalog metadata. APM keeps vendor extension keys (x-...) without warnings; the catalog's
+# Fetch Info reads name, description and tags, and category / capability are chosen in the submit form.
+x-display-name: "ArchGuard: Architecture Governance Agent"
+x-maintainers:
+  - name: "Pradeep Kumar"
+    email: "pradeep.o.kumar@capgemini.com"
+    role: "Architect & Developer"
+x-organization: "Capgemini ER&D"
+x-category: "Architecture & Governance"
+x-capability: PSE
+# Harnesses this package is published for (Capgemini catalog metadata). APM limits consumers to
+# these targets; remove the list to allow every harness that `apm install --target` supports.
+targets:
+  - opencode
+  - claude
+  - copilot
+tags:
+  - architecture
+  - architecture-governance
+  - well-architected
+  - gcp
+  - neo4j
+  - graphrag
+  - compliance
+  - mcp
+  - assessment
+  - ai-governance
+repository:
+  type: git
+  url: https://assets.engine.capgemini.com/engine_pkuma125/archguard-aga.git
+# Primitives under .apm/ (skills, agents, prompts) are installed and packed automatically.
+includes: auto
+dependencies:
+  mcp:
+    # Self-defined stdio server. The interpreter is created by the archguard-setup skill
+    # (setup_env.py), which links the engine shipped in the waf-assess skill into it.
+    - name: archguard-aga
+      registry: false
+      transport: stdio
+      command: .archguard/venv/bin/python
+      args:
+        - -m
+        - archguard.mcp_server
+      env:
+        NEO4J_URI: "${NEO4J_URI}"
+        NEO4J_USERNAME: "${NEO4J_USERNAME}"
+        NEO4J_PASSWORD: "${NEO4J_PASSWORD}"
+        NEO4J_DATABASE: "${NEO4J_DATABASE}"
+        GOOGLE_API_KEY: "${GOOGLE_API_KEY}"
+        ARCHGUARD_SKIP_DOCKER_CHECK: "1"

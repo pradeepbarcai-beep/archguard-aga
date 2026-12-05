@@ -1,0 +1,795 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "8. Well-Architected Framework: Performance optimization pillar",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "8",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "8 Well-Architected Framework: Performance optimization pillar"
+    ],
+    "token_usage": {
+      "prompt_tokens": 20337,
+      "output_tokens": 10561,
+      "cached_tokens": 0,
+      "total_tokens": 30898
+    },
+    "external_references": [
+      "sec-1.1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "sec-8",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Performance optimization pillar",
+      "properties": {
+        "toc_number": "8",
+        "anchor_id": "pillar-performance-optimization",
+        "summary": "Provides recommendations to optimize the performance of workloads in Google Cloud efficiently.",
+        "full_text": "This pillar in the Google Cloud Well-Architected Framework provides recommendations to optimize the performance of workloads in Google Cloud.\nThis document is intended for architects, developers, and administrators who plan, design, deploy, and manage workloads in Google Cloud.\nThe recommendations in this pillar can help your organization to operate efficiently, improve customer satisfaction, increase revenue, and reduce cost. For example, when the backend processing time of an application decreases, users experience faster response times, which can lead to higher user retention and more revenue.\nThe performance optimization process can involve a trade-off between performance and cost. However, optimizing performance can sometimes help you reduce costs. For example, when the load increases, autoscaling can help to provide predictable performance by ensuring that the system resources aren't overloaded. Autoscaling also helps you to reduce costs by removing unused resources during periods of low load.\nPerformance optimization is a continuous process, not a one-time activity. The following diagram shows the stages in the performance optimization process:\nThe performance optimization process is an ongoing cycle that includes the following stages:\n1. Define requirements: Define granular performance requirements for each layer of the application stack before you design and develop your applications. To plan resource allocation, consider the key workload characteristics and performance expectations.\n2. Design and deploy: Use elastic and scalable design patterns that can help you meet your performance requirements.\n3. Monitor and analyze: Monitor performance continually by using logs, tracing, metrics, and alerts.\n4. Optimize: Consider potential redesigns as your applications evolve. Rightsize cloud resources and use new features to meet changing performance requirements.\nAs shown in the preceding diagram, continue the cycle of monitoring, re-assessing requirements, and adjusting the cloud resources.\nFor performance optimization principles and recommendations that are specific to AI and ML workloads, see AI and ML perspective: Performance optimization in the Well-Architected Framework."
+      }
+    },
+    {
+      "id": "sec-8.1",
+      "type": "Section",
+      "name": "Evaluate workloads using an agent skill",
+      "properties": {
+        "toc_number": "8.1",
+        "anchor_id": "pillar-performance-optimization--evaluate-workloads-using-an-agent-skill",
+        "summary": "Describes how to evaluate workloads against the performance optimization pillar using a dedicated agent skill.",
+        "full_text": "To enable AI agents to evaluate your cloud workloads against the principles and recommendations in this pillar, use the google-cloud-waf-performance-optimization skill, which is available in the Google Agent Skills repository in GitHub.\nTo install the skill, run the following command in your agent's client or terminal:\nnpx skills add google/skills --skill google-cloud-waf-performance-optimization\nWhen prompted, specify the AI agents for which you want to install the skill and set the installation scope (project or global).\nIf you've already installed the skill, you can update it to the latest version by running the following command:\nnpx skills update"
+      }
+    },
+    {
+      "id": "sec-8.2",
+      "type": "Section",
+      "name": "Core principles",
+      "properties": {
+        "toc_number": "8.2",
+        "anchor_id": "pillar-performance-optimization--core-principles",
+        "summary": "Outlines the core principles of the performance optimization pillar.",
+        "full_text": "The recommendations in the performance optimization pillar of the Well-Architected Framework are mapped to the following core principles:"
+      }
+    },
+    {
+      "id": "sec-8.3",
+      "type": "Section",
+      "name": "Contributors",
+      "properties": {
+        "toc_number": "8.3",
+        "anchor_id": "pillar-performance-optimization--contributors",
+        "summary": "Lists authors and contributors for the performance optimization pillar.",
+        "full_text": "Authors:\nOther contributors:"
+      }
+    },
+    {
+      "id": "sec-8.4",
+      "type": "Principle",
+      "name": "Plan resource allocation",
+      "properties": {
+        "toc_number": "8.4",
+        "anchor_id": "pillar-performance-optimization--plan-resource-allocation",
+        "summary": "Provides recommendations to help plan resources for workloads in Google Cloud.",
+        "full_text": "This principle in the performance optimization pillar of the Google Cloud Well-Architected Framework provides recommendations to help you plan resources for your workloads in Google Cloud. It emphasizes the importance of defining granular requirements before you design and develop applications for cloud deployment or migration."
+      }
+    },
+    {
+      "id": "sec-8.4.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "8.4.1",
+        "anchor_id": "pillar-performance-optimization--plan-resource-allocation--principle-overview",
+        "summary": "Overview of planning resource allocation and evaluating workload characteristics.",
+        "full_text": "To meet your business requirements, it's important that you define the performance requirements for your applications, before design and development. Define these requirements as granularly as possible for the application as a whole and for each layer of the application stack. For example, in the storage layer, you must consider the throughput and I/O operations per second (IOPS) that the applications need.\nFrom the beginning, plan application designs with performance and scalability in mind. Consider factors such as the number of users, data volume, and potential growth over time.\nPerformance requirements for each workload vary and depend on the type of workload. Each workload can contain a mix of component systems and services that have unique sets of performance characteristics. For example, a system that's responsible for periodic batch processing of large datasets has different performance demands than an interactive virtual desktop solution. Your optimization strategies must address the specific needs of each workload.\nSelect services and features that align with the performance goals of each workload. For performance optimization, there's no one-size-fits-all solution. When you optimize each workload, the entire system can achieve optimal performance and efficiency.\nConsider the following workload characteristics that can influence your performance requirements:"
+      }
+    },
+    {
+      "id": "sec-8.4.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "8.4.2",
+        "anchor_id": "pillar-performance-optimization--plan-resource-allocation--recommendations",
+        "summary": "Recommendations for resource allocation.",
+        "full_text": "To ensure optimal resource allocation, consider the recommendations in the following sections."
+      }
+    },
+    {
+      "id": "sec-8.4.2.1",
+      "type": "Recommendation",
+      "name": "Configure and manage quotas",
+      "properties": {
+        "toc_number": "8.4.2.1",
+        "anchor_id": "pillar-performance-optimization--plan-resource-allocation--recommendations--configure-and-manage-quotas",
+        "summary": "Ensure application uses only necessary resources and monitor quota capacities.",
+        "full_text": "Ensure that your application uses only the necessary resources, such as memory, storage, and processing power. Over-allocation can lead to unnecessary expenses, while under-allocation might result in performance degradation.\nTo accommodate elastic scaling and to ensure that adequate resources are available, regularly monitor the capacity of your quotas. Additionally, track quota usage to identify potential scaling constraints or over-allocation issues, and then make informed decisions about resource allocation."
+      }
+    },
+    {
+      "id": "sec-8.4.2.2",
+      "type": "Recommendation",
+      "name": "Educate and promote awareness",
+      "properties": {
+        "toc_number": "8.4.2.2",
+        "anchor_id": "pillar-performance-optimization--plan-resource-allocation--recommendations--educate-and-promote-awareness",
+        "summary": "Inform users about performance requirements and load test applications.",
+        "full_text": "Inform your users about the performance requirements and provide educational resources about effective performance management techniques.\nTo evaluate progress and to identify areas for improvement, regularly document the target performance and the actual performance. Load test your application to find potential breakpoints and to understand how you can scale the application."
+      }
+    },
+    {
+      "id": "sec-8.4.2.3",
+      "type": "Recommendation",
+      "name": "Monitor performance metrics",
+      "properties": {
+        "toc_number": "8.4.2.3",
+        "anchor_id": "pillar-performance-optimization--plan-resource-allocation--recommendations--monitor-performance-metrics",
+        "summary": "Use Cloud Monitoring and Active Assist to analyze trends and resource utilization.",
+        "full_text": "Use Cloud Monitoring to analyze trends in performance metrics, to analyze the effects of experiments, to define alerts for critical metrics, and to perform retrospective analyses.\nActive Assist is a set of tools that can provide insights and recommendations to help optimize resource utilization. These recommendations can help you to adjust resource allocation and improve performance."
+      }
+    },
+    {
+      "id": "sec-8.5",
+      "type": "Principle",
+      "name": "Take advantage of elasticity",
+      "properties": {
+        "toc_number": "8.5",
+        "anchor_id": "pillar-performance-optimization--elasticity",
+        "summary": "Provides recommendations to incorporate elasticity for dynamic resource adjustments.",
+        "full_text": "This principle in the performance optimization pillar of the Google Cloud Well-Architected Framework provides recommendations to help you incorporate elasticity, which is the ability to adjust resources dynamically based on changes in workload requirements.\nElasticity allows different components of a system to scale independently. This targeted scaling can help improve performance and cost efficiency by allocating resources precisely where they're needed, without over provisioning or under provisioning your resources."
+      }
+    },
+    {
+      "id": "sec-8.5.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "8.5.1",
+        "anchor_id": "pillar-performance-optimization--elasticity--principle-overview",
+        "summary": "Overview of scaling up and down based on system capacity and load.",
+        "full_text": "The performance requirements of a system directly influence when and how the system scales vertically or scales horizontally. You need to evaluate the system's capacity and determine the load that the system is expected to handle at baseline. Then, you need to determine how you want the system to respond to increases and decreases in the load.\nWhen the load increases, the system must scale out horizontally, scale up vertically, or both. For horizontal scaling, add replica nodes to ensure that the system has sufficient overall capacity to fulfill the increased demand. For vertical scaling, replace the application's existing components with components that contain more capacity, more memory, and more storage.\nWhen the load decreases, the system must scale down (horizontally, vertically, or both).\nDefine the circumstances in which the system scales up or scales down. Plan to manually scale up systems for known periods of high traffic. Use tools like autoscaling, which responds to increases or decreases in the load."
+      }
+    },
+    {
+      "id": "sec-8.5.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "8.5.2",
+        "anchor_id": "pillar-performance-optimization--elasticity--recommendations",
+        "summary": "Recommendations for taking advantage of elasticity.",
+        "full_text": "To take advantage of elasticity, consider the recommendations in the following sections."
+      }
+    },
+    {
+      "id": "sec-8.5.2.1",
+      "type": "Recommendation",
+      "name": "Plan for peak load periods",
+      "properties": {
+        "toc_number": "8.5.2.1",
+        "anchor_id": "pillar-performance-optimization--elasticity--recommendations--plan-for-peak-load-periods",
+        "summary": "Plan scaling paths for known events and use autoscaling for unexpected surges.",
+        "full_text": "You need to plan an efficient scaling path for known events, such as expected periods of increased customer demand.\nConsider scaling up your system ahead of known periods of high traffic. For example, if you're a retail organization, you expect demand to increase during seasonal sales. We recommend that you manually scale up or scale out your systems before those sales to ensure that your system can immediately handle the increased load or immediately adjust existing limits. Otherwise, the system might take several minutes to add resources in response to real-time changes. Your application's capacity might not increase quickly enough and cause some users to experience delays.\nFor unknown or unexpected events, such as a sudden surge in demand or traffic, you can use autoscaling features to trigger elastic scaling that's based on metrics. These metrics can include CPU utilization, load balancer serving capacity, latency, and even custom metrics that you define in Cloud Monitoring.\nFor example, consider an application that runs on a Compute Engine managed instance group (MIG). This application has a requirement that each instance performs optimally until the average CPU utilization reaches 75%. In this example, you might define an autoscaling policy that creates more instances when the CPU utilization reaches the threshold. These newly-created instances help absorb the load, which helps ensure that the average CPU utilization remains at an optimal rate until the maximum number of instances that you've configured for the MIG is reached. When the demand decreases, the autoscaling policy removes the instances that are no longer needed.\nPlan resource slot reservations in BigQuery or adjust the limits for autoscaling configurations in Spanner by using the managed autoscaler."
+      }
+    },
+    {
+      "id": "sec-8.5.2.2",
+      "type": "Recommendation",
+      "name": "Use predictive scaling",
+      "properties": {
+        "toc_number": "8.5.2.2",
+        "anchor_id": "pillar-performance-optimization--elasticity--recommendations--use-predictive-scaling",
+        "summary": "Evaluate predictive autoscaling in Compute Engine based on historical metric trends.",
+        "full_text": "If your system components include Compute Engine, you must evaluate whether predictive autoscaling is suitable for your workload. Predictive autoscaling forecasts the future load based on your metrics' historical trends—for example, CPU utilization. Forecasts are recomputed every few minutes, so the autoscaler rapidly adapts its forecast to very recent changes in load. Without predictive autoscaling, an autoscaler can only scale a group reactively, based on observed real-time changes in load. Predictive autoscaling works with both real-time data and historical data to respond to both the current and the forecasted load."
+      }
+    },
+    {
+      "id": "sec-8.5.2.3",
+      "type": "Recommendation",
+      "name": "Implement serverless architectures",
+      "properties": {
+        "toc_number": "8.5.2.3",
+        "anchor_id": "pillar-performance-optimization--elasticity--recommendations--implement-serverless-architectures",
+        "summary": "Implement inherently elastic serverless architectures.",
+        "full_text": "Consider implementing a serverless architecture with serverless services that are inherently elastic, such as the following:\nUnlike autoscaling in other services that require fine-tuning rules (for example, Compute Engine), serverless autoscaling is instant and can scale down to zero resources."
+      }
+    },
+    {
+      "id": "sec-8.5.2.4",
+      "type": "Recommendation",
+      "name": "Use Autopilot mode for Kubernetes",
+      "properties": {
+        "toc_number": "8.5.2.4",
+        "anchor_id": "pillar-performance-optimization--elasticity--recommendations--use-autopilot-mode-for-kubernetes",
+        "summary": "Use GKE Autopilot mode for automated node and resource scaling.",
+        "full_text": "For complex applications that require greater control over Kubernetes, consider Autopilot mode in Google Kubernetes Engine (GKE). Autopilot mode provides automation and scalability by default. GKE automatically scales nodes and resources based on traffic. GKE manages nodes, creates new nodes for your applications, and configures automatic upgrades and repairs."
+      }
+    },
+    {
+      "id": "sec-8.6",
+      "type": "Principle",
+      "name": "Promote modular design",
+      "properties": {
+        "toc_number": "8.6",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design",
+        "summary": "Provides recommendations to promote modular design and clear interfaces.",
+        "full_text": "This principle in the performance optimization pillar of the Google Cloud Well-Architected Framework provides recommendations to help you promote a modular design. Modular components and clear interfaces can enable flexible scaling, independent updates, and future component separation."
+      }
+    },
+    {
+      "id": "sec-8.6.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "8.6.1",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design--principle-overview",
+        "summary": "Overview of modularity benefits, trade-offs, and dependency management.",
+        "full_text": "Understand the dependencies between the application components and the system components to design a scalable system.\nModular design enables flexibility and resilience, regardless of whether a monolithic or microservices architecture was initially deployed. By decomposing the system into well-defined, independent modules with clear interfaces, you can scale individual components to meet specific demands.\nTargeted scaling can help optimize resource utilization and reduce costs in the following ways:\nModularity also enhances maintainability. Smaller, self-contained units are easier to understand, debug, and update, which can lead to faster development cycles and reduced risk.\nWhile modularity offers significant advantages, you must evaluate the potential performance trade-offs. The increased communication between modules can introduce latency and overhead. Strive for a balance between modularity and performance. A highly modular design might not be universally suitable. When performance is critical, a more tightly coupled approach might be appropriate. System design is an iterative process, in which you continuously review and refine your modular design."
+      }
+    },
+    {
+      "id": "sec-8.6.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "8.6.2",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design--recommendations",
+        "summary": "Recommendations for promoting modular designs.",
+        "full_text": "To promote modular designs, consider the recommendations in the following sections."
+      }
+    },
+    {
+      "id": "sec-8.6.2.1",
+      "type": "Recommendation",
+      "name": "Design for loose coupling",
+      "properties": {
+        "toc_number": "8.6.2.1",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design--recommendations--design-for-loose-coupling",
+        "summary": "Design loosely coupled architectures with minimal dependencies.",
+        "full_text": "Design a loosely coupled architecture. Independent components with minimal dependencies can help you build scalable and resilient applications. As you plan the boundaries for your services, you must consider the availability and scalability requirements. For example, if one component has requirements that are different from your other components, you can design the component as a standalone service. Implement a plan for graceful failures for less-important subprocesses or services that don't impact the response time of the primary services."
+      }
+    },
+    {
+      "id": "sec-8.6.2.2",
+      "type": "Recommendation",
+      "name": "Design for concurrency and parallelism",
+      "properties": {
+        "toc_number": "8.6.2.2",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design--recommendations--design-for-concurrency-and-parallelism",
+        "summary": "Design applications to support multiple tasks concurrently.",
+        "full_text": "Design your application to support multiple tasks concurrently, like processing multiple user requests or running background jobs while users interact with your system. Break large tasks into smaller chunks that can be processed at the same time by multiple service instances. Task concurrency lets you use features like autoscaling to increase the resource allocation in products like the following:"
+      }
+    },
+    {
+      "id": "sec-8.6.2.3",
+      "type": "Recommendation",
+      "name": "Balance modularity for flexible resource allocation",
+      "properties": {
+        "toc_number": "8.6.2.3",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design--recommendations--balance-modularity-for-flexible-resource-allocation",
+        "summary": "Ensure components use only necessary resources for specific operations.",
+        "full_text": "Where possible, ensure that each component uses only the necessary resources (like memory, storage, and processing power) for specific operations. Resource over-allocation can result in unnecessary costs, while resource under-allocation can compromise performance."
+      }
+    },
+    {
+      "id": "sec-8.6.2.4",
+      "type": "Recommendation",
+      "name": "Use well-defined interfaces",
+      "properties": {
+        "toc_number": "8.6.2.4",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design--recommendations--use-well-defined-interfaces",
+        "summary": "Ensure modular components communicate via clear, standardized interfaces.",
+        "full_text": "Ensure modular components communicate effectively through clear, standardized interfaces (like APIs and message queues) to reduce overhead from translation layers or from extraneous traffic."
+      }
+    },
+    {
+      "id": "sec-8.6.2.5",
+      "type": "Recommendation",
+      "name": "Use stateless models",
+      "properties": {
+        "toc_number": "8.6.2.5",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design--recommendations--use-stateless-models",
+        "summary": "Use stateless models to handle each interaction independently.",
+        "full_text": "A stateless model can help ensure that you can handle each request or interaction with the service independently from previous requests. This model facilitates scalability and recoverability, because you can grow, shrink, or restart the service without losing the data necessary for in-progress requests or processes."
+      }
+    },
+    {
+      "id": "sec-8.6.2.6",
+      "type": "Recommendation",
+      "name": "Choose complementary technologies",
+      "properties": {
+        "toc_number": "8.6.2.6",
+        "anchor_id": "pillar-performance-optimization--promote-modular-design--recommendations--choose-complementary-technologies",
+        "summary": "Choose technologies and frameworks that complement modular design.",
+        "full_text": "Choose technologies that complement the modular design. Evaluate programming languages, frameworks, and databases for their modularity support.\nFor more information, see the following resources:"
+      }
+    },
+    {
+      "id": "sec-8.7",
+      "type": "Principle",
+      "name": "Continuously monitor and improve performance",
+      "properties": {
+        "toc_number": "8.7",
+        "anchor_id": "pillar-performance-optimization--continuously-monitor-and-improve-performance",
+        "summary": "Provides recommendations to continuously monitor and improve performance.",
+        "full_text": "This principle in the performance optimization pillar of the Google Cloud Well-Architected Framework provides recommendations to help you continuously monitor and improve performance.\nAfter you deploy applications, continuously monitor their performance by using logs, tracing, metrics, and alerts. As your applications grow and evolve, you can use the trends in these data points to re-assess your performance requirements. You might eventually need to redesign parts of your applications to maintain or improve their performance."
+      }
+    },
+    {
+      "id": "sec-8.7.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "8.7.1",
+        "anchor_id": "pillar-performance-optimization--continuously-monitor-and-improve-performance--principle-overview",
+        "summary": "Overview of continuous performance improvement and monitoring tools.",
+        "full_text": "The process of continuous performance improvement requires robust monitoring tools and strategies. Cloud observability tools can help you to collect key performance indicators (KPIs) such as latency, throughput, error rates, and resource utilization. Cloud environments offer a variety of methods to conduct granular performance assessments across the application, the network, and the end-user experience.\nImproving performance is an ongoing effort that requires a multi-faceted approach. The following key mechanisms and processes can help you to boost performance:"
+      }
+    },
+    {
+      "id": "sec-8.7.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "8.7.2",
+        "anchor_id": "pillar-performance-optimization--continuously-monitor-and-improve-performance--recommendations",
+        "summary": "Recommendations for continuously monitoring and improving performance.",
+        "full_text": "To continuously monitor and improve performance, consider the recommendations in the following sections."
+      }
+    },
+    {
+      "id": "sec-8.7.2.1",
+      "type": "Recommendation",
+      "name": "Define clear performance goals and metrics",
+      "properties": {
+        "toc_number": "8.7.2.1",
+        "anchor_id": "pillar-performance-optimization--continuously-monitor-and-improve-performance--recommendations--define-clear-performance-goals-and-metrics",
+        "summary": "Define clear performance objectives and optimize critical components.",
+        "full_text": "Define clear performance objectives that align with your business goals. This requires a deep understanding of your application's architecture and the performance requirements of each application component.\nAs a priority, optimize the most critical components that directly influence your core business functions and user experience. To help ensure that these components continue to run efficiently and meet your business needs, set specific and measurable performance targets. These targets can include response times, error rates, and resource utilization thresholds.\nThis proactive approach can help you to identify and address potential bottlenecks, optimize resource allocation, and ultimately deliver a seamless and high-performing experience for your users."
+      }
+    },
+    {
+      "id": "sec-8.7.2.2",
+      "type": "Recommendation",
+      "name": "Monitor performance",
+      "properties": {
+        "toc_number": "8.7.2.2",
+        "anchor_id": "pillar-performance-optimization--continuously-monitor-and-improve-performance--recommendations--monitor-performance",
+        "summary": "Continuously monitor cloud systems using Google Cloud Observability and Network Intelligence Center.",
+        "full_text": "Continuously monitor your cloud systems for performance issues and set up alerts for any potential problems. Monitoring and alerts can help you to catch and fix issues before they affect users. Application profiling can help to identify bottlenecks and can help to optimize resource use.\nYou can use tools that facilitate effective troubleshooting and network optimization. Use Google Cloud Observability to identify areas that have high CPU consumption, memory consumption, or network consumption. These capabilities can help developers improve efficiency, reduce costs, and enhance the user experience. Network Intelligence Center shows visualizations of the topology of your network infrastructure, and can help you to identify high-latency paths."
+      }
+    },
+    {
+      "id": "sec-8.7.2.3",
+      "type": "Recommendation",
+      "name": "Incentivize continuous improvement",
+      "properties": {
+        "toc_number": "8.7.2.3",
+        "anchor_id": "pillar-performance-optimization--continuously-monitor-and-improve-performance--recommendations--incentivize-continuous-improvement",
+        "summary": "Create a culture of ongoing improvement, feedback, and user-centered metrics like HEART.",
+        "full_text": "Create a culture of ongoing improvement that can benefit both the application and the user experience.\nProvide your employees with training and development opportunities that enhance their skills and knowledge in performance techniques across cloud services. Establish a community of practice (CoP) and offer mentorship and coaching programs to support employee growth.\nTo prevent reactive performance management and encourage proactive performance management, encourage ongoing feedback from your employees, your customers, and your stakeholders. You can consider gamifying the process by tracking KPIs on performance and presenting those metrics to teams on a frequent basis in the form of a league table.\nTo understand your performance and user happiness over time, we recommend that you measure user feedback quantitatively and qualitatively. The HEART framework can help you capture user feedback across five categories:\nBy using such a framework, you can incentivize engineers with data-driven feedback, user-centered metrics, actionable insights, and a clear understanding of goals."
+      }
+    },
+    {
+      "id": "diag-perf-optimization-process",
+      "type": "Diagram",
+      "name": "Performance optimization process",
+      "properties": {
+        "summary": "Flowchart illustrating the ongoing cycle of the performance optimization process.",
+        "alt_text": "Performance optimization process",
+        "caption": "Performance optimization process",
+        "asset_path": "https://docs.cloud.google.com/static/architecture/framework/images/perf-optimization-process.svg",
+        "visual_description": "A cyclical diagram showing the stages of the performance optimization process: Define requirements, Design and deploy, Monitor and analyze, and Optimize."
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-performance-optimization",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-performance-optimization",
+      "properties": {
+        "summary": "An agent skill used by AI agents to evaluate cloud workloads against performance optimization recommendations.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-performance-optimization"
+      }
+    },
+    {
+      "id": "prod-cloud-monitoring",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Monitoring",
+      "properties": {
+        "summary": "Managed monitoring service for metrics, logs, and alerts in Google Cloud."
+      }
+    },
+    {
+      "id": "prod-active-assist",
+      "type": "GoogleCloudProduct",
+      "name": "Active Assist",
+      "properties": {
+        "summary": "A set of tools that provide recommendations to help optimize resource utilization."
+      }
+    },
+    {
+      "id": "prod-compute-engine",
+      "type": "GoogleCloudProduct",
+      "name": "Compute Engine",
+      "properties": {
+        "summary": "Secure and customizable compute service that lets you create and run virtual machines on Google infrastructure."
+      }
+    },
+    {
+      "id": "prod-bigquery",
+      "type": "GoogleCloudProduct",
+      "name": "BigQuery",
+      "properties": {
+        "summary": "Fully managed, enterprise-scale data warehouse for analytics."
+      }
+    },
+    {
+      "id": "prod-spanner",
+      "type": "GoogleCloudProduct",
+      "name": "Spanner",
+      "properties": {
+        "summary": "Enterprise-grade, globally distributed, relational database service."
+      }
+    },
+    {
+      "id": "prod-cloud-run",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Run",
+      "properties": {
+        "summary": "Managed compute platform that enables you to run stateless containers."
+      }
+    },
+    {
+      "id": "prod-cloud-run-functions",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Run functions",
+      "properties": {
+        "summary": "Serverless execution environment for building and connecting cloud services."
+      }
+    },
+    {
+      "id": "prod-eventarc",
+      "type": "GoogleCloudProduct",
+      "name": "Eventarc",
+      "properties": {
+        "summary": "Serverless event delivery service."
+      }
+    },
+    {
+      "id": "prod-workflows",
+      "type": "GoogleCloudProduct",
+      "name": "Workflows",
+      "properties": {
+        "summary": "Fully managed orchestration service that connects serverless services."
+      }
+    },
+    {
+      "id": "prod-pubsub",
+      "type": "GoogleCloudProduct",
+      "name": "Pub/Sub",
+      "properties": {
+        "summary": "Asynchronous messaging service."
+      }
+    },
+    {
+      "id": "prod-gke",
+      "type": "GoogleCloudProduct",
+      "name": "Google Kubernetes Engine",
+      "properties": {
+        "summary": "Managed environment for deploying, managing, and scaling containerized applications using Kubernetes."
+      }
+    },
+    {
+      "id": "prod-google-cloud-observability",
+      "type": "GoogleCloudProduct",
+      "name": "Google Cloud Observability",
+      "properties": {
+        "summary": "Suite of observability tools including monitoring, logging, and tracing."
+      }
+    },
+    {
+      "id": "prod-network-intelligence-center",
+      "type": "GoogleCloudProduct",
+      "name": "Network Intelligence Center",
+      "properties": {
+        "summary": "Comprehensive network monitoring, troubleshooting, and topology visualization tool."
+      }
+    },
+    {
+      "id": "metric-heart",
+      "type": "MetricOrFramework",
+      "name": "HEART framework",
+      "properties": {
+        "summary": "User-centered framework capturing feedback across Happiness, Engagement, Adoption, Retention, and Task success."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sec-1.1",
+      "target": "sec-8",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-8",
+      "target": "sec-8.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-8",
+      "target": "sec-8.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-8",
+      "target": "sec-8.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-8",
+      "target": "sec-8.4",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-8.4",
+      "target": "sec-8.4.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-8.4",
+      "target": "sec-8.4.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-8.4.2",
+      "target": "sec-8.4.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.4.2",
+      "target": "sec-8.4.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.4.2",
+      "target": "sec-8.4.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8",
+      "target": "sec-8.5",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-8.5",
+      "target": "sec-8.5.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-8.5",
+      "target": "sec-8.5.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-8.5.2",
+      "target": "sec-8.5.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.5.2",
+      "target": "sec-8.5.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.5.2",
+      "target": "sec-8.5.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.5.2",
+      "target": "sec-8.5.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8",
+      "target": "sec-8.6",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-8.6",
+      "target": "sec-8.6.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-8.6",
+      "target": "sec-8.6.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-8.6.2",
+      "target": "sec-8.6.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.6.2",
+      "target": "sec-8.6.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.6.2",
+      "target": "sec-8.6.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.6.2",
+      "target": "sec-8.6.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.6.2",
+      "target": "sec-8.6.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.6.2",
+      "target": "sec-8.6.2.6",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8",
+      "target": "sec-8.7",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-8.7",
+      "target": "sec-8.7.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-8.7",
+      "target": "sec-8.7.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-8.7.2",
+      "target": "sec-8.7.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.7.2",
+      "target": "sec-8.7.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8.7.2",
+      "target": "sec-8.7.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-8",
+      "target": "skill-google-cloud-waf-performance-optimization",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-8",
+      "target": "diag-perf-optimization-process",
+      "type": "ILLUSTRATED_BY"
+    },
+    {
+      "source": "diag-perf-optimization-process",
+      "target": "sec-8",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "sec-8.4.2.3",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.4.2.3",
+      "target": "prod-active-assist",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.1",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.1",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.1",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.1",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.2",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.3",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.3",
+      "target": "prod-cloud-run-functions",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.3",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.3",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.3",
+      "target": "prod-eventarc",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.3",
+      "target": "prod-workflows",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.3",
+      "target": "prod-pubsub",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.5.2.4",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.6.2.2",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.6.2.2",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.6.2.2",
+      "target": "prod-bigquery",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.6.2.2",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.7.2.2",
+      "target": "prod-google-cloud-observability",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.7.2.2",
+      "target": "prod-network-intelligence-center",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-8.7.2.3",
+      "target": "metric-heart",
+      "type": "REFERENCES"
+    }
+  ]
+}

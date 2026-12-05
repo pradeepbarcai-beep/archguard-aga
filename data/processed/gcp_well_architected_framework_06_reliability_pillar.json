@@ -1,0 +1,1466 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "6. Well-Architected Framework: Reliability pillar",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "6",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "6 Well-Architected Framework: Reliability pillar (own content only; its subsections are extracted separately); 6.1 Organizational mindset; 6.2 Focus areas for reliability; 6.3 Evaluate workloads using an agent skill; 6.4 Core principles; 6.5 Contributors; 6.6 Define reliability based on user-experience goals; 6.7 Set realistic targets for reliability; 6.8 Build highly available systems through resource redundancy; 6.9 Take advantage of horizontal scalability; 6.10 Detect potential failures by using observability; 6.11 Design for graceful degradation",
+      "6.12 Perform testing for recovery from failures; 6.13 Perform testing for recovery from data loss; 6.14 Conduct thorough postmortems"
+    ],
+    "token_usage": {
+      "prompt_tokens": 39407,
+      "output_tokens": 20686,
+      "cached_tokens": 0,
+      "total_tokens": 60093
+    },
+    "external_references": [
+      "sec-0"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "sec-6",
+      "type": "Pillar",
+      "name": "Well-Architected Framework: Reliability pillar",
+      "properties": {
+        "toc_number": "6",
+        "anchor_id": "pillar-reliability",
+        "summary": "Provides principles and recommendations to help you design, deploy, and manage reliable workloads in Google Cloud.",
+        "full_text": "The reliability pillar in the Google Cloud Well-Architected Framework provides principles and recommendations to help you design, deploy, and manage reliable workloads in Google Cloud. This document is intended for cloud architects, developers, platform engineers, administrators, and site reliability engineers. Reliability is a system's ability to consistently perform its intended functions within the defined conditions and maintain uninterrupted service. Best practices for reliability include redundancy, fault-tolerant design, monitoring, and automated recovery processes. As a part of reliability, resilience is the system's ability to withstand and recover from failures or unexpected disruptions, while maintaining performance. Google Cloud features, like multi-regional deployments, automated backups, and disaster recovery solutions, can help you improve your system's resilience. Reliability is important to your cloud strategy for many reasons, including the following: Minimal downtime: Downtime can lead to lost revenue, decreased productivity, and damage to reputation. Resilient architectures can help ensure that systems can continue to function during failures or recover efficiently from failures. Enhanced user experience: Users expect seamless interactions with technology. Resilient systems can help maintain consistent performance and availability, and they provide reliable service even during high demand or unexpected issues. Data integrity: Failures can cause data loss or data corruption. Resilient systems implement mechanisms such as backups, redundancy, and replication to protect data and ensure that it remains accurate and accessible. Business continuity: Your business relies on technology for critical operations. Resilient architectures can help ensure continuity after a catastrophic failure, which enables business functions to continue without significant interruptions and supports a swift recovery. Compliance: Many industries have regulatory requirements for system availability and data protection. Resilient architectures can help you to meet these standards by ensuring systems remain operational and secure. Lower long-term costs: Resilient architectures require upfront investment, but resiliency can help to reduce costs over time by preventing expensive downtime, avoiding reactive fixes, and enabling more efficient resource use."
+      }
+    },
+    {
+      "id": "sec-6.1",
+      "type": "Section",
+      "name": "Organizational mindset",
+      "properties": {
+        "toc_number": "6.1",
+        "anchor_id": "pillar-reliability--organizational-mindset",
+        "summary": "Outlines the organizational strategy, education, and cross-functional responsibilities required to prioritize reliability.",
+        "full_text": "To make your systems reliable, you need a plan and an established strategy. This strategy must include education and the authority to prioritize reliability alongside other initiatives. Set a clear expectation that the entire organization is responsible for reliability, including development, product management, operations, platform engineering, and site reliability engineering (SRE). Even the business-focused groups, like marketing and sales, can influence reliability. Every team must understand the reliability targets and risks of their applications. The teams must be accountable to these requirements. Conflicts between reliability and regular product feature development must be prioritized and escalated accordingly. Plan and manage reliability holistically, across all your functions and teams. Consider setting up a Cloud Center of Excellence (CCoE) that includes a reliability pillar. For more information, see Optimize your organization's cloud journey with a Cloud Center of Excellence."
+      }
+    },
+    {
+      "id": "sec-6.2",
+      "type": "Section",
+      "name": "Focus areas for reliability",
+      "properties": {
+        "toc_number": "6.2",
+        "anchor_id": "pillar-reliability--focus-areas-for-reliability",
+        "summary": "Categorizes reliability activities into scoping, observation, response, and learning focus areas.",
+        "full_text": "The activities that you perform to design, deploy, and manage a reliable system can be categorized in the following focus areas. Each of the reliability principles and recommendations in this pillar is relevant to one of these focus areas."
+      }
+    },
+    {
+      "id": "sec-6.3",
+      "type": "Section",
+      "name": "Evaluate workloads using an agent skill",
+      "properties": {
+        "toc_number": "6.3",
+        "anchor_id": "pillar-reliability--evaluate-workloads-using-an-agent-skill",
+        "summary": "Explains how to use the google-cloud-waf-reliability agent skill to evaluate workloads against reliability principles.",
+        "full_text": "To enable AI agents to evaluate your cloud workloads against the principles and recommendations in this pillar, use the google-cloud-waf-reliability skill, which is available in the Google Agent Skills repository in GitHub. To install the skill, run the following command in your agent's client or terminal: npx skills add google/skills --skill google-cloud-waf-reliability When prompted, specify the AI agents for which you want to install the skill and set the installation scope (project or global). If you've already installed the skill, you can update it to the latest version by running the following command: npx skills update"
+      }
+    },
+    {
+      "id": "sec-6.4",
+      "type": "Section",
+      "name": "Core principles",
+      "properties": {
+        "toc_number": "6.4",
+        "anchor_id": "pillar-reliability--core-principles",
+        "summary": "Lists the foundational core principles that map to the recommendations in the reliability pillar.",
+        "full_text": "The recommendations in the reliability pillar of the Well-Architected Framework are mapped to the following core principles:"
+      }
+    },
+    {
+      "id": "sec-6.5",
+      "type": "Section",
+      "name": "Contributors",
+      "properties": {
+        "toc_number": "6.5",
+        "anchor_id": "pillar-reliability--contributors",
+        "summary": "Lists authors and contributors of the reliability pillar document.",
+        "full_text": "Authors: Laura Hyatt | Customer Engineer, FSI, Jose Andrade | Customer Engineer, SRE Specialist, Gino Pelliccia | Principal Architect. Other contributors: Andrés-Leonardo Martínez-Ortiz | Technical Program Manager, Brian Kudzia | Enterprise Infrastructure Customer Engineer, Daniel Lees | Cloud Security Architect, Filipe Gracio, PhD | Customer Engineer, AI/ML Specialist, Gary Harmson | Principal Architect, Kumar Dhanagopal | Cross-Product Solution Developer, Marwan Al Shawi | Partner Customer Engineer, Nicolas Pintaux | Customer Engineer, Application Modernization Specialist, Radhika Kanakam | Program Lead, Google Cloud Well-Architected Framework, Ryan Cox | Principal Architect, Samantha He | Technical Writer, Wade Holmes | Global Solutions Director, Zach Seils | Networking Specialist."
+      }
+    },
+    {
+      "id": "sec-6.6",
+      "type": "Principle",
+      "name": "Define reliability based on user-experience goals",
+      "properties": {
+        "toc_number": "6.6",
+        "anchor_id": "pillar-reliability--define-reliability-based-on-user-experience-goals",
+        "summary": "Assesses user experience and maps findings to reliability goals and metrics.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework helps you to assess your users' experience, and then map the findings to reliability goals and metrics. This principle is relevant to the scoping focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.6.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.6.1",
+        "anchor_id": "pillar-reliability--define-reliability-based-on-user-experience-goals--principle-overview",
+        "summary": "Distinguishes between internal system behavior and user-facing problems to measure true reliability.",
+        "full_text": "Observability tools provide large amounts of data, but not all of the data directly relates to the impacts on the users. For example, you might observe high CPU usage, slow server operations, or even crashed tasks. However, if these issues don't affect the user experience, then they don't constitute an outage. To measure the user experience, you need to distinguish between internal system behavior and user-facing problems. Focus on metrics like the success ratio of user requests. Don't rely solely on server-centric metrics, like CPU usage, which can lead to misleading conclusions about your service's reliability. True reliability means that users can consistently and effectively use your application or service."
+      }
+    },
+    {
+      "id": "sec-6.6.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.6.2",
+        "anchor_id": "pillar-reliability--define-reliability-based-on-user-experience-goals--recommendations",
+        "summary": "Recommendations for measuring user experience effectively.",
+        "full_text": "To help you measure user experience effectively, consider the recommendations in the following sections."
+      }
+    },
+    {
+      "id": "sec-6.6.2.1",
+      "type": "Recommendation",
+      "name": "Measure user experience",
+      "properties": {
+        "toc_number": "6.6.2.1",
+        "anchor_id": "pillar-reliability--define-reliability-based-on-user-experience-goals--recommendations--measure-user-experience",
+        "summary": "Prioritizes metrics reflecting actual user experience such as query success ratio and latency.",
+        "full_text": "To truly understand your service's reliability, prioritize metrics that reflect your users' actual experience. For example, measure the users' query success ratio, application latency, and error rates. Ideally, collect this data directly from the user's device or browser. If this direct data collection isn't feasible, shift your measurement point progressively further away from the user in the system. For example, you can use the load balancer or frontend service as the measurement point. This approach helps you identify and address issues before those issues can significantly impact your users."
+      }
+    },
+    {
+      "id": "sec-6.6.2.2",
+      "type": "Recommendation",
+      "name": "Analyze user journeys",
+      "properties": {
+        "toc_number": "6.6.2.2",
+        "anchor_id": "pillar-reliability--define-reliability-based-on-user-experience-goals--recommendations--analyze-user-journeys",
+        "summary": "Uses tracing tools to find bottlenecks and latency issues along user interaction paths.",
+        "full_text": "To understand how users interact with your system, you can use tracing tools like Cloud Trace. By following a user's journey through your application, you can find bottlenecks and latency issues that might degrade the user's experience. Trace captures detailed performance data for each hop in your service architecture. This data helps you identify and address performance issues more efficiently, which can lead to a more reliable and satisfying user experience."
+      }
+    },
+    {
+      "id": "sec-6.7",
+      "type": "Principle",
+      "name": "Set realistic targets for reliability",
+      "properties": {
+        "toc_number": "6.7",
+        "anchor_id": "pillar-reliability--set-targets",
+        "summary": "Defines reliability goals that are technically feasible and economically balanced.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework helps you define reliability goals that are technically feasible for your workloads in Google Cloud. This principle is relevant to the scoping focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.7.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.7.1",
+        "anchor_id": "pillar-reliability--set-targets--principle-overview",
+        "summary": "Explains why 100% reliability is often impractical and introduces sufficient reliability.",
+        "full_text": "Design your systems to be just reliable enough for user happiness. It might seem counterintuitive, but a goal of 100% reliability is often not the most effective strategy. Higher reliability might result in a significantly higher cost, both in terms of financial investment and potential limitations on innovation. If users are already happy with the current level of service, then efforts to further increase happiness might yield a low return on investment. Instead, you can better spend resources elsewhere. You need to determine the level of reliability at which your users are happy, and determine the point where the cost of incremental improvements begin to outweigh the benefits. When you determine this level of sufficient reliability, you can allocate resources strategically and focus on features and improvements that deliver greater value to your users."
+      }
+    },
+    {
+      "id": "sec-6.7.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.7.2",
+        "anchor_id": "pillar-reliability--set-targets--recommendations",
+        "summary": "Recommendations for setting realistic reliability targets.",
+        "full_text": "To set realistic reliability targets, consider the recommendations in the following subsections."
+      }
+    },
+    {
+      "id": "sec-6.7.2.1",
+      "type": "Recommendation",
+      "name": "Accept some failure and prioritize components",
+      "properties": {
+        "toc_number": "6.7.2.1",
+        "anchor_id": "pillar-reliability--set-targets--recommendations--accept-some-failure-and-prioritize-components",
+        "summary": "Uses error budgets to take calculated risks and prioritizes critical component reliability.",
+        "full_text": "Aim for high availability such as 99.99% uptime, but don't set a target of 100% uptime. Acknowledge that some failures are inevitable. The gap between 100% uptime and a 99.99% target is the allowance for failure. This gap is often called the error budget. The error budget can help you take risks and innovate, which is fundamental to any business to stay competitive. Prioritize the reliability of the most critical components in the system. Accept that less critical components can have a higher tolerance for failure."
+      }
+    },
+    {
+      "id": "sec-6.7.2.2",
+      "type": "Recommendation",
+      "name": "Balance reliability and cost",
+      "properties": {
+        "toc_number": "6.7.2.2",
+        "anchor_id": "pillar-reliability--set-targets--recommendations--balance-reliability-and-cost",
+        "summary": "Conducts cost-benefit analyses considering RTO, RPO, and budget constraints.",
+        "full_text": "To determine the optimal reliability level for your system, conduct thorough cost-benefit analyses. Consider factors like system requirements, the consequences of failures, and your organization's risk tolerance for the specific application. Remember to consider your disaster recovery metrics, such as the recovery time objective (RTO) and recovery point objective (RPO). Decide what level of reliability is acceptable within the budget and other constraints. Look for ways to improve efficiency and reduce costs without compromising essential reliability features."
+      }
+    },
+    {
+      "id": "sec-6.8",
+      "type": "Principle",
+      "name": "Build highly available systems through resource redundancy",
+      "properties": {
+        "toc_number": "6.8",
+        "anchor_id": "pillar-reliability--build-highly-available-systems",
+        "summary": "Provides recommendations to plan, build, and manage resource redundancy to avoid failures.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework provides recommendations to plan, build, and manage resource redundancy, which can help you to avoid failures. This principle is relevant to the scoping focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.8.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.8.1",
+        "anchor_id": "pillar-reliability--build-highly-available-systems--principle-overview",
+        "summary": "Emphasizes designing systems to avoid single points of failure across machines, zones, and regions.",
+        "full_text": "After you decide the level of reliability that you need, you must design your systems to avoid any single points of failure. Every critical component in the system must be replicated across multiple machines, zones, and regions. For example, a critical database can't be located in only one region, and a metadata server can't be deployed in only one single zone or region. In those examples, if the sole zone or region has an outage, the system has a global outage."
+      }
+    },
+    {
+      "id": "sec-6.8.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.8.2",
+        "anchor_id": "pillar-reliability--build-highly-available-systems--recommendations",
+        "summary": "Recommendations for building redundant systems.",
+        "full_text": "To build redundant systems, consider the recommendations in the following subsections."
+      }
+    },
+    {
+      "id": "sec-6.8.2.1",
+      "type": "Recommendation",
+      "name": "Identify failure domains and replicate services",
+      "properties": {
+        "toc_number": "6.8.2.1",
+        "anchor_id": "pillar-reliability--build-highly-available-systems--recommendations--identify-failure-domains-and-replicate-services",
+        "summary": "Maps failure domains and replicates services across multiple zones and regions with automatic failover.",
+        "full_text": "Map out your system's failure domains, from individual VMs to regions, and design for redundancy across the failure domains. To ensure high availability, distribute and replicate your services and applications across multiple zones and regions. Configure the system for automatic failover to make sure that the services and applications continue to be available in the event of zone or region outages. For examples of multi-zone and multi-region architectures, see Design reliable infrastructure for your workloads in Google Cloud."
+      }
+    },
+    {
+      "id": "sec-6.8.2.2",
+      "type": "Recommendation",
+      "name": "Detect and address issues promptly",
+      "properties": {
+        "toc_number": "6.8.2.2",
+        "anchor_id": "pillar-reliability--build-highly-available-systems--recommendations--detect-and-address-issues-promptly",
+        "summary": "Continuously tracks failure domains using health checks and service health dashboards.",
+        "full_text": "Continuously track the status of your failure domains to detect and address issues promptly. You can monitor the current status of Google Cloud services in all regions by using the Google Cloud Service Health dashboard. You can also view incidents relevant to your project by using Personalized Service Health. You can use load balancers to detect resource health and automatically route traffic to healthy backends. For more information, see Health checks overview."
+      }
+    },
+    {
+      "id": "sec-6.8.2.3",
+      "type": "Recommendation",
+      "name": "Test failover scenarios",
+      "properties": {
+        "toc_number": "6.8.2.3",
+        "anchor_id": "pillar-reliability--build-highly-available-systems--recommendations--test-failover-scenarios",
+        "summary": "Regularly simulates failures to validate replication and failover strategies.",
+        "full_text": "Like a fire drill, regularly simulate failures to validate the effectiveness of your replication and failover strategies. For more information, see Simulate a zone outage for a regional MIG and Simulate a zone failure in GKE regional clusters."
+      }
+    },
+    {
+      "id": "sec-6.9",
+      "type": "Principle",
+      "name": "Take advantage of horizontal scalability",
+      "properties": {
+        "toc_number": "6.9",
+        "anchor_id": "pillar-reliability--horizontal-scalability",
+        "summary": "Helps ensure workloads can scale efficiently and maintain performance using horizontal scalability.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework provides recommendations to help you use horizontal scalability. By using horizontal scalability, you can help ensure that your workloads in Google Cloud can scale efficiently and maintain performance. This principle is relevant to the scoping focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.9.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.9.1",
+        "anchor_id": "pillar-reliability--horizontal-scalability--principle-overview",
+        "summary": "Compares vertical and horizontal scaling limitations and cost implications.",
+        "full_text": "Re-architect your system to a horizontal architecture. To accommodate growth in traffic or data, you can add more resources. You can also remove resources when they're not in use. To understand the value of horizontal scaling, consider the limitations of vertical scaling. A common scenario for vertical scaling is to use a MySQL database as the primary database with critical data. As database usage increases, more RAM and CPU is required. Eventually, the database reaches the memory limit on the host machine, and needs to be upgraded. This process might need to be repeated several times. The problem is that there are hard limits on how much a database can grow. VM sizes are not unlimited. The database can reach a point when it's no longer possible to add more resources. Even if resources were unlimited, a large VM can become a single point of failure. Any problem with the primary database VM can cause error responses or cause a system-wide outage that affects all users. Avoid single points of failure, as described in Build highly available systems through resource redundancy. Besides these scaling limits, vertical scaling tends to be more expensive. The cost can increase exponentially as machines with greater amounts of compute power and memory are acquired. Horizontal scaling, by contrast, can cost less. The potential for horizontal scaling is virtually unlimited in a system that's designed to scale."
+      }
+    },
+    {
+      "id": "sec-6.9.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.9.2",
+        "anchor_id": "pillar-reliability--horizontal-scalability--recommendations",
+        "summary": "Recommendations to transition to a horizontal architecture.",
+        "full_text": "To transition from a single VM architecture to a horizontal multiple-machine architecture, you need to plan carefully and use the right tools. To help you achieve horizontal scaling, consider the recommendations in the following subsections."
+      }
+    },
+    {
+      "id": "sec-6.9.2.1",
+      "type": "Recommendation",
+      "name": "Use managed services",
+      "properties": {
+        "toc_number": "6.9.2.1",
+        "anchor_id": "pillar-reliability--horizontal-scalability--recommendations--use-managed-services",
+        "summary": "Leverages managed services like MIGs and Cloud Run to automate horizontal scaling.",
+        "full_text": "Managed services remove the need to manually manage horizontal scaling. For example, with Compute Engine managed instance groups (MIGs), you can add or remove VMs to scale your application horizontally. For containerized applications, Cloud Run is a serverless platform that can automatically scale your stateless containers based on incoming traffic."
+      }
+    },
+    {
+      "id": "sec-6.9.2.2",
+      "type": "Recommendation",
+      "name": "Promote modular design",
+      "properties": {
+        "toc_number": "6.9.2.2",
+        "anchor_id": "pillar-reliability--horizontal-scalability--recommendations--promote-modular-design",
+        "summary": "Uses modular components and clear interfaces to scale individual parts independently.",
+        "full_text": "Modular components and clear interfaces help you scale individual components as needed, instead of scaling the entire application. For more information, see Promote modular design in the performance optimization pillar."
+      }
+    },
+    {
+      "id": "sec-6.9.2.3",
+      "type": "Recommendation",
+      "name": "Implement a stateless design",
+      "properties": {
+        "toc_number": "6.9.2.3",
+        "anchor_id": "pillar-reliability--horizontal-scalability--recommendations--implement-a-stateless-design",
+        "summary": "Designs applications without locally stored data to allow seamless instance addition or removal.",
+        "full_text": "Design applications to be stateless, meaning no locally stored data. This lets you add or remove instances without worrying about data consistency."
+      }
+    },
+    {
+      "id": "sec-6.10",
+      "type": "Principle",
+      "name": "Detect potential failures by using observability",
+      "properties": {
+        "toc_number": "6.10",
+        "anchor_id": "pillar-reliability--observability",
+        "summary": "Provides recommendations to proactively identify areas where errors and failures might occur.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework provides recommendations to help you proactively identify areas where errors and failures might occur. This principle is relevant to the observation focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.10.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.10.1",
+        "anchor_id": "pillar-reliability--observability--principle-overview",
+        "summary": "Defines metrics, logs, and traces as foundational telemetry for continuous system monitoring.",
+        "full_text": "To maintain and improve the reliability of your workloads in Google Cloud, you need to implement effective observability by using metrics, logs, and traces. Metrics are numerical measurements of activities that you want to track for your application at specific time intervals. For example, you might want to track technical metrics like request rate and error rate, which can be used as service-level indicators (SLIs). You might also need to track application-specific business metrics like orders placed and payments received. Logs are time-stamped records of discrete events that occur within an application or system. The event could be a failure, an error, or a change in state. Logs might include metrics, and you can also use logs for SLIs. A trace represents the journey of a single user or transaction through a number of separate applications or the components of an application. For example, these components could be microservices. Traces help you to track what components were used in the journeys, where bottlenecks exist, and how long the journeys took. Metrics, logs, and traces help you monitor your system continuously. Comprehensive monitoring helps you find out where and why errors occurred. You can also detect potential failures before errors occur."
+      }
+    },
+    {
+      "id": "sec-6.10.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.10.2",
+        "anchor_id": "pillar-reliability--observability--recommendations",
+        "summary": "Recommendations for efficient failure detection through observability.",
+        "full_text": "To detect potential failures efficiently, consider the recommendations in the following subsections."
+      }
+    },
+    {
+      "id": "sec-6.10.2.1",
+      "type": "Recommendation",
+      "name": "Gain comprehensive insights",
+      "properties": {
+        "toc_number": "6.10.2.1",
+        "anchor_id": "pillar-reliability--observability--recommendations--gain-comprehensive-insights",
+        "summary": "Uses Cloud Monitoring and Cloud Logging to track metrics, analyze dependencies, and publish custom metrics.",
+        "full_text": "To track key metrics like response times and error rates, use Cloud Monitoring and Cloud Logging. These tools also help you to ensure that the metrics consistently meet the needs of your workload. To make data-driven decisions, analyze default service metrics to understand component dependencies and their impact on overall workload performance. To customize your monitoring strategy, create and publish your own metrics by using the Google Cloud SDK."
+      }
+    },
+    {
+      "id": "sec-6.10.2.2",
+      "type": "Recommendation",
+      "name": "Perform proactive troubleshooting",
+      "properties": {
+        "toc_number": "6.10.2.2",
+        "anchor_id": "pillar-reliability--observability--recommendations--perform-proactive-troubleshooting",
+        "summary": "Enables robust logging and error handling while controlling log storage costs.",
+        "full_text": "Implement robust error handling and enable logging across all of the components of your workloads in Google Cloud. Activate logs like Cloud Storage access logs and VPC Flow Logs. When you configure logging, consider the associated costs. To control logging costs, you can configure exclusion filters on the log sinks to exclude certain logs from being stored."
+      }
+    },
+    {
+      "id": "sec-6.10.2.3",
+      "type": "Recommendation",
+      "name": "Optimize resource utilization",
+      "properties": {
+        "toc_number": "6.10.2.3",
+        "anchor_id": "pillar-reliability--observability--recommendations--optimize-resource-utilization",
+        "summary": "Monitors CPU, network, and disk I/O metrics to detect under- or over-provisioned resources.",
+        "full_text": "Monitor CPU consumption, network I/O metrics, and disk I/O metrics to detect under-provisioned and over-provisioned resources in services like Google Kubernetes Engine, Compute Engine, and Managed Service for Apache Spark. For a complete list of supported services, see Monitoring overview."
+      }
+    },
+    {
+      "id": "sec-6.10.2.4",
+      "type": "Recommendation",
+      "name": "Prioritize alerts",
+      "properties": {
+        "toc_number": "6.10.2.4",
+        "anchor_id": "pillar-reliability--observability--recommendations--prioritize-alerts",
+        "summary": "Focuses alerts on critical metrics with appropriate thresholds to minimize alert fatigue.",
+        "full_text": "For alerts, focus on critical metrics, set appropriate thresholds to minimize alert fatigue, and ensure timely responses to significant issues. This targeted approach lets you proactively maintain workload reliability. For more information, see Alerting overview."
+      }
+    },
+    {
+      "id": "sec-6.11",
+      "type": "Principle",
+      "name": "Design for graceful degradation",
+      "properties": {
+        "toc_number": "6.11",
+        "anchor_id": "pillar-reliability--graceful-degradation",
+        "summary": "Provides recommendations to design Google Cloud workloads to fail gracefully under high load.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework provides recommendations to help you to design your Google Cloud workloads to fail gracefully. This principle is relevant to the response focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.11.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.11.1",
+        "anchor_id": "pillar-reliability--graceful-degradation--principle-overview",
+        "summary": "Explains graceful degradation as a design approach ensuring continued availability with reduced performance under high load.",
+        "full_text": "Graceful degradation is a design approach where a system that experiences a high load continues to function, possibly with reduced performance or accuracy. Graceful degradation ensures continued availability of the system and prevents complete failure, even if the system's work isn't optimal. When the load returns to a manageable level, the system resumes full functionality. For example, during periods of high load, Google Search prioritizes results from higher-ranked web pages, potentially sacrificing some accuracy. When the load decreases, Search recomputes the search results."
+      }
+    },
+    {
+      "id": "sec-6.11.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.11.2",
+        "anchor_id": "pillar-reliability--graceful-degradation--recommendations",
+        "summary": "Recommendations for designing systems for graceful degradation.",
+        "full_text": "To design your systems for graceful degradation, consider the recommendations in the following subsections."
+      }
+    },
+    {
+      "id": "sec-6.11.2.1",
+      "type": "Recommendation",
+      "name": "Implement throttling",
+      "properties": {
+        "toc_number": "6.11.2.1",
+        "anchor_id": "pillar-reliability--graceful-degradation--recommendations--implement-throttling",
+        "summary": "Uses throttling and tools like Apigee to control API request rates and prevent cascading failures.",
+        "full_text": "Ensure that your replicas can independently handle overloads and can throttle incoming requests during high-traffic scenarios. This approach helps you to prevent cascading failures that are caused by shifts in excess traffic between zones. Use tools like Apigee to control the rate of API requests during high-traffic times. You can configure policy rules to reflect how you want to scale back requests."
+      }
+    },
+    {
+      "id": "sec-6.11.2.2",
+      "type": "Recommendation",
+      "name": "Drop excess requests early",
+      "properties": {
+        "toc_number": "6.11.2.2",
+        "anchor_id": "pillar-reliability--graceful-degradation--recommendations--drop-excess-requests-early",
+        "summary": "Configures frontend layer to drop excess requests early to protect backend components.",
+        "full_text": "Configure your systems to drop excess requests at the frontend layer to protect backend components. Dropping some requests prevents global failures and enables the system to recover more gracefully. With this approach, some users might experience errors. However, you can minimize the impact of outages, in contrast to an approach like circuit-breaking , where all traffic is dropped during an overload."
+      }
+    },
+    {
+      "id": "sec-6.11.2.3",
+      "type": "Recommendation",
+      "name": "Handle partial errors and retries",
+      "properties": {
+        "toc_number": "6.11.2.3",
+        "anchor_id": "pillar-reliability--graceful-degradation--recommendations--handle-partial-errors-and-retries",
+        "summary": "Builds applications to handle partial errors and retries seamlessly during high load.",
+        "full_text": "Build your applications to handle partial errors and retries seamlessly. This design helps to ensure that as much traffic as possible is served during high-load scenarios."
+      }
+    },
+    {
+      "id": "sec-6.11.2.4",
+      "type": "Recommendation",
+      "name": "Test overload scenarios",
+      "properties": {
+        "toc_number": "6.11.2.4",
+        "anchor_id": "pillar-reliability--graceful-degradation--recommendations--test-overload-scenarios",
+        "summary": "Regularly simulates overload conditions to validate throttle and request-drop mechanisms.",
+        "full_text": "To validate that the throttle and request-drop mechanisms work effectively, regularly simulate overload conditions in your system. Testing helps ensure that your system is prepared for real-world traffic surges."
+      }
+    },
+    {
+      "id": "sec-6.11.2.5",
+      "type": "Recommendation",
+      "name": "Monitor traffic spikes",
+      "properties": {
+        "toc_number": "6.11.2.5",
+        "anchor_id": "pillar-reliability--graceful-degradation--recommendations--monitor-traffic-spikes",
+        "summary": "Uses analytics and monitoring tools to predict and respond to traffic surges proactively.",
+        "full_text": "Use analytics and monitoring tools to predict and respond to traffic surges before they escalate into overloads. Early detection and response can help maintain service availability during high-demand periods."
+      }
+    },
+    {
+      "id": "skill-google-cloud-waf-reliability",
+      "type": "AgentSkill",
+      "name": "google-cloud-waf-reliability",
+      "properties": {
+        "summary": "An agent skill used by AI agents to evaluate cloud workloads against the reliability pillar principles and recommendations.",
+        "cli_command": "npx skills add google/skills --skill google-cloud-waf-reliability"
+      }
+    },
+    {
+      "id": "focus-scoping",
+      "type": "FocusArea",
+      "name": "Scoping",
+      "properties": {
+        "summary": "A focus area involving detailed architectural analysis to understand components, flows, and potential failure points."
+      }
+    },
+    {
+      "id": "focus-observation",
+      "type": "FocusArea",
+      "name": "Observation",
+      "properties": {
+        "summary": "A focus area involving comprehensive and continuous observation and monitoring to proactively identify trends and problems."
+      }
+    },
+    {
+      "id": "focus-response",
+      "type": "FocusArea",
+      "name": "Response",
+      "properties": {
+        "summary": "A focus area involving appropriate response and recovery mechanisms to reduce the impact of failures."
+      }
+    },
+    {
+      "id": "focus-learning",
+      "type": "FocusArea",
+      "name": "Learning",
+      "properties": {
+        "summary": "A focus area involving learning from past experiences to prevent failures from recurring."
+      }
+    },
+    {
+      "id": "prod-cloud-trace",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Trace",
+      "properties": {
+        "summary": "A tracing tool that captures detailed performance data for each hop in a service architecture to identify bottlenecks."
+      }
+    },
+    {
+      "id": "prod-compute-engine",
+      "type": "GoogleCloudProduct",
+      "name": "Compute Engine",
+      "properties": {
+        "summary": "Google Cloud service providing virtual machines with managed instance groups for horizontal scalability."
+      }
+    },
+    {
+      "id": "prod-cloud-run",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Run",
+      "properties": {
+        "summary": "A serverless container platform that automatically scales stateless containers based on incoming traffic."
+      }
+    },
+    {
+      "id": "prod-gke",
+      "type": "GoogleCloudProduct",
+      "name": "Google Kubernetes Engine",
+      "properties": {
+        "summary": "Managed Kubernetes service for deploying and scaling containerized workloads."
+      }
+    },
+    {
+      "id": "prod-cloud-monitoring",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Monitoring",
+      "properties": {
+        "summary": "Monitoring service that tracks key metrics like response times, error rates, and resource utilization."
+      }
+    },
+    {
+      "id": "prod-cloud-logging",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Logging",
+      "properties": {
+        "summary": "Logging service that collects and routes time-stamped records of application and system events."
+      }
+    },
+    {
+      "id": "prod-apigee",
+      "type": "GoogleCloudProduct",
+      "name": "Apigee",
+      "properties": {
+        "summary": "API management tool used to control the rate of API requests and implement throttling policies."
+      }
+    },
+    {
+      "id": "sec-6.12",
+      "type": "Principle",
+      "name": "Perform testing for recovery from failures",
+      "properties": {
+        "toc_number": "6.12",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures",
+        "summary": "Provides recommendations to help you design and run tests for recovery in the event of failures.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework provides recommendations to help you design and run tests for recovery in the event of failures. This principle is relevant to the learning focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.12.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.12.1",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--principle-overview",
+        "summary": "Overview of failure recovery testing including regional failovers, release rollbacks, and data restoration.",
+        "full_text": "To be sure that your system can recover from failures, you must periodically run tests that include regional failovers, release rollbacks, and data restoration from backups. This testing helps you to practice responses to events that pose major risks to reliability, such as the outage of an entire region. This testing also helps you verify that your system behaves as intended during a disruption. In the unlikely event of an entire region going down, you need to fail over all traffic to another region. During normal operation of your workload, when data is modified, it needs to be synchronized from the primary region to the failover region. You need to verify that the replicated data is always very recent, so that users don't experience data loss or session breakage. The load balancing system must also be able to shift traffic to the failover region at any time without service interruptions. To minimize downtime after a regional outage, operations engineers also need to be able to manually and efficiently shift user traffic away from a region, in as little time as possible. This operation is sometimes called draining a region, which means you stop the inbound traffic to the region and move all the traffic elsewhere."
+      }
+    },
+    {
+      "id": "sec-6.12.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.12.2",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--recommendations",
+        "summary": "Actionable recommendations for designing and running failure recovery tests.",
+        "full_text": "When you design and run tests for failure recovery, consider the recommendations in the following subsections."
+      }
+    },
+    {
+      "id": "sec-6.12.2.1",
+      "type": "Recommendation",
+      "name": "Define the testing objectives and scope",
+      "properties": {
+        "toc_number": "6.12.2.1",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--recommendations--define-the-testing-objectives-and-scope",
+        "summary": "Define testing objectives, validate RTO and RPO, and establish the testing scope.",
+        "full_text": "Clearly define what you want to achieve from the testing. For example, your objectives can include the following: Validate the recovery time objective (RTO) and the recovery point objective (RPO). For details, see Basics of DR planning. Assess system resilience and fault tolerance under various failure scenarios. Test the effectiveness of automated failover mechanisms. Decide which components, services, or regions are in the testing scope. The scope can include specific application tiers like the frontend, backend, and database, or it can include specific Google Cloud resources like Cloud SQL instances or GKE clusters. The scope must also specify any external dependencies, such as third-party APIs or cloud interconnections."
+      }
+    },
+    {
+      "id": "sec-6.12.2.2",
+      "type": "Recommendation",
+      "name": "Prepare the environment for testing",
+      "properties": {
+        "toc_number": "6.12.2.2",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--recommendations--prepare-the-environment-for-testing",
+        "summary": "Choose staging environments, take backups, configure IAM permissions, and inform stakeholders.",
+        "full_text": "Choose an appropriate environment, preferably a staging or sandbox environment that replicates your production setup. If you conduct the test in production, ensure that you have safety measures ready, like automated monitoring and manual rollback procedures. Create a backup plan. Take snapshots or backups of critical databases and services to prevent data loss during the test. Ensure that your team is prepared to do manual interventions if the automated failover mechanisms fail. To prevent test disruptions, ensure that your Identity and Access Management (IAM) roles, policies, and failover configurations are correctly set up. Verify that the necessary permissions are in place for the test tools and scripts. Inform stakeholders, including operations, DevOps, and application owners, about the test schedule, scope, and potential impact. Provide stakeholders with an estimated timeline and the expected behaviors during the test."
+      }
+    },
+    {
+      "id": "sec-6.12.2.3",
+      "type": "Recommendation",
+      "name": "Simulate failure scenarios",
+      "properties": {
+        "toc_number": "6.12.2.3",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--recommendations--simulate-failure-scenarios",
+        "summary": "Plan and execute failures using chaos engineering tools, custom scripts, and load testing.",
+        "full_text": "Plan and execute failures by using tools like Chaos Monkey. You can use custom scripts to simulate failures of critical services such as a shutdown of a primary node in a multi-zone GKE cluster or a disabled Cloud SQL instance. You can also use scripts to simulate a region-wide network outage by using firewall rules or API restrictions based on your scope of test. Gradually escalate the failure scenarios to observe system behavior under various conditions. Introduce load testing alongside failure scenarios to replicate real-world usage during outages. Test cascading failure impacts, such as how frontend systems behave when backend services are unavailable. To validate configuration changes and to assess the system's resilience against human errors, test scenarios that involve misconfigurations. For example, run tests with incorrect DNS failover settings or incorrect IAM permissions."
+      }
+    },
+    {
+      "id": "sec-6.12.2.4",
+      "type": "Recommendation",
+      "name": "Monitor system behavior",
+      "properties": {
+        "toc_number": "6.12.2.4",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--recommendations--monitor-system-behavior",
+        "summary": "Monitor load balancers, health checks, latency, and logs during test execution.",
+        "full_text": "Monitor how load balancers, health checks, and other mechanisms reroute traffic. Use Google Cloud tools like Cloud Monitoring and Cloud Logging to capture metrics and events during the test. Observe changes in latency, error rates, and throughput during and after the failure simulation, and monitor the overall performance impact. Identify any degradation or inconsistencies in the user experience. Ensure that logs are generated and alerts are triggered for key events, such as service outages or failovers. Use this data to verify the effectiveness of your alerting and incident response systems."
+      }
+    },
+    {
+      "id": "sec-6.12.2.5",
+      "type": "Recommendation",
+      "name": "Verify recovery against your RTO and RPO",
+      "properties": {
+        "toc_number": "6.12.2.5",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--recommendations--verify-recovery-against-your-rto-and-rpo",
+        "summary": "Measure recovery duration against RTO and check data consistency against RPO.",
+        "full_text": "Measure how long it takes for the system to resume normal operations after a failure, and then compare this data with the defined RTO and document any gaps. Ensure that data integrity and availability align with the RPO. To test database consistency, compare snapshots or backups of the database before and after a failure. Evaluate service restoration and confirm that all services are restored to a functional state with minimal user disruption."
+      }
+    },
+    {
+      "id": "sec-6.12.2.6",
+      "type": "Recommendation",
+      "name": "Document and analyze results",
+      "properties": {
+        "toc_number": "6.12.2.6",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--recommendations--document-and-analyze-results",
+        "summary": "Document test steps, identify bottlenecks, and present postmortem reports.",
+        "full_text": "Document each test step, failure scenario, and corresponding system behavior. Include timestamps, logs, and metrics for detailed analyses. Highlight bottlenecks, single points of failure, or unexpected behaviors observed during the test. To help prioritize fixes, categorize issues by severity and impact. Suggest improvements to the system architecture, failover mechanisms, or monitoring setups. Based on test findings, update any relevant failover policies and playbooks. Present a postmortem report to stakeholders. The report should summarize the outcomes, lessons learned, and next steps. For more information, see Conduct thorough postmortems."
+      }
+    },
+    {
+      "id": "sec-6.12.2.7",
+      "type": "Recommendation",
+      "name": "Iterate and improve",
+      "properties": {
+        "toc_number": "6.12.2.7",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-failures--recommendations--iterate-and-improve",
+        "summary": "Plan periodic testing, automate failovers via CI/CD, and incorporate stakeholder feedback.",
+        "full_text": "To validate ongoing reliability and resilience, plan periodic testing (for example, quarterly). Run tests under different scenarios, including infrastructure changes, software updates, and increased traffic loads. Automate failover tests by using CI/CD pipelines to integrate reliability testing into your development lifecycle. During the postmortem, use feedback from stakeholders and end users to improve the test process and system resilience."
+      }
+    },
+    {
+      "id": "sec-6.13",
+      "type": "Principle",
+      "name": "Perform testing for recovery from data loss",
+      "properties": {
+        "toc_number": "6.13",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-data-loss",
+        "summary": "Provides recommendations to help you design and run tests for recovery from data loss.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework provides recommendations to help you design and run tests for recovery from data loss. This principle is relevant to the learning focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.13.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.13.1",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-data-loss--principle-overview",
+        "summary": "Overview of data loss recovery testing focused on data integrity, RTO, and RPO.",
+        "full_text": "To ensure that your system can recover from situations where data is lost or corrupted, you need to run tests for those scenarios. Instances of data loss might be caused by a software bug or some type of natural disaster. After such events, you need to restore data from backups and bring all of the services back up again by using the freshly restored data. We recommend that you use three criteria to judge the success or failure of this type of recovery test: data integrity, recovery time objective (RTO), and recovery point objective (RPO). For details about the RTO and RPO metrics, see Basics of DR planning. The goal of data restoration testing is to periodically verify that your organization can continue to meet business continuity requirements. Besides measuring RTO and RPO, a data restoration test must include testing of the entire application stack and all the critical infrastructure services with the restored data. This is necessary to confirm that the entire deployed application works correctly in the test environment."
+      }
+    },
+    {
+      "id": "sec-6.13.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.13.2",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-data-loss--recommendations",
+        "summary": "Actionable recommendations for data loss recovery testing.",
+        "full_text": "When you design and run tests for recovering from data loss, consider the recommendations in the following subsections."
+      }
+    },
+    {
+      "id": "sec-6.13.2.1",
+      "type": "Recommendation",
+      "name": "Verify backup consistency and test restoration processes",
+      "properties": {
+        "toc_number": "6.13.2.1",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-data-loss--recommendations--verify-backup-consistency-and-test-restoration-processes",
+        "summary": "Verify backup snapshots, set up consistency checks, and test restoration in non-production environments.",
+        "full_text": "You need to verify that your backups contain consistent and usable snapshots of data that you can restore to immediately bring applications back into service. To validate data integrity, set up automated consistency checks to run after each backup. To test backups, restore them in a non-production environment. To ensure your backups can be restored efficiently and that the restored data meets application requirements, regularly simulate data recovery scenarios. Document the steps for data restoration, and train your teams to execute the steps effectively during a failure."
+      }
+    },
+    {
+      "id": "sec-6.13.2.2",
+      "type": "Recommendation",
+      "name": "Schedule regular and frequent backups",
+      "properties": {
+        "toc_number": "6.13.2.2",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-data-loss--recommendations--schedule-regular-and-frequent-backups",
+        "summary": "Schedule frequent backups aligned with RPO and leverage managed backup tools.",
+        "full_text": "To minimize data loss during restoration and to meet RPO targets, it's essential to have regularly scheduled backups. Establish a backup frequency that aligns with your RPO. For example, if your RPO is 15 minutes, schedule backups to run at least every 15 minutes. Optimize the backup intervals to reduce the risk of data loss. Use Google Cloud tools like Cloud Storage, Cloud SQL automated backups, or Spanner backups to schedule and manage backups. For critical applications, use near-continuous backup solutions like point-in-time recovery (PITR) for Cloud SQL or incremental backups for large datasets."
+      }
+    },
+    {
+      "id": "sec-6.13.2.3",
+      "type": "Recommendation",
+      "name": "Define and monitor RPO",
+      "properties": {
+        "toc_number": "6.13.2.3",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-data-loss--recommendations--define-and-monitor-rpo",
+        "summary": "Set clear RPO targets and configure alerts using Cloud Monitoring.",
+        "full_text": "Set a clear RPO based on your business needs, and monitor adherence to the RPO. If backup intervals exceed the defined RPO, use Cloud Monitoring to set up alerts."
+      }
+    },
+    {
+      "id": "sec-6.13.2.4",
+      "type": "Recommendation",
+      "name": "Monitor backup health",
+      "properties": {
+        "toc_number": "6.13.2.4",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-data-loss--recommendations--monitor-backup-health",
+        "summary": "Track backup health and multi-region replication using Backup and DR Service.",
+        "full_text": "Use Backup and DR Service or similar tools to track the health of your backups and confirm that they are stored in secure and reliable locations. Ensure that the backups are replicated across multiple regions for added resilience."
+      }
+    },
+    {
+      "id": "sec-6.13.2.5",
+      "type": "Recommendation",
+      "name": "Plan for scenarios beyond backup",
+      "properties": {
+        "toc_number": "6.13.2.5",
+        "anchor_id": "pillar-reliability--perform-testing-for-recovery-from-data-loss--recommendations--plan-for-scenarios-beyond-backup",
+        "summary": "Combine backups with active-active failover or cross-region replication.",
+        "full_text": "Combine backups with disaster recovery strategies like active-active failover setups or cross-region replication for improved recovery time in extreme cases. For more information, see Disaster recovery planning guide."
+      }
+    },
+    {
+      "id": "sec-6.14",
+      "type": "Principle",
+      "name": "Conduct thorough postmortems",
+      "properties": {
+        "toc_number": "6.14",
+        "anchor_id": "pillar-reliability--conduct-postmortems",
+        "summary": "Provides recommendations to help you conduct effective postmortems after failures and incidents.",
+        "full_text": "This principle in the reliability pillar of the Google Cloud Well-Architected Framework provides recommendations to help you conduct effective postmortems after failures and incidents. This principle is relevant to the learning focus area of reliability."
+      }
+    },
+    {
+      "id": "sec-6.14.1",
+      "type": "Section",
+      "name": "Principle overview",
+      "properties": {
+        "toc_number": "6.14.1",
+        "anchor_id": "pillar-reliability--conduct-postmortems--principle-overview",
+        "summary": "Overview of postmortem definition, workflow, and trigger events.",
+        "full_text": "A postmortem is a written record of an incident, its impact, the actions taken to mitigate or resolve the incident, the root causes, and the follow-up actions to prevent the incident from recurring. The goal of a postmortem is to learn from mistakes and not assign blame. Conduct postmortem analyses after major events and non-major events like the following: User-visible downtimes or degradations beyond a certain threshold. Data losses of any kind. Interventions from on-call engineers, such as a release rollback or rerouting of traffic. Resolution times above a defined threshold. Monitoring failures, which usually imply manual incident discovery."
+      }
+    },
+    {
+      "id": "diag-postmortem-workflow",
+      "type": "Diagram",
+      "name": "The workflow of a postmortem",
+      "properties": {
+        "summary": "Visual workflow outlining the steps of a postmortem analysis.",
+        "alt_text": "The workflow of a postmortem.",
+        "caption": "The workflow of a postmortem.",
+        "asset_path": "https://docs.cloud.google.com/static/architecture/framework/images/postmortem-workflow.svg",
+        "visual_description": "A sequential flowchart depicting the postmortem workflow: Create postmortem -> Capture the facts -> Identify and analyze the root causes -> Plan for the future -> Execute the plan."
+      }
+    },
+    {
+      "id": "sec-6.14.2",
+      "type": "RecommendationGroup",
+      "name": "Recommendations",
+      "properties": {
+        "toc_number": "6.14.2",
+        "anchor_id": "pillar-reliability--conduct-postmortems--recommendations",
+        "summary": "Actionable recommendations for conducting blameless and effective postmortems.",
+        "full_text": "Define postmortem criteria before an incident occurs so that everyone knows when a postmortem is necessary. To conduct effective postmortems, consider the recommendations in the following subsections."
+      }
+    },
+    {
+      "id": "sec-6.14.2.1",
+      "type": "Recommendation",
+      "name": "Conduct blameless postmortems",
+      "properties": {
+        "toc_number": "6.14.2.1",
+        "anchor_id": "pillar-reliability--conduct-postmortems--recommendations--conduct-blameless-postmortems",
+        "summary": "Focus postmortems on processes, tools, and technologies rather than placing individual blame.",
+        "full_text": "Effective postmortems focus on processes, tools, and technologies, and don't place blame on individuals or teams. The purpose of a postmortem analysis is to improve your technology and future, not to find who is guilty. Everyone makes mistakes. The goal should be to analyze the mistakes and learn from them."
+      }
+    },
+    {
+      "id": "sec-6.14.2.2",
+      "type": "Recommendation",
+      "name": "Make the postmortem report readable by all the intended audiences",
+      "properties": {
+        "toc_number": "6.14.2.2",
+        "anchor_id": "pillar-reliability--conduct-postmortems--recommendations--make-the-postmortem-report-readable-by-all-the-intended-audi",
+        "summary": "Ensure clarity in postmortem reports and move supplementary data to appendices.",
+        "full_text": "For each piece of information that you plan to include in the report, assess whether that information is important and necessary to help the audience understand what happened. You can move supplementary data and explanations to an appendix of the report. Reviewers who need more information can request it."
+      }
+    },
+    {
+      "id": "sec-6.14.2.3",
+      "type": "Recommendation",
+      "name": "Avoid complex or over-engineered solutions",
+      "properties": {
+        "toc_number": "6.14.2.3",
+        "anchor_id": "pillar-reliability--conduct-postmortems--recommendations--avoid-complex-or-over-engineered-solutions",
+        "summary": "Evaluate problem likelihood before adding complex or unstable solutions.",
+        "full_text": "Before you start to explore solutions for a problem, evaluate the importance of the problem and the likelihood of a recurrence. Adding complexity to the system to solve problems that are unlikely to occur again can lead to increased instability."
+      }
+    },
+    {
+      "id": "sec-6.14.2.4",
+      "type": "Recommendation",
+      "name": "Share the postmortem as widely as possible",
+      "properties": {
+        "toc_number": "6.14.2.4",
+        "anchor_id": "pillar-reliability--conduct-postmortems--recommendations--share-the-postmortem-as-widely-as-possible",
+        "summary": "Publish postmortem outcomes widely to maximize organizational learning.",
+        "full_text": "To ensure that issues don't remain unresolved, publish the outcome of the postmortem to a wide audience and get support from management. The value of a postmortem is proportional to the learning that occurs after the postmortem. When more people learn from incidents, the likelihood of similar failures recurring is reduced."
+      }
+    },
+    {
+      "id": "prod-cloud-storage",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Storage",
+      "properties": {
+        "summary": "Secure and highly durable object storage service on Google Cloud."
+      }
+    },
+    {
+      "id": "prod-cloud-sql",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud SQL",
+      "properties": {
+        "summary": "Fully managed relational database service for MySQL, PostgreSQL, and SQL Server."
+      }
+    },
+    {
+      "id": "prod-spanner",
+      "type": "GoogleCloudProduct",
+      "name": "Cloud Spanner",
+      "properties": {
+        "summary": "Enterprise-grade, globally distributed, horizontally scalable relational database service."
+      }
+    },
+    {
+      "id": "prod-backup-dr",
+      "type": "GoogleCloudProduct",
+      "name": "Backup and DR Service",
+      "properties": {
+        "summary": "Centralized backup and disaster recovery management service on Google Cloud."
+      }
+    },
+    {
+      "id": "metric-rto",
+      "type": "MetricOrFramework",
+      "name": "Recovery Time Objective (RTO)",
+      "properties": {
+        "summary": "The targeted duration of time and a service level within which a business process must be restored after a disaster."
+      }
+    },
+    {
+      "id": "metric-rpo",
+      "type": "MetricOrFramework",
+      "name": "Recovery Point Objective (RPO)",
+      "properties": {
+        "summary": "The maximum targeted period in which data might be lost from an IT service due to an incident."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sec-0",
+      "target": "sec-6",
+      "type": "HAS_PILLAR"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.2",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.3",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.4",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.5",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.6",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.7",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.8",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.9",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.10",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.11",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.12",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.13",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6",
+      "target": "sec-6.14",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6.3",
+      "target": "skill-google-cloud-waf-reliability",
+      "type": "EVALUATED_BY_SKILL"
+    },
+    {
+      "source": "sec-6.6",
+      "target": "sec-6.6.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.6",
+      "target": "sec-6.6.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.6",
+      "target": "focus-scoping",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.6.2",
+      "target": "sec-6.6.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.6.2",
+      "target": "sec-6.6.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.6.2.2",
+      "target": "prod-cloud-trace",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.7",
+      "target": "sec-6.7.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.7",
+      "target": "sec-6.7.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.7",
+      "target": "focus-scoping",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.7.2",
+      "target": "sec-6.7.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.7.2",
+      "target": "sec-6.7.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.8",
+      "target": "sec-6.8.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.8",
+      "target": "sec-6.8.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.8",
+      "target": "focus-scoping",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.8.2",
+      "target": "sec-6.8.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.8.2",
+      "target": "sec-6.8.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.8.2",
+      "target": "sec-6.8.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.9",
+      "target": "sec-6.9.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.9",
+      "target": "sec-6.9.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.9",
+      "target": "focus-scoping",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.9.2",
+      "target": "sec-6.9.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.9.2",
+      "target": "sec-6.9.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.9.2",
+      "target": "sec-6.9.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.9.2.1",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.9.2.1",
+      "target": "prod-cloud-run",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.10",
+      "target": "sec-6.10.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.10",
+      "target": "sec-6.10.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.10",
+      "target": "focus-observation",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.10.2",
+      "target": "sec-6.10.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.10.2",
+      "target": "sec-6.10.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.10.2",
+      "target": "sec-6.10.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.10.2",
+      "target": "sec-6.10.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.10.2.1",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.10.2.1",
+      "target": "prod-cloud-logging",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.10.2.3",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.10.2.3",
+      "target": "prod-compute-engine",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.11",
+      "target": "sec-6.11.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.11",
+      "target": "sec-6.11.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.11",
+      "target": "focus-response",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.11.2",
+      "target": "sec-6.11.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.11.2",
+      "target": "sec-6.11.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.11.2",
+      "target": "sec-6.11.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.11.2",
+      "target": "sec-6.11.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.11.2",
+      "target": "sec-6.11.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.11.2.1",
+      "target": "prod-apigee",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.12",
+      "target": "sec-6",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6.12",
+      "target": "sec-6.12.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.12",
+      "target": "sec-6.12.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.12.1",
+      "target": "focus-learning",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.12.2",
+      "target": "sec-6.12.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.12.2",
+      "target": "sec-6.12.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.12.2",
+      "target": "sec-6.12.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.12.2",
+      "target": "sec-6.12.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.12.2",
+      "target": "sec-6.12.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.12.2",
+      "target": "sec-6.12.2.6",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.12.2",
+      "target": "sec-6.12.2.7",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.12.2.1",
+      "target": "metric-rto",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-6.12.2.1",
+      "target": "metric-rpo",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-6.12.2.3",
+      "target": "prod-gke",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.12.2.3",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.12.2.4",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.12.2.4",
+      "target": "prod-cloud-logging",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.12.2.5",
+      "target": "metric-rto",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-6.12.2.5",
+      "target": "metric-rpo",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-6.13",
+      "target": "sec-6",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6.13",
+      "target": "sec-6.13.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.13",
+      "target": "sec-6.13.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.13.1",
+      "target": "focus-learning",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.13.1",
+      "target": "metric-rto",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-6.13.1",
+      "target": "metric-rpo",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-6.13.2",
+      "target": "sec-6.13.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.13.2",
+      "target": "sec-6.13.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.13.2",
+      "target": "sec-6.13.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.13.2",
+      "target": "sec-6.13.2.4",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.13.2",
+      "target": "sec-6.13.2.5",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.13.2.2",
+      "target": "prod-cloud-storage",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.13.2.2",
+      "target": "prod-cloud-sql",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.13.2.2",
+      "target": "prod-spanner",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.13.2.3",
+      "target": "metric-rpo",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "sec-6.13.2.3",
+      "target": "prod-cloud-monitoring",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.13.2.4",
+      "target": "prod-backup-dr",
+      "type": "RECOMMENDS_PRODUCT"
+    },
+    {
+      "source": "sec-6.14",
+      "target": "sec-6",
+      "type": "HAS_PRINCIPLE"
+    },
+    {
+      "source": "sec-6.14",
+      "target": "sec-6.14.1",
+      "type": "HAS_SECTION"
+    },
+    {
+      "source": "sec-6.14",
+      "target": "sec-6.14.2",
+      "type": "HAS_RECOMMENDATION_GROUP"
+    },
+    {
+      "source": "sec-6.14.1",
+      "target": "focus-learning",
+      "type": "APPLIES_TO_FOCUS_AREA"
+    },
+    {
+      "source": "sec-6.14.1",
+      "target": "diag-postmortem-workflow",
+      "type": "ILLUSTRATED_BY"
+    },
+    {
+      "source": "diag-postmortem-workflow",
+      "target": "sec-6.14",
+      "type": "DEPICTS"
+    },
+    {
+      "source": "sec-6.14.2",
+      "target": "sec-6.14.2.1",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.14.2",
+      "target": "sec-6.14.2.2",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.14.2",
+      "target": "sec-6.14.2.3",
+      "type": "HAS_RECOMMENDATION"
+    },
+    {
+      "source": "sec-6.14.2",
+      "target": "sec-6.14.2.4",
+      "type": "HAS_RECOMMENDATION"
+    }
+  ]
+}

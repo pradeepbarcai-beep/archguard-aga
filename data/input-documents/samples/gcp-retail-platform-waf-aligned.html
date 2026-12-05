@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Retail Commerce Platform on Google Cloud - Solution Architecture</title>
+</head>
+<body>
+  <h1 id="title">Retail Commerce Platform on Google Cloud - Solution Architecture</h1>
+  <p>Document owner: Platform Architecture Guild. Version 3.2. Status: Approved by the Architecture Review Board.</p>
+
+  <h2 id="overview">1. Overview</h2>
+  <p>The Retail Commerce Platform serves the web storefront, mobile apps, and partner APIs for 40 million monthly active users across North America and Europe. This document describes the target architecture on Google Cloud and explains how it applies each pillar of the Google Cloud Well-Architected Framework: operational excellence; security, privacy, and compliance; reliability; cost optimization; performance optimization; and sustainability. The design also follows the AI and ML perspective for the product recommendation service.</p>
+
+  <h3 id="business-requirements">1.1 Business requirements</h3>
+  <ul>
+    <li>Availability SLO of 99.95% for checkout and 99.9% for catalog browsing, measured monthly.</li>
+    <li>p95 latency below 300 ms for product pages and below 800 ms for checkout.</li>
+    <li>RPO of 5 minutes and RTO of 30 minutes for order data.</li>
+    <li>PCI DSS compliance for payment flows and GDPR compliance for EU customer data, including EU data residency.</li>
+    <li>Infrastructure cost per order kept below USD 0.04, with monthly reviews.</li>
+  </ul>
+
+  <h2 id="architecture">2. Architecture</h2>
+  <figure>
+    <img src="retail-architecture.svg" alt="Global external Application Load Balancer with Cloud Armor in front of regional GKE Autopilot clusters in us-central1 and europe-west1, Cloud Spanner multi-region instance, Memorystore for Redis, Pub/Sub, Cloud Storage, BigQuery and Vertex AI">
+    <figcaption>Figure 1: Multi-region active-active deployment of the Retail Commerce Platform.</figcaption>
+  </figure>
+
+  <h3 id="components">2.1 Components</h3>
+  <table>
+    <thead><tr><th>Component</th><th>Google Cloud service</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Edge</td><td>Global external Application Load Balancer, Cloud CDN, Cloud Armor</td><td>TLS termination, caching of static assets, WAF rules and DDoS protection</td></tr>
+      <tr><td>Compute</td><td>GKE Autopilot in us-central1 and europe-west1</td><td>Stateless microservices (catalog, cart, checkout, profile)</td></tr>
+      <tr><td>Transactional data</td><td>Cloud Spanner multi-region configuration (nam-eur-asia1)</td><td>Orders, inventory, customer accounts with strong consistency</td></tr>
+      <tr><td>Cache</td><td>Memorystore for Redis (Standard tier with replicas)</td><td>Session and catalog caching</td></tr>
+      <tr><td>Events</td><td>Pub/Sub with dead-letter topics</td><td>Order events, inventory updates, notifications</td></tr>
+      <tr><td>Analytics</td><td>BigQuery, Dataflow</td><td>Sales analytics and demand forecasting</td></tr>
+      <tr><td>ML</td><td>Vertex AI Pipelines, Vertex AI Endpoints, Vertex AI Model Registry</td><td>Product recommendations</td></tr>
+      <tr><td>Secrets</td><td>Secret Manager, Cloud KMS</td><td>Credentials and customer-managed encryption keys</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="operational-excellence">3. Operational excellence</h2>
+  <p>All infrastructure is defined as code with Terraform modules stored in Git and applied through Cloud Build pipelines with policy checks. Application releases use Cloud Deploy with progressive canary rollouts (5%, 25%, 100%) and automatic rollback when error-budget burn rate exceeds 2x.</p>
+  <ul>
+    <li>SLOs and SLIs are defined in Cloud Monitoring for every user journey; alerting is based on multi-window error-budget burn rates.</li>
+    <li>Cloud Logging, Cloud Trace, and Cloud Profiler provide observability; logs are routed to a central log bucket with 400-day retention.</li>
+    <li>On-call rotations, runbooks, and playbooks are maintained for every critical service; blameless postmortems are held for every SEV1 and SEV2 incident.</li>
+    <li>Quarterly game days and disaster recovery drills validate operational readiness.</li>
+    <li>Capacity planning is reviewed monthly with product owners, using Recommender insights and load test results.</li>
+  </ul>
+
+  <h2 id="security">4. Security, privacy, and compliance</h2>
+  <p>The platform applies a defense-in-depth and zero trust approach.</p>
+  <ul>
+    <li>Identity: Workforce access uses Cloud Identity with enforced 2-step verification; workloads use Workload Identity Federation for GKE. No service account keys are created; this is enforced by the organization policy constraint iam.disableServiceAccountKeyCreation.</li>
+    <li>Least privilege: IAM roles are granted to groups at folder level using custom roles; IAM Recommender removes unused permissions every quarter. Privileged access uses Privileged Access Manager with just-in-time elevation.</li>
+    <li>Network: VPC Service Controls perimeters protect Cloud Spanner, BigQuery, and Cloud Storage. Private Service Connect and Private Google Access are used; no workloads have public IP addresses. Cloud Armor enforces OWASP Top 10 rules and adaptive protection.</li>
+    <li>Data protection: All data is encrypted at rest with customer-managed encryption keys (CMEK) in Cloud KMS with 90-day rotation. Sensitive Data Protection scans BigQuery datasets for PII and applies de-identification for analytics.</li>
+    <li>Supply chain: Container images are built by Cloud Build, scanned by Artifact Analysis, and admitted only when signed, using Binary Authorization.</li>
+    <li>Detection and response: Security Command Center Premium is enabled for the organization; findings are exported to Chronicle SIEM with automated response playbooks.</li>
+    <li>Compliance: PCI DSS scope is isolated to a dedicated folder and project set using Assured Workloads controls; EU customer data is stored only in EU regions to satisfy GDPR data residency requirements. Audit logs (Admin Activity and Data Access) are retained for 7 years.</li>
+  </ul>
+
+  <h2 id="reliability">5. Reliability</h2>
+  <ul>
+    <li>Active-active deployment across two regions behind the global load balancer, with zonal redundancy in each region (GKE Autopilot spreads Pods across three zones).</li>
+    <li>Cloud Spanner multi-region configuration provides 99.999% availability and synchronous replication, meeting the 5-minute RPO.</li>
+    <li>Health checks, retries with exponential backoff and jitter, circuit breakers, and timeouts are implemented in the service mesh (Cloud Service Mesh).</li>
+    <li>Graceful degradation: when the recommendation service is unavailable, the storefront falls back to cached best-seller lists.</li>
+    <li>Pub/Sub dead-letter topics and idempotent consumers prevent message loss and duplicate orders.</li>
+    <li>Backups: Spanner backups are taken daily and retained for 30 days; Cloud Storage uses Object Versioning and dual-region buckets.</li>
+    <li>Disaster recovery runbooks are tested every quarter, including full regional failover; measured RTO in the last drill was 18 minutes.</li>
+    <li>Chaos experiments are run in staging monthly using fault injection.</li>
+  </ul>
+
+  <h2 id="cost-optimization">6. Cost optimization</h2>
+  <ul>
+    <li>A FinOps team owns cost governance. Budgets and budget alerts are set per project and per team, and costs are attributed with mandatory labels (team, environment, cost-center).</li>
+    <li>Billing data is exported to BigQuery and visualized in Looker dashboards that track cost per order against the USD 0.04 target.</li>
+    <li>Committed use discounts cover the steady-state baseline for Spanner and compute. Spot VMs are used for batch Dataflow and Vertex AI training jobs.</li>
+    <li>GKE Autopilot bills per Pod resource request; Vertical Pod Autoscaler recommendations right-size requests each sprint.</li>
+    <li>Cloud Storage lifecycle policies move objects to Nearline after 30 days and Archive after 365 days.</li>
+    <li>Recommender cost insights and idle resource recommendations are reviewed in the monthly cost review.</li>
+  </ul>
+
+  <h2 id="performance-optimization">7. Performance optimization</h2>
+  <ul>
+    <li>Horizontal Pod Autoscaler scales services on CPU and custom request-per-second metrics; cluster capacity scales automatically with Autopilot.</li>
+    <li>Cloud CDN caches static assets and cacheable API responses, achieving a 92% cache hit ratio.</li>
+    <li>Memorystore for Redis caches catalog lookups, reducing Spanner read load by 70%.</li>
+    <li>Spanner schemas avoid hotspots by using UUIDv4 primary keys and interleaved tables; Query Insights is reviewed weekly.</li>
+    <li>Load tests that simulate 3x Black Friday peak are run before each major release; results are compared against the latency SLOs.</li>
+    <li>Cloud Profiler and Cloud Trace identify regressions; a performance budget is enforced in CI.</li>
+  </ul>
+
+  <h2 id="sustainability">8. Sustainability</h2>
+  <ul>
+    <li>Primary regions were selected using Google Cloud region carbon-free energy (CFE%) data; batch and training workloads run in low-carbon regions.</li>
+    <li>Carbon Footprint reports are exported to BigQuery and reviewed quarterly alongside cost.</li>
+    <li>Non-production environments are scaled to zero outside working hours using scheduled scaling.</li>
+    <li>Efficient serverless and managed services (GKE Autopilot, Dataflow, BigQuery) maximize utilization and reduce idle capacity.</li>
+    <li>Data retention policies delete unneeded data, reducing storage footprint.</li>
+  </ul>
+
+  <h2 id="ai-ml">9. AI and ML perspective: recommendation service</h2>
+  <ul>
+    <li>Models are trained with Vertex AI Pipelines; datasets, features, and models are versioned in Vertex AI Feature Store and Model Registry.</li>
+    <li>Vertex AI Model Monitoring detects training-serving skew and drift; retraining is triggered automatically.</li>
+    <li>Responsible AI: fairness evaluation is part of the pipeline and model cards are published for each release.</li>
+    <li>Endpoints autoscale and use GPU sharing to optimize cost and energy.</li>
+  </ul>
+
+  <h2 id="governance">10. Governance and review</h2>
+  <p>This architecture is reviewed every six months against the Google Cloud Well-Architected Framework. Deviations are tracked as architecture decision records (ADRs) with owners and due dates.</p>
+</body>
+</html>

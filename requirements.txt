@@ -1,0 +1,4 @@
+# Development dependencies: the engine runtime plus the test-only packages.
+-r .apm/skills/waf-assess/scripts/requirements.txt
+# Used by tests/test_apm_artifact.py to read apm.yml and the SKILL.md frontmatter.
+PyYAML==6.0.4

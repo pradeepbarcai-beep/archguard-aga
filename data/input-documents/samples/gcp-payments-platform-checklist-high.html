@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Card Payments Platform on Google Cloud - Solution Architecture</title>
+</head>
+<body>
+  <h1 id="title">Card Payments Platform on Google Cloud - Solution Architecture</h1>
+  <p>Owner: Payments Platform Engineering. Version 3.2. Reviewed quarterly by the Architecture Board.</p>
+
+  <h2 id="context">1. Context and scope</h2>
+  <p>The platform authorizes and settles card payments for an e-commerce marketplace with 40 million customers. It processes up to 6,000 authorizations per second at peak and is subject to PCI DSS, GDPR, and the EU Digital Operational Resilience Act (DORA).</p>
+  <p>A fraud scoring model built on Vertex AI scores every authorization in real time.</p>
+
+  <h2 id="architecture">2. Architecture overview</h2>
+  <figure>
+    <img src="payments-architecture.png" alt="Global external Application Load Balancer with Cloud Armor in front of Apigee, GKE Autopilot payment services in europe-west1 and europe-west4, Spanner multi-region instance, Pub/Sub event bus, Vertex AI fraud model on TPUs, BigQuery analytics">
+    <figcaption>Figure 1: Payment authorization and settlement paths.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Component</th><th>Service</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Edge</td><td>Global external Application Load Balancer, Cloud Armor, Cloud CDN</td><td>WAF rules, adaptive protection, static assets cached at the edge</td></tr>
+      <tr><td>API management</td><td>Apigee</td><td>OpenAPI contracts, quotas, spike arrest</td></tr>
+      <tr><td>Payment services</td><td>GKE Autopilot in europe-west1 and europe-west4</td><td>Stateless microservices, gRPC between services</td></tr>
+      <tr><td>Asynchronous processing</td><td>Pub/Sub, Cloud Run, Eventarc, Workflows</td><td>Settlement, notifications, reconciliation</td></tr>
+      <tr><td>Ledger</td><td>Spanner multi-region configuration eur6</td><td>External consistency, 99.999% availability</td></tr>
+      <tr><td>Merchant data</td><td>Cloud SQL for PostgreSQL with high availability</td><td>Shared instance for low-traffic merchant services</td></tr>
+      <tr><td>Fraud model</td><td>Vertex AI training on Cloud TPU, Vertex AI Endpoints</td><td>Distilled model for online inference</td></tr>
+      <tr><td>Analytics</td><td>BigQuery, Looker</td><td>Partitioned and clustered tables</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="operations">3. Operational excellence</h2>
+  <h3 id="ops-readiness">3.1 Operational readiness and performance</h3>
+  <ul>
+    <li>We define SLOs for every critical user journey in Cloud Monitoring: 99.99% of authorizations succeed and 99% complete within 300 ms, and the contractual SLA with merchants is 99.95%.</li>
+    <li>Cloud Monitoring, Cloud Logging, Cloud Trace, and Cloud Profiler provide observability for all services, and Grafana dashboards combine them with merchant-side synthetic checks.</li>
+    <li>Every release candidate runs a k6 load test at twice the previous Black Friday peak and a 24-hour soak test before production.</li>
+    <li>Capacity planning is reviewed monthly: we track quotas in Cloud Monitoring, raise quota requests eight weeks before peak season, and buy future reservations for the Black Friday window.</li>
+    <li>Performance tuning is continuous: weekly reviews of Cloud Profiler flame graphs, slow-query logs, and trace exemplars produce a tuning backlog.</li>
+  </ul>
+  <h3 id="ops-incidents">3.2 Incidents and problems</h3>
+  <ul>
+    <li>Incident response follows a documented process with an incident commander, a communications lead, defined severity levels, and runbooks for every alert.</li>
+    <li>All incidents are tracked centrally in PagerDuty and a shared incident channel, with an accountable owner for every action item.</li>
+    <li>Every SEV1 and SEV2 incident gets a blameless postmortem within five working days that identifies root causes and contributing factors.</li>
+    <li>Known issues and their fixes are kept in a searchable knowledge base in Google Workspace that on-call engineers update after every incident.</li>
+    <li>Common incidents are remediated automatically: Cloud Run functions triggered by Cloud Monitoring alerts restart stuck consumers and drain unhealthy node pools.</li>
+  </ul>
+  <h3 id="ops-resources">3.3 Cloud resource management</h3>
+  <ul>
+    <li>Resources are right-sized every month using Cloud Monitoring utilization data and Recommender machine-type recommendations.</li>
+    <li>GKE Autopilot, the Horizontal Pod Autoscaler, and Cloud Run autoscaling adjust capacity to demand automatically.</li>
+    <li>Baseline compute is covered by committed use discounts, batch reconciliation runs on Spot VMs, and the remaining spend benefits from sustained use discounts.</li>
+    <li>Every resource carries the labels team, service, environment, and cost-center, and Cloud Billing export to BigQuery feeds custom cost dashboards.</li>
+    <li>Each team has a Cloud Billing budget with alerts at 50%, 90%, and 100%, and costs are charged back to product lines monthly.</li>
+  </ul>
+  <h3 id="ops-change">3.4 Change management</h3>
+  <ul>
+    <li>All infrastructure is defined as code in Terraform, and no production resource is created in the console.</li>
+    <li>Terraform code, Kubernetes manifests, and application code are version-controlled in Git with mandatory peer review.</li>
+    <li>CI/CD pipelines in Cloud Build build and test every change, and Cloud Deploy promotes releases from dev to staging to production with canary rollouts.</li>
+    <li>Node and VM configuration is managed with VM Manager and Ansible playbooks stored in the same repository.</li>
+    <li>Pipelines run unit, integration, contract, and end-to-end tests automatically, and a failing test blocks the release.</li>
+  </ul>
+  <h3 id="ops-improve">3.5 Continuous improvement</h3>
+  <ul>
+    <li>Teams run quarterly game days and innovation sprints, and a blameless culture treats failures as learning opportunities.</li>
+    <li>Every sprint ends with a Start-Stop-Continue retrospective whose actions are tracked to completion.</li>
+    <li>Engineers have a training budget, attend Google Cloud Next, and 70% of the team holds a Google Cloud certification.</li>
+    <li>We collect feedback through quarterly merchant surveys, developer interviews, and an in-product feedback form, and review it in planning.</li>
+    <li>DORA metrics and operational KPIs are tracked in Cloud Monitoring and BigQuery dashboards and reviewed monthly.</li>
+  </ul>
+
+  <h2 id="security">4. Security, privacy, and compliance</h2>
+  <h3 id="sec-design">4.1 Security by design</h3>
+  <ul>
+    <li>We choose system components with security in mind: base images come from a curated catalog, and open source dependencies come from Assured Open Source Software.</li>
+    <li>Defense in depth is designed from a STRIDE threat model that is refreshed for every major feature, with controls at the edge, network, workload, and data layers.</li>
+    <li>Infrastructure is hardened: GKE Autopilot auto-upgrades nodes, the few VMs are Shielded VMs with OS Login, and organization policies block external IPs and default service accounts.</li>
+    <li>Data is encrypted at rest with CMEK keys in Cloud KMS, in transit with TLS 1.3 and mTLS between services, and card data in use is processed on Confidential GKE Nodes.</li>
+  </ul>
+  <h3 id="sec-zero-trust">4.2 Zero trust</h3>
+  <ul>
+    <li>The network is segmented into separate VPCs per environment, with hierarchical firewall policies, Private Service Connect for Google APIs, and a VPC Service Controls perimeter around the ledger and analytics projects.</li>
+    <li>Every access attempt is verified: employees authenticate through Cloud Identity with phishing-resistant security keys, access to internal tools goes through Identity-Aware Proxy, and workloads use Workload Identity.</li>
+    <li>Network traffic is monitored with Cloud IDS, Cloud NGFW threat prevention, VPC Flow Logs, and Network Analyzer, and findings flow to Security Command Center.</li>
+  </ul>
+  <h3 id="sec-shift-left">4.3 Shift-left security</h3>
+  <ul>
+    <li>Preventive controls are enforced with Organization Policy Service constraints, for example restricting resource locations and disabling service account key creation.</li>
+    <li>Cloud resources are provisioned only through Terraform pipelines in Cloud Build and Config Controller, so every change is reviewed and auditable.</li>
+    <li>Application releases are automated end to end, and security tests run in the same Cloud Build pipeline as functional tests.</li>
+    <li>Binary Authorization only admits container images that were built by the approved pipeline and approved by a second reviewer.</li>
+    <li>Artifact Analysis scans every image in Artifact Registry for known vulnerabilities, and images with critical findings cannot be deployed.</li>
+    <li>Web Security Scanner and a weekly dependency scan check the merchant portal for OWASP Top 10 vulnerabilities.</li>
+  </ul>
+  <h3 id="sec-cyber-defense">4.4 Preemptive cyber defense</h3>
+  <ul>
+    <li>Our cyber defense program integrates threat intelligence, detection, response, validation, threat hunting, and mission control in one operating model.</li>
+    <li>Google Threat Intelligence feeds drive detection rules and the prioritization of patching.</li>
+    <li>We capitalize on the defender's advantage by maintaining a complete asset inventory and data-flow map that the security team uses for planning.</li>
+    <li>Defenses are validated continuously with quarterly red-team exercises and automated breach-and-attack simulation.</li>
+    <li>Google Security Operations acts as the mission control that coordinates detection and response across teams.</li>
+  </ul>
+  <h3 id="sec-ai">4.5 Secure and responsible AI</h3>
+  <ul>
+    <li>The goals, acceptable use, and risks of the fraud model are documented following Google's Secure AI Framework (SAIF) and approved by the risk committee.</li>
+    <li>Training data is stored in a dedicated project with CMEK, access is limited to the ML team, and data poisoning checks validate every training set.</li>
+    <li>Training pipelines run in Vertex AI Pipelines, model artifacts are signed, and every pipeline run and artifact is tracked in Vertex ML Metadata.</li>
+    <li>The model server image is built under SLSA level 3 provenance and deployed only through the approved pipeline.</li>
+    <li>Inputs to the model are validated against a schema, and anomalous input distributions raise alerts.</li>
+    <li>Fairness indicators measure data bias and model bias across customer segments before every model release.</li>
+    <li>Vertex Explainable AI feature attributions are stored with each fraud decision so analysts can explain declines.</li>
+    <li>Data lineage from source tables to features is tracked in Knowledge Catalog.</li>
+    <li>Cloud Logging audit trails and Error Reporting establish accountability for every model decision and failure.</li>
+    <li>Differential privacy is applied when training on cross-merchant data so individual customers cannot be re-identified.</li>
+  </ul>
+  <h3 id="sec-ai-for-security">4.6 AI for security</h3>
+  <ul>
+    <li>Gemini in Security Operations analyzes security telemetry and suspicious scripts to speed up threat detection and response.</li>
+    <li>Security Command Center AI summaries explain findings and recommended mitigations to on-call engineers who are not security specialists.</li>
+    <li>Detection rule generation and misconfiguration triage are automated with AI in Google Security Operations.</li>
+    <li>An AI model inventory and risk profile for each model are maintained as part of risk governance.</li>
+    <li>Developers use AI-assisted secure code review, and AI-generated code is validated by the same scanners as human-written code.</li>
+  </ul>
+  <h3 id="sec-compliance">4.7 Regulatory, compliance, and privacy</h3>
+  <ul>
+    <li>A risk assessment and threat model were completed before the workload moved to Google Cloud and are refreshed annually.</li>
+    <li>Risks are mitigated with technical controls, contractual protections, and third-party PCI DSS and ISO 27001 attestations, and connectivity to the acquiring bank uses Dedicated Cloud Interconnect.</li>
+    <li>Our compliance obligations (PCI DSS, GDPR, DORA) were mapped using the Compliance resource center and reviewed with legal.</li>
+    <li>Assured Workloads for EU regions automates data residency and personnel access controls.</li>
+    <li>Compliance is monitored continuously with Access Transparency, Key Access Justifications, VPC Flow Logs, and Security Command Center compliance reports.</li>
+    <li>Operational sovereignty is managed by restricting resources to EU regions and approving Google personnel access through Access Approval.</li>
+    <li>Software sovereignty is managed by keeping services portable on Kubernetes, with a documented exit plan to Google Distributed Cloud.</li>
+    <li>Data residency is enforced with resource location organization policies that only allow EU locations.</li>
+    <li>Confidential data is classified and tagged with Sensitive Data Protection, and card numbers are tokenized before storage.</li>
+    <li>Access to sensitive data is locked down with VPC Service Controls, least-privilege IAM roles, and mandatory multifactor authentication.</li>
+  </ul>
+
+  <h2 id="reliability">5. Reliability</h2>
+  <h3 id="rel-ux">5.1 User-experience goals</h3>
+  <ul>
+    <li>Reliability is measured from the user's perspective: authorization success ratio and end-to-end latency measured at the load balancer.</li>
+    <li>Cloud Trace follows the checkout user journey across services to find latency bottlenecks.</li>
+  </ul>
+  <h3 id="rel-targets">5.2 Realistic targets</h3>
+  <ul>
+    <li>Each service has an error budget, releases pause when it is exhausted, and the ledger and authorization paths have higher targets than reporting.</li>
+    <li>Targets were set with a cost-benefit analysis: RTO of 5 minutes and RPO of zero for the ledger, RTO of 4 hours for reporting.</li>
+  </ul>
+  <h3 id="rel-redundancy">5.3 Redundancy</h3>
+  <ul>
+    <li>Failure domains are mapped, and services are replicated across three zones in each of two regions with automatic failover through the global load balancer.</li>
+    <li>Health checks on every backend and Personalized Service Health dashboards detect issues within one minute.</li>
+    <li>Regional failover is tested every quarter by draining one region in production during a game day.</li>
+  </ul>
+  <h3 id="rel-scaling">5.4 Horizontal scalability</h3>
+  <ul>
+    <li>Managed services scale horizontally: GKE Autopilot and Cloud Run add instances automatically.</li>
+    <li>Services are modular with clear gRPC interfaces, so authorization, settlement, and notifications scale independently.</li>
+    <li>Services are stateless, and session state lives in Memorystore and Spanner, so instances can be added or removed at any time.</li>
+  </ul>
+  <h3 id="rel-observability">5.5 Observability</h3>
+  <ul>
+    <li>Cloud Monitoring and Cloud Logging collect metrics, logs, and custom business metrics such as authorizations per second per acquirer.</li>
+    <li>Structured logging and consistent error handling support proactive troubleshooting, and log exclusion filters keep storage costs under control.</li>
+    <li>CPU, memory, network, and disk I/O metrics are monitored to detect under- and over-provisioned workloads.</li>
+    <li>Alerts are based on SLO burn rates with thresholds tuned to avoid alert fatigue.</li>
+  </ul>
+  <h3 id="rel-degradation">5.6 Graceful degradation</h3>
+  <ul>
+    <li>Apigee spike arrest and quotas throttle each merchant to protect the platform from cascading failures.</li>
+    <li>The load balancer and Cloud Armor rate limits drop excess requests at the edge before they reach the backend.</li>
+    <li>Clients use retries with exponential backoff and jitter, and services return partial results when non-critical dependencies fail.</li>
+    <li>Overload scenarios are load tested every quarter to validate throttling and request shedding.</li>
+    <li>Traffic spikes are forecast from historical data, and anomaly alerts warn the on-call team before saturation.</li>
+  </ul>
+  <h3 id="rel-testing">5.7 Recovery testing</h3>
+  <ul>
+    <li>Each recovery test has documented objectives and scope and validates the RTO and RPO of the services involved.</li>
+    <li>Tests run in a production-like staging environment, backups are taken first, test IAM permissions are granted temporarily, and stakeholders are informed in advance.</li>
+    <li>Failure scenarios are simulated with chaos engineering tools that kill pods, fail over Cloud SQL, and inject network latency.</li>
+    <li>During tests we monitor load balancer health checks, latency, and logs in Cloud Monitoring and Cloud Logging.</li>
+    <li>Measured recovery time is compared with the RTO, and data consistency is checked against the RPO.</li>
+    <li>Test steps, results, and bottlenecks are documented in a test report that is reviewed like a postmortem.</li>
+    <li>Recovery tests are repeated every quarter, regional failover is automated in the CI/CD pipeline, and feedback from each test improves the next one.</li>
+  </ul>
+  <h3 id="rel-data-loss">5.8 Recovery from data loss</h3>
+  <ul>
+    <li>Backups are verified with automated consistency checks, and a restore to a non-production environment is tested every month.</li>
+    <li>Cloud SQL automated backups and point-in-time recovery, Spanner backups every 4 hours, and Cloud Storage object versioning are aligned with the RPO.</li>
+    <li>The RPO is monitored with Cloud Monitoring alerts on replication lag and backup age.</li>
+    <li>Backup and DR Service tracks backup health and cross-region copies.</li>
+    <li>Beyond backups, the ledger relies on Spanner multi-region replication for active-active operation.</li>
+  </ul>
+  <h3 id="rel-postmortems">5.9 Postmortems</h3>
+  <ul>
+    <li>Postmortems are blameless and focus on processes, tools, and technology rather than individuals.</li>
+    <li>Postmortem reports use a standard template with a one-page summary, and detailed timelines go into appendices.</li>
+    <li>Before adding new safeguards we evaluate the likelihood of the problem to avoid over-engineered solutions.</li>
+    <li>Postmortems are published to all of engineering and summarized in the monthly reliability review.</li>
+  </ul>
+
+  <h2 id="cost">6. Cost optimization</h2>
+  <ul>
+    <li>We prioritize managed and serverless services such as Cloud SQL, GKE Autopilot, Cloud Run, and BigQuery to reduce operational overhead.</li>
+    <li>Cost targets are balanced with agility: teams may exceed their budget for experiments if the product owner approves the business case.</li>
+    <li>Teams provision approved resources through a self-service Backstage portal with cost guardrails.</li>
+    <li>A FinOps team with finance, engineering, and product members meets every two weeks to balance cost and value.</li>
+    <li>Architecture decisions are evaluated on total cost of ownership and unit economics, such as cost per thousand authorizations.</li>
+    <li>Cost visibility is organization-wide: every engineer can see Looker cost dashboards built on the Cloud Billing export.</li>
+    <li>Engineers use the Google Cloud Pricing Calculator and product pricing pages to understand regional and usage-based billing before choosing a design.</li>
+    <li>Resource-based optimization includes rightsizing, autoscaling, Cloud CDN caching, and BigQuery partitioning.</li>
+    <li>Discount-based optimization uses committed use discounts for baseline capacity, sustained use discounts, and Spot VMs for batch jobs.</li>
+    <li>Every architecture blueprint includes a cost estimate, and alternative designs are compared on cost before approval.</li>
+    <li>A standard label set is enforced by a tagging policy and checked in the Terraform pipeline.</li>
+    <li>Weekly cost reports and budget notifications are shared with every team through email and chat.</li>
+    <li>Development and test environments use smaller machine types and scale to zero outside working hours.</li>
+    <li>Each workload uses resources matched to its needs, for example memory-optimized nodes for the fraud feature store.</li>
+    <li>Regions were selected by comparing cost, latency, carbon-free energy, and regulatory constraints.</li>
+    <li>Built-in cost features are used, including BigQuery editions with autoscaling slots, Cloud Storage Autoclass, and GKE cost allocation.</li>
+    <li>Low-traffic merchant services share one Cloud SQL instance and one GKE cluster to maximize utilization.</li>
+    <li>A repository of approved reference architectures with cost profiles is maintained by the platform team.</li>
+    <li>Organization policies restrict locations and machine families to cost-effective options.</li>
+    <li>Each service has a realistic budget, spending limits, and quotas that prevent overspending.</li>
+    <li>Cost reviews focus on business-relevant metrics such as cost per authorization, DORA metrics, and SLO attainment.</li>
+    <li>Active Assist recommendations and utilization metrics are reviewed monthly to find idle and underutilized resources.</li>
+    <li>Trace sampling at 5% and log aggregation balance troubleshooting needs with observability costs.</li>
+    <li>Data collection and log retention are tailored by role: security logs are kept for 400 days, debug logs for 7 days.</li>
+    <li>Monitoring and retention settings follow PCI DSS and GDPR requirements while staying cost efficient.</li>
+    <li>Smart alerting routes only business-critical alerts to on-call and sends the rest to a daily digest.</li>
+  </ul>
+
+  <h2 id="performance">7. Performance optimization</h2>
+  <ul>
+    <li>Quotas are configured so each service uses only the resources it needs, and quota usage is monitored with alerts at 80%.</li>
+    <li>Product teams are briefed on performance requirements, and every team load tests its service before launch.</li>
+    <li>Performance metrics and utilization trends are analyzed in Cloud Monitoring and Active Assist.</li>
+    <li>Peak periods such as Black Friday have a documented scaling plan, and autoscaling handles unexpected surges.</li>
+    <li>Predictive autoscaling is enabled for the Compute Engine managed instance group that runs batch reconciliation.</li>
+    <li>Asynchronous processing is serverless with Pub/Sub, Eventarc, Cloud Run, and Workflows, so it scales elastically.</li>
+    <li>GKE Autopilot mode manages node provisioning and scaling for the payment services.</li>
+    <li>Services are loosely coupled through Pub/Sub events and have minimal synchronous dependencies.</li>
+    <li>Settlement batches are processed in parallel across Spanner partitions and concurrent Cloud Run jobs.</li>
+    <li>Each component requests only the CPU and memory it needs, so resources can be allocated per operation.</li>
+    <li>Components communicate through versioned OpenAPI and gRPC interfaces.</li>
+    <li>Services are stateless and handle every request independently.</li>
+    <li>Technologies were chosen to complement the modular design: Kubernetes, gRPC, Pub/Sub, and Spanner.</li>
+    <li>Clear performance goals are defined per service, for example p99 authorization latency below 300 ms.</li>
+    <li>Performance is monitored continuously with Google Cloud Observability and Network Intelligence Center.</li>
+    <li>Teams are rewarded for performance improvements, and user-centered HEART metrics are reviewed every quarter.</li>
+  </ul>
+
+  <h2 id="sustainability">8. Sustainability</h2>
+  <ul>
+    <li>We compared the carbon-free energy (CFE) percentage of candidate regions using the region carbon data in BigQuery.</li>
+    <li>The regions europe-west1 and europe-west4 were chosen partly because they carry the Low CO2 indicator, and location constraints prevent deployments elsewhere.</li>
+    <li>Non-urgent batch jobs are scheduled at night, when the CFE percentage of our regions is highest.</li>
+    <li>The fraud model is trained on Cloud TPUs because they are more energy efficient for this workload than GPUs.</li>
+    <li>We follow the 4Ms (model, machine, mechanization, map) when choosing resources for machine learning.</li>
+    <li>The online fraud model is a distilled and quantized version of the training model to reduce inference compute.</li>
+    <li>ML operations follow efficiency practices such as early stopping, reuse of pretrained features, and shutting down idle notebooks.</li>
+    <li>Automated scaling to zero for non-production environments prevents energy waste from idle infrastructure.</li>
+    <li>Non-urgent reconciliation workloads are batched and scheduled instead of running continuously.</li>
+    <li>Compute Engine machine families are matched to workloads, for example compute-optimized C3 machines for batch scoring.</li>
+    <li>We upgrade to the latest machine generations, such as C3 and Axion-based C4A, for better energy efficiency.</li>
+    <li>Applications are containerized on GKE Autopilot and Cloud Run for high resource utilization.</li>
+    <li>Carbon-aware scheduling shifts flexible analytics jobs to the region and hour with the cleanest grid mix.</li>
+    <li>Disaster recovery for reporting uses a cold standby to avoid running idle duplicate capacity.</li>
+    <li>Services minimize computational work by caching fraud features and avoiding repeated calls.</li>
+    <li>Hot paths use efficient algorithms and data structures, verified with Cloud Profiler.</li>
+    <li>Compute, memory, disk I/O, and network usage are kept proportional to load through autoscaling and batching.</li>
+    <li>The merchant portal frontend uses compressed assets, lazy loading, and Cloud CDN to reduce data downloaded by devices.</li>
+    <li>Unused, duplicated, and obsolete datasets are deleted in a quarterly data review.</li>
+    <li>Cloud Storage lifecycle rules move data to Coldline and Archive classes and delete it when retention ends.</li>
+    <li>Data is processed in the region where it is stored to minimize cross-region data movement.</li>
+    <li>The Carbon Footprint export to BigQuery established our emissions baseline and carbon KPIs.</li>
+    <li>Carbon hotspots are identified monthly by correlating Carbon Footprint data with cost data.</li>
+    <li>Targeted optimizations apply Recommender idle-resource recommendations and organization policies that block high-carbon regions.</li>
+    <li>Carbon reporting is part of quarterly governance reviews and published in Looker dashboards.</li>
+    <li>Sustainability goals are linked to the company's net-zero commitment and explained to every team.</li>
+    <li>Role-based sustainability training is provided for developers, data scientists, architects, and FinOps practitioners.</li>
+    <li>Sustainability successes are recognized in engineering all-hands meetings.</li>
+    <li>Teams have measurable sustainability KPIs, such as emissions per thousand transactions, that are part of their objectives.</li>
+    <li>Our sustainability practices are aligned with the Green Software Foundation principles and the GHG Protocol.</li>
+  </ul>
+
+  <h2 id="decisions">9. Key decisions and review</h2>
+  <p>Architecture decisions are recorded as ADRs in the repository. This document and its SLOs, cost targets, and sustainability KPIs are reviewed every quarter.</p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "source_document": "gcp_well_architected_framework.html",
+    "extraction_scope": "0. Google Cloud Well-Architected Framework",
+    "schema_version": "2.1-neo4j-graphrag",
+    "toc_number": "0",
+    "model": "gemini-2.5-flash",
+    "extraction_parts": [
+      "0 Google Cloud Well-Architected Framework (own content only; its subsections are extracted separately)"
+    ],
+    "token_usage": {
+      "prompt_tokens": 12885,
+      "output_tokens": 357,
+      "cached_tokens": 0,
+      "total_tokens": 13242
+    }
+  },
+  "nodes": [
+    {
+      "id": "sec-0",
+      "type": "Framework",
+      "name": "Google Cloud Well-Architected Framework",
+      "properties": {
+        "toc_number": "0",
+        "anchor_id": "framework",
+        "summary": "Provides recommendations to help cloud practitioners design and operate a secure, efficient, resilient, high-performing, cost-effective, and sustainable cloud topology.",
+        "full_text": "The Well-Architected Framework provides recommendations to help architects, developers, administrators, and other cloud practitioners design and operate a cloud topology that's secure, efficient, resilient, high-performing, cost-effective, and sustainable.\nA cross-functional team of experts at Google validates the recommendations in the Well-Architected Framework. The team curates the Well-Architected Framework to reflect the expanding capabilities of Google Cloud, industry best practices, community knowledge, and feedback from you. For a summary of the significant changes to the Well-Architected Framework, see What's new.\nThe Well-Architected Framework is relevant to applications built for the cloud and for workloads migrated from on-premises to Google Cloud, hybrid cloud deployments, and multi-cloud environments."
+      }
+    }
+  ],
+  "relationships": []
+}

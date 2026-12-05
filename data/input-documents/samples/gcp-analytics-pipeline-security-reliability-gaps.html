@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Customer Analytics Data Pipeline on Google Cloud</title>
+</head>
+<body>
+  <h1 id="title">Customer Analytics Data Pipeline on Google Cloud</h1>
+  <p>Prepared by the Data Engineering team. Draft version 0.9.</p>
+
+  <h2 id="purpose">1. Purpose</h2>
+  <p>This document describes the data pipeline that ingests clickstream and CRM data, transforms it, and makes it available to analysts and dashboards. The main goals are fast query performance and low cost.</p>
+
+  <h2 id="architecture">2. Architecture</h2>
+  <figure>
+    <img src="analytics-pipeline.png" alt="Cloud Storage landing bucket, Dataflow batch jobs, BigQuery warehouse in us-central1, Looker Studio dashboards">
+    <figcaption>Figure 1: Analytics pipeline overview.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Stage</th><th>Service</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Landing</td><td>Cloud Storage bucket (single region us-central1)</td><td>CRM exports are uploaded nightly by a partner over a public bucket URL</td></tr>
+      <tr><td>Processing</td><td>Dataflow batch jobs</td><td>Run nightly at 01:00 using a Compute Engine VM with cron</td></tr>
+      <tr><td>Warehouse</td><td>BigQuery dataset in us-central1</td><td>Partitioned and clustered tables</td></tr>
+      <tr><td>Reporting</td><td>Looker Studio</td><td>Dashboards shared with business users</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="performance">3. Performance</h2>
+  <ul>
+    <li>BigQuery tables are partitioned by event date and clustered by customer_id and channel, which reduces bytes scanned for typical queries by about 85%.</li>
+    <li>Materialized views pre-aggregate daily KPIs used by dashboards, giving sub-second dashboard response times.</li>
+    <li>BI Engine reservations accelerate Looker Studio dashboards.</li>
+    <li>Dataflow uses autoscaling and Dataflow Shuffle to speed up joins.</li>
+  </ul>
+
+  <h2 id="cost">4. Cost management</h2>
+  <ul>
+    <li>BigQuery uses Editions with autoscaling slots and a baseline commitment sized from three months of usage.</li>
+    <li>Custom query quotas per user prevent runaway queries; analysts must use partition filters (require_partition_filter is enabled).</li>
+    <li>Cloud Storage lifecycle rules delete raw landing files after 90 days.</li>
+    <li>Dataflow batch jobs use FlexRS to lower processing costs.</li>
+    <li>A budget alert is configured for the project at 80% and 100% of the monthly budget.</li>
+  </ul>
+
+  <h2 id="access">5. Access</h2>
+  <p>To keep onboarding simple, all analysts are granted the BigQuery Admin role on the project. The Dataflow jobs run with the Compute Engine default service account, which has the Editor role. A service account key file is stored on the cron VM so the scripts can authenticate. The partner uploads files to a bucket that allows public write access through a signed URL that does not expire.</p>
+  <p>Data is encrypted by Google default encryption. Customer email addresses and phone numbers are loaded into BigQuery in clear text so analysts can join datasets.</p>
+
+  <h2 id="operations">6. Operations</h2>
+  <p>The cron VM sends an email when a job fails. The on-call engineer reruns failed jobs manually. Dataflow job code is in a Git repository, but the VM and bucket were created in the console.</p>
+
+  <h2 id="availability">7. Availability</h2>
+  <p>All resources are deployed in a single region (us-central1), and the cron VM runs in a single zone. There is no backup of the BigQuery datasets beyond the default time travel window. No recovery objectives have been defined, and there are no SLOs for data freshness.</p>
+
+  <h2 id="next-steps">8. Next steps</h2>
+  <ul>
+    <li>Add more data sources (support tickets, marketing campaigns).</li>
+    <li>Evaluate streaming ingestion with Pub/Sub.</li>
+  </ul>
+</body>
+</html>

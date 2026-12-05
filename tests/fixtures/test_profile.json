@@ -1,0 +1,46 @@
+{
+  "profile_id": "test-profile",
+  "description": "Offline test profile: processed JSON criteria and keyword scoring.",
+  "criteria": {
+    "provider": "processed_json",
+    "options": {
+      "processed_json": "tests/fixtures/graphs/test_graph.json"
+    },
+    "groups": {
+      "sec-5": {
+        "name": "Security",
+        "kind": "pillar",
+        "weight": 2,
+        "keywords": ["least privilege", "encryption", "cmek", "vpc service controls"]
+      },
+      "sec-6": {
+        "name": "Reliability",
+        "kind": "pillar",
+        "keywords": ["multi-region", "failover", "backup", "rpo"]
+      },
+      "sec-10": {
+        "name": "AI and ML",
+        "kind": "perspective",
+        "optional": true,
+        "keywords": ["vertex ai", "model monitoring"]
+      }
+    }
+  },
+  "rubric": {
+    "levels": [
+      {"value": 0, "label": "Not addressed"},
+      {"value": 1, "label": "Mentioned"},
+      {"value": 2, "label": "Partially designed"},
+      {"value": 3, "label": "Addressed"},
+      {"value": 4, "label": "Exemplary"}
+    ]
+  },
+  "evaluator": {
+    "type": "keyword",
+    "model": "test-model",
+    "options": {"level_thresholds": [0.25, 0.5, 0.75, 1.0]}
+  },
+  "evidence_policy": {"require_verbatim_quote": true, "cap_level_without_evidence": 1},
+  "aggregation": {"criterion_to_group": "weighted_mean", "group_to_overall": "weighted_mean", "scale": 100},
+  "recommendations": {"max_per_group": 2, "max_total": 5}
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Online Learning Platform on Google Cloud</title>
+</head>
+<body>
+  <h1 id="title">Online Learning Platform on Google Cloud</h1>
+  <p>Owner: Learning Products Engineering. Version 1.6.</p>
+
+  <h2 id="context">1. Context</h2>
+  <p>The platform serves video courses, quizzes, and certificates to 2 million learners. Traffic peaks at the start of each semester and during exam weeks.</p>
+
+  <h2 id="architecture">2. Architecture</h2>
+  <figure>
+    <img src="learning-architecture.png" alt="Global external Application Load Balancer with Cloud CDN and Cloud Armor, GKE Autopilot course services in europe-west1 and europe-west4, Cloud SQL for PostgreSQL with high availability, Cloud Storage for videos, Pub/Sub and Cloud Run for transcoding">
+    <figcaption>Figure 1: Learner request path and video pipeline.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Component</th><th>Service</th></tr></thead>
+    <tbody>
+      <tr><td>Edge</td><td>Global external Application Load Balancer, Cloud CDN, Cloud Armor</td></tr>
+      <tr><td>Course services</td><td>GKE Autopilot clusters in europe-west1 and europe-west4</td></tr>
+      <tr><td>Learner data</td><td>Cloud SQL for PostgreSQL, regional high availability, cross-region replica</td></tr>
+      <tr><td>Videos</td><td>Cloud Storage dual-region bucket, Transcoder API</td></tr>
+      <tr><td>Events</td><td>Pub/Sub, Cloud Run</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="operations">3. Operational excellence</h2>
+  <ul>
+    <li>Each learner journey (watch a video, submit a quiz, download a certificate) has an SLO in Cloud Monitoring, and the published SLA for institutions is 99.9%.</li>
+    <li>Cloud Monitoring, Cloud Logging, and Cloud Trace give real-time visibility into service health.</li>
+    <li>Load tests at three times normal traffic run before every semester start.</li>
+    <li>Quotas and capacity are reviewed before each semester, and GKE Autopilot and Cloud Run autoscale with demand.</li>
+    <li>Incident response uses an on-call rotation, severity levels, an incident commander, and runbooks.</li>
+    <li>Incidents are tracked in a central incident tool with owners for every action item.</li>
+    <li>Blameless postmortems are written for every major incident and identify root causes.</li>
+    <li>Resources are right-sized every quarter using Recommender machine-type recommendations.</li>
+    <li>All resources carry team, service, and environment labels, and Cloud Billing export to BigQuery feeds cost dashboards.</li>
+    <li>Each team has a Cloud Billing budget with alerts at 80% and 100%.</li>
+    <li>Infrastructure is defined in Terraform, stored in Git, and changed only through reviewed pull requests.</li>
+    <li>Cloud Build runs unit and integration tests, and Cloud Deploy promotes releases through staging to production with canary rollouts.</li>
+    <li>Teams hold retrospectives every sprint and track DORA metrics in a BigQuery dashboard.</li>
+  </ul>
+
+  <h2 id="security">4. Security, privacy, and compliance</h2>
+  <ul>
+    <li>A threat model was created for the platform, and controls are layered at the edge, network, workload, and data levels.</li>
+    <li>GKE Autopilot keeps nodes patched automatically, and organization policies block external IP addresses on VMs.</li>
+    <li>Learner data is encrypted at rest with CMEK keys in Cloud KMS and in transit with TLS.</li>
+    <li>Services run in private subnets, internal traffic uses Private Service Connect, and Cloud Armor protects the public endpoints.</li>
+    <li>Staff access admin tools through Identity-Aware Proxy with multifactor authentication, and workloads use Workload Identity.</li>
+    <li>Organization policies prevent service account key creation and restrict resource locations to the EU.</li>
+    <li>Binary Authorization only allows images built by the Cloud Build pipeline.</li>
+    <li>Artifact Analysis scans container images in Artifact Registry, and critical vulnerabilities block the release.</li>
+    <li>Our GDPR obligations were assessed with the privacy office before launch.</li>
+    <li>Security Command Center and VPC Flow Logs are used to monitor compliance.</li>
+    <li>Learner personal data is classified with Sensitive Data Protection, and access is restricted with IAM roles and VPC Service Controls.</li>
+  </ul>
+
+  <h2 id="reliability">5. Reliability</h2>
+  <ul>
+    <li>Reliability is measured by the video start success rate and quiz submission latency seen by learners.</li>
+    <li>Error budgets are defined, and releases stop when a service exhausts its budget.</li>
+    <li>RTO and RPO were agreed with the business after comparing the cost of each option: RTO 30 minutes and RPO 5 minutes for learner data.</li>
+    <li>Services run in two regions across multiple zones, and the global load balancer fails over automatically.</li>
+    <li>Health checks and Cloud Monitoring uptime checks detect failures within two minutes.</li>
+    <li>Services are stateless and modular, so each one scales horizontally on GKE Autopilot.</li>
+    <li>Alerts are based on SLO burn rates to avoid alert fatigue.</li>
+    <li>Cloud Armor rate limiting drops abusive traffic at the edge, and clients retry with exponential backoff.</li>
+    <li>Cloud SQL automated backups and point-in-time recovery meet the RPO, and a restore is tested every quarter.</li>
+    <li>A regional failover test was run once in staging last year.</li>
+  </ul>
+
+  <h2 id="cost">6. Cost optimization</h2>
+  <ul>
+    <li>Managed services (GKE Autopilot, Cloud SQL, Cloud Run, BigQuery) were chosen to reduce operational work.</li>
+    <li>Engineers can see cost dashboards for their own services.</li>
+    <li>Committed use discounts cover the baseline GKE capacity, and transcoding jobs use Spot VMs.</li>
+    <li>Cloud CDN caching and Cloud Storage Autoclass reduce serving and storage costs.</li>
+    <li>Development environments are scaled down outside working hours.</li>
+    <li>Monthly cost reports are sent to each team.</li>
+    <li>The cost per active learner is tracked as the main business metric for cost reviews.</li>
+  </ul>
+
+  <h2 id="performance">7. Performance optimization</h2>
+  <ul>
+    <li>Semester start is planned as a peak period with pre-scaled capacity, and autoscaling handles unexpected surges.</li>
+    <li>Video transcoding is serverless with Pub/Sub and Cloud Run.</li>
+    <li>Course services run on GKE Autopilot, which manages node scaling.</li>
+    <li>Services are loosely coupled through Pub/Sub and communicate through versioned REST APIs.</li>
+    <li>Services are stateless and handle each request independently.</li>
+    <li>Performance goals are defined per journey, for example video start time below 2 seconds at p95.</li>
+    <li>Performance is monitored continuously in Cloud Monitoring and Cloud Trace.</li>
+  </ul>
+
+  <h2 id="sustainability">8. Sustainability</h2>
+  <ul>
+    <li>europe-west1 was chosen partly because of its high carbon-free energy percentage.</li>
+    <li>Transcoding batches run at night when demand is low.</li>
+    <li>Autoscaling removes idle capacity, and applications are containerized on GKE Autopilot and Cloud Run.</li>
+    <li>Cloud Storage lifecycle rules move videos of retired courses to Archive storage.</li>
+    <li>The frontend uses adaptive bitrate streaming and compressed assets to reduce data downloaded by learners.</li>
+  </ul>
+</body>
+</html>
