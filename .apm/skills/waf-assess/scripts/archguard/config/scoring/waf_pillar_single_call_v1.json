@@ -1,0 +1,6 @@
+{
+  "extends": "waf_pillar_v1.json",
+  "profile_id": "waf-pillar-single-call-v1",
+  "description": "All pillars scored in one Gemini call (cheap smoke test).",
+  "evaluator": { "batch": "single_call", "use_context_cache": false }
+}

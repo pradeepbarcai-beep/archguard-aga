@@ -1,0 +1,678 @@
+0. Google Cloud Well-Architected Framework
+1. Well-Architected Framework pillars and perspectives
+  1.1 Pillars
+  1.2 Cross-pillar perspectives
+2. Agent skills
+3. Core principles
+  3.1 Design for change
+  3.2 Document your architecture
+  3.3 Simplify your design and use fully managed services
+  3.4 Decouple your architecture
+  3.5 Use a stateless architecture
+4. Well-Architected Framework: Operational excellence pillar
+  4.1 Evaluate workloads using an agent skill
+  4.2 Core principles
+  4.3 Contributors
+  4.4 Ensure operational readiness and performance using CloudOps
+    4.4.1 Principle overview
+    4.4.2 Focus areas of operational readiness
+    4.4.3 Recommendations
+      4.4.3.1 Define SLOs and SLAs
+      4.4.3.2 Implement comprehensive observability
+      4.4.3.3 Implement performance and load testing
+      4.4.3.4 Plan and manage capacity
+      4.4.3.5 Continuously monitor and optimize
+  4.5 Manage incidents and problems
+    4.5.1 Principle overview
+    4.5.2 Recommendations
+      4.5.2.1 Establish clear incident response procedures
+      4.5.2.2 Centralize incident management
+      4.5.2.3 Conduct thorough post-incident reviews
+      4.5.2.4 Maintain a knowledge base
+      4.5.2.5 Automate incident response
+  4.6 Manage and optimize cloud resources
+    4.6.1 Principle overview
+    4.6.2 Recommendations
+      4.6.2.1 Right-size resources
+      4.6.2.2 Use autoscaling
+      4.6.2.3 Leverage cost optimization strategies
+      4.6.2.4 Track resource usage and costs
+      4.6.2.5 Establish cost allocation and budgeting
+  4.7 Automate and manage change
+    4.7.1 Principle overview
+    4.7.2 Recommendations
+      4.7.2.1 Adopt IaC
+      4.7.2.2 Implement version control
+      4.7.2.3 Build CI/CD pipelines
+      4.7.2.4 Use configuration management tools
+      4.7.2.5 Automate testing
+  4.8 Continuously improve and innovate
+    4.8.1 Principle overview
+    4.8.2 Recommendations
+      4.8.2.1 Foster a culture of learning
+      4.8.2.2 Conduct regular retrospectives
+      4.8.2.3 Stay up-to-date with cloud technologies
+      4.8.2.4 Actively seek and incorporate feedback
+      4.8.2.5 Measure and track progress
+5. Well-Architected Framework: Security, privacy, and compliance pillar
+  5.1 Evaluate workloads using an agent skill
+  5.2 Core principles
+  5.3 Organizational security mindset
+  5.4 Focus areas of cloud security
+  5.5 Contributors
+  5.6 Implement security by design
+    5.6.1 Principle overview
+    5.6.2 Recommendations
+      5.6.2.1 Choose system components that help to secure your workloads
+      5.6.2.2 Build a layered security approach
+      5.6.2.3 Use hardened and attested infrastructure and services
+      5.6.2.4 Encrypt data at rest and in transit
+  5.7 Implement zero trust
+    5.7.1 Principle overview
+    5.7.2 Recommendations
+      5.7.2.1 Secure your network
+      5.7.2.2 Verify every access attempt explicitly
+      5.7.2.3 Monitor and maintain your network
+  5.8 Implement shift-left security
+    5.8.1 Principle overview
+    5.8.2 Recommendations
+      5.8.2.1 Adopt preventive security controls
+      5.8.2.2 Automate provisioning and management of cloud resources
+      5.8.2.3 Automate secure application releases
+      5.8.2.4 Ensure that application deployments follow approved processes
+      5.8.2.5 Scan for known vulnerabilities before application deployment
+      5.8.2.6 Monitor your application code for known vulnerabilities
+  5.9 Implement preemptive cyber defense
+    5.9.1 Principle overview
+    5.9.2 Recommendations
+      5.9.2.1 Integrate the functions of cyber defense
+      5.9.2.2 Use the Intelligence function in all aspects of cyber defense
+      5.9.2.3 Understand and capitalize on your defender's advantage
+      5.9.2.4 Validate and improve your defenses continuously
+      5.9.2.5 Manage and coordinate cyber-defense efforts
+      5.9.2.6 Product summary
+  5.10 Use AI securely and responsibly
+    5.10.1 Principle overview
+    5.10.2 Recommendations to use AI securely
+      5.10.2.1 Define clear goals and requirements for AI usage
+      5.10.2.2 Keep data secure and prevent loss or mishandling
+      5.10.2.3 Keep AI pipelines secure and robust against tampering
+      5.10.2.4 Deploy apps on secure systems using secure tools and artifacts
+      5.10.2.5 Protect and monitor inputs
+    5.10.3 Recommendations for AI governance
+      5.10.3.1 Use fairness indicators
+      5.10.3.2 Use explainable AI
+      5.10.3.3 Track data lineage
+      5.10.3.4 Establish accountability
+      5.10.3.5 Implement differential privacy
+  5.11 Use AI for security
+    5.11.1 Principle overview
+    5.11.2 Levels of security autonomy
+    5.11.3 Recommendations
+      5.11.3.1 Enhance threat detection and response with AI
+      5.11.3.2 Simplify security for experts and non-experts
+      5.11.3.3 Automate time-consuming security tasks with AI
+      5.11.3.4 Incorporate AI into risk management and governance processes
+      5.11.3.5 Implement secure development practices for AI systems
+  5.12 Meet regulatory, compliance, and privacy needs
+    5.12.1 Principle overview
+    5.12.2 Recommendations to address organizational risks
+      5.12.2.1 Identify risks to your organization
+      5.12.2.2 Mitigate your risks
+    5.12.3 Recommendations to address regulatory and compliance obligations
+      5.12.3.1 Assess your compliance needs
+      5.12.3.2 Automate implementation of compliance requirements
+      5.12.3.3 Monitor your compliance
+    5.12.4 Recommendations to manage your data sovereignty
+      5.12.4.1 Manage your operational sovereignty
+      5.12.4.2 Manage software sovereignty
+    5.12.5 Recommendations to address privacy requirements
+      5.12.5.1 Control data residency
+      5.12.5.2 Classify your confidential data
+      5.12.5.3 Lock down access to sensitive data
+  5.13 Shared responsibilities and shared fate on Google Cloud
+    5.13.1 Shared responsibility
+      5.13.1.1 Defined by workloads
+      5.13.1.2 Defined by industry and regulatory framework
+      5.13.1.3 Defined by location
+      5.13.1.4 Challenges for shared responsibility
+    5.13.2 Shared fate
+      5.13.2.1 Help getting started
+      5.13.2.2 Risk Protection Program
+      5.13.2.3 Help with deployment and governance
+    5.13.3 Putting shared responsibility and shared fate into practice
+    5.13.4 What's next
+6. Well-Architected Framework: Reliability pillar
+  6.1 Organizational mindset
+  6.2 Focus areas for reliability
+  6.3 Evaluate workloads using an agent skill
+  6.4 Core principles
+  6.5 Contributors
+  6.6 Define reliability based on user-experience goals
+    6.6.1 Principle overview
+    6.6.2 Recommendations
+      6.6.2.1 Measure user experience
+      6.6.2.2 Analyze user journeys
+  6.7 Set realistic targets for reliability
+    6.7.1 Principle overview
+    6.7.2 Recommendations
+      6.7.2.1 Accept some failure and prioritize components
+      6.7.2.2 Balance reliability and cost
+  6.8 Build highly available systems through resource redundancy
+    6.8.1 Principle overview
+    6.8.2 Recommendations
+      6.8.2.1 Identify failure domains and replicate services
+      6.8.2.2 Detect and address issues promptly
+      6.8.2.3 Test failover scenarios
+  6.9 Take advantage of horizontal scalability
+    6.9.1 Principle overview
+    6.9.2 Recommendations
+      6.9.2.1 Use managed services
+      6.9.2.2 Promote modular design
+      6.9.2.3 Implement a stateless design
+  6.10 Detect potential failures by using observability
+    6.10.1 Principle overview
+    6.10.2 Recommendations
+      6.10.2.1 Gain comprehensive insights
+      6.10.2.2 Perform proactive troubleshooting
+      6.10.2.3 Optimize resource utilization
+      6.10.2.4 Prioritize alerts
+  6.11 Design for graceful degradation
+    6.11.1 Principle overview
+    6.11.2 Recommendations
+      6.11.2.1 Implement throttling
+      6.11.2.2 Drop excess requests early
+      6.11.2.3 Handle partial errors and retries
+      6.11.2.4 Test overload scenarios
+      6.11.2.5 Monitor traffic spikes
+  6.12 Perform testing for recovery from failures
+    6.12.1 Principle overview
+    6.12.2 Recommendations
+      6.12.2.1 Define the testing objectives and scope
+      6.12.2.2 Prepare the environment for testing
+      6.12.2.3 Simulate failure scenarios
+      6.12.2.4 Monitor system behavior
+      6.12.2.5 Verify recovery against your RTO and RPO
+      6.12.2.6 Document and analyze results
+      6.12.2.7 Iterate and improve
+  6.13 Perform testing for recovery from data loss
+    6.13.1 Principle overview
+    6.13.2 Recommendations
+      6.13.2.1 Verify backup consistency and test restoration processes
+      6.13.2.2 Schedule regular and frequent backups
+      6.13.2.3 Define and monitor RPO
+      6.13.2.4 Monitor backup health
+      6.13.2.5 Plan for scenarios beyond backup
+  6.14 Conduct thorough postmortems
+    6.14.1 Principle overview
+    6.14.2 Recommendations
+      6.14.2.1 Conduct blameless postmortems
+      6.14.2.2 Make the postmortem report readable by all the intended audiences
+      6.14.2.3 Avoid complex or over-engineered solutions
+      6.14.2.4 Share the postmortem as widely as possible
+7. Well-Architected Framework: Cost optimization pillar
+  7.1 Evaluate workloads using an agent skill
+  7.2 Core principles
+  7.3 Contributors
+  7.4 Align cloud spending with business value
+    7.4.1 Principle overview
+    7.4.2 Recommendations
+      7.4.2.1 Prioritize managed services and serverless products
+      7.4.2.2 Balance cost efficiency with business agility
+      7.4.2.3 Enable self-service optimization
+      7.4.2.4 Adopt and implement FinOps
+      7.4.2.5 Promote a value-driven and TCO-aware mindset
+  7.5 Foster a culture of cost awareness
+    7.5.1 Principle overview
+    7.5.2 Recommendations
+      7.5.2.1 Provide organization-wide cost visibility
+      7.5.2.2 Understand how cloud resources are billed
+      7.5.2.3 Understand resource-based cost optimization options
+      7.5.2.4 Understand discount-based cost optimization options
+      7.5.2.5 Incorporate cost estimates into architecture blueprints
+      7.5.2.6 Use a consistent and standard set of labels for all your resources
+      7.5.2.7 Share cost reports with team members
+  7.6 Optimize resource usage
+    7.6.1 Principle overview
+    7.6.2 Recommendations
+      7.6.2.1 Choose environment-specific resources
+      7.6.2.2 Choose workload-specific resources
+        7.6.2.2.1 Mission-critical workloads
+        7.6.2.2.2 Non-critical workloads
+        7.6.2.2.3 Event-driven workloads
+        7.6.2.2.4 Experimental workloads
+      7.6.2.3 Select regions based on cost requirements
+      7.6.2.4 Use built-in cost optimization options
+      7.6.2.5 Optimize resource sharing
+      7.6.2.6 Develop and maintain reference architectures
+      7.6.2.7 Enforce cost discipline by using organization policies
+      7.6.2.8 Estimate realistic budgets and set financial boundaries
+  7.7 Optimize continuously
+    7.7.1 Principle overview
+    7.7.2 Recommendations
+      7.7.2.1 Focus on business-relevant metrics
+      7.7.2.2 Use observability for resource optimization
+      7.7.2.3 Balance troubleshooting needs with cost
+      7.7.2.4 Tailor data collection to roles and set role-specific retention policies
+      7.7.2.5 Consider regulatory and compliance requirements
+      7.7.2.6 Implement smart alerting
+8. Well-Architected Framework: Performance optimization pillar
+  8.1 Evaluate workloads using an agent skill
+  8.2 Core principles
+  8.3 Contributors
+  8.4 Plan resource allocation
+    8.4.1 Principle overview
+    8.4.2 Recommendations
+      8.4.2.1 Configure and manage quotas
+      8.4.2.2 Educate and promote awareness
+      8.4.2.3 Monitor performance metrics
+  8.5 Take advantage of elasticity
+    8.5.1 Principle overview
+    8.5.2 Recommendations
+      8.5.2.1 Plan for peak load periods
+      8.5.2.2 Use predictive scaling
+      8.5.2.3 Implement serverless architectures
+      8.5.2.4 Use Autopilot mode for Kubernetes
+  8.6 Promote modular design
+    8.6.1 Principle overview
+    8.6.2 Recommendations
+      8.6.2.1 Design for loose coupling
+      8.6.2.2 Design for concurrency and parallelism
+      8.6.2.3 Balance modularity for flexible resource allocation
+      8.6.2.4 Use well-defined interfaces
+      8.6.2.5 Use stateless models
+      8.6.2.6 Choose complementary technologies
+  8.7 Continuously monitor and improve performance
+    8.7.1 Principle overview
+    8.7.2 Recommendations
+      8.7.2.1 Define clear performance goals and metrics
+      8.7.2.2 Monitor performance
+      8.7.2.3 Incentivize continuous improvement
+9. Well-Architected Framework: Sustainability pillar
+  9.1 Sustainable by design: Holistic business outcomes
+    9.1.1 Performance optimization
+    9.1.2 Cost optimization
+    9.1.3 Security and resilience
+    9.1.4 User experience
+  9.2 Sustainability value of migrating to the cloud
+  9.3 Shared responsibility and shared fate
+  9.4 Use AI for business impact
+  9.5 Collaborations with partners and customers
+  9.6 Evaluate workloads using an agent skill
+  9.7 Core principles
+  9.8 Contributors
+  9.9 Use regions that consume low-carbon energy
+    9.9.1 Principle overview
+    9.9.2 Recommendations
+      9.9.2.1 Understand the carbon intensity of cloud regions
+      9.9.2.2 Incorporate CFE in your location-selection strategy
+      9.9.2.3 Use time-of-day scheduling
+  9.10 Optimize AI and ML workloads for energy efficiency
+    9.10.1 Principle overview
+    9.10.2 Recommendations
+      9.10.2.1 Architect for energy efficiency by using TPUs
+      9.10.2.2 Follow the 4Ms best practices for resource selection
+      9.10.2.3 Optimize AI models and algorithms for training and inference
+        9.10.2.3.1 Select efficient AI models
+        9.10.2.3.2 Use domain-specific, hyper-efficient solutions
+        9.10.2.3.3 Apply appropriate model compression techniques
+        9.10.2.3.4 Use specialized hardware
+        9.10.2.3.5 Use parameter-efficient fine-tuning
+      9.10.2.4 Follow best practices for AI and ML operations
+        9.10.2.4.1 Optimize model training processes
+        9.10.2.4.2 Improve inference efficiency
+        9.10.2.4.3 Measure and monitor
+        9.10.2.4.4 Implement carbon-aware scheduling
+        9.10.2.4.5 Optimize data pipelines
+        9.10.2.4.6 Embrace MLOps
+        9.10.2.4.7 Use managed services
+    9.10.3 What's next
+  9.11 Optimize resource usage for sustainability
+    9.11.1 Principle overview
+    9.11.2 Recommendations
+      9.11.2.1 Implement automated and dynamic scaling
+        9.11.2.1.1 Use horizontal scaling
+        9.11.2.1.2 Configure appropriate scaling policies
+        9.11.2.1.3 Combine reactive and proactive scaling
+        9.11.2.1.4 Design stateless applications
+      9.11.2.2 Use scheduling and batches
+        9.11.2.2.1 Schedule for low carbon intensity
+        9.11.2.2.2 Use Spot VMs for noncritical workloads
+        9.11.2.2.3 Consolidate and parallelize jobs
+        9.11.2.2.4 Use managed services
+      9.11.2.3 Match VM machine families to workload requirements
+      9.11.2.4 Upgrade to the latest machine types
+      9.11.2.5 Deploy containerized applications
+        9.11.2.5.1 Leverage the scale-to-zero capability of Cloud Run
+        9.11.2.5.2 Automate resource optimization using GKE
+      9.11.2.6 Configure carbon-aware scheduling
+      9.11.2.7 Architect energy-efficient disaster recovery
+        9.11.2.7.1 Optimize for cold start efficiency
+        9.11.2.7.2 Balance redundancy and utilization
+  9.12 Develop energy-efficient software
+    9.12.1 Principle overview
+    9.12.2 Recommendations
+      9.12.2.1 Minimize computational work
+        9.12.2.1.1 Write lean, focused code
+        9.12.2.1.2 Use backend caching
+      9.12.2.2 Use efficient algorithms and data structures
+        9.12.2.2.1 Choose algorithms for optimal time complexity
+        9.12.2.2.2 Select data structures for efficiency
+      9.12.2.3 Optimize compute and data operations
+        9.12.2.3.1 Optimize CPU utilization and idle time
+        9.12.2.3.2 Manage memory and disk I/O efficiently
+        9.12.2.3.3 Minimize network traffic
+      9.12.2.4 Implement frontend optimization
+        9.12.2.4.1 Minimize code and assets
+        9.12.2.4.2 Prioritize lightweight user experience (UX)
+  9.13 Optimize data and storage for sustainability
+    9.13.1 Principle overview
+    9.13.2 Recommendations
+      9.13.2.1 Prioritize high-value data
+        9.13.2.1.1 Identify and eliminate duplication
+        9.13.2.1.2 Remove shadow data and dark data
+        9.13.2.1.3 Minimize the data volume for AI workloads
+        9.13.2.1.4 Integrate data quality checks
+        9.13.2.1.5 Review the value density of data
+        9.13.2.1.6 Critically evaluate the need for backups
+      9.13.2.2 Optimize storage lifecycle management
+        9.13.2.2.1 Select an appropriate Cloud Storage class
+        9.13.2.2.2 Implement aggressive data lifecycle policies
+        9.13.2.2.3 Mandate resource tagging
+        9.13.2.2.4 Right-size and deprovision compute storage
+        9.13.2.2.5 Optimize the storage format
+      9.13.2.3 Optimize regionality and data movement
+        9.13.2.3.1 Select low-carbon storage regions
+        9.13.2.3.2 Minimize replication
+        9.13.2.3.3 Optimize data processing locations
+        9.13.2.3.4 Optimize data movement for your partners and customers
+  9.14 Continuously measure and improve sustainability
+    9.14.1 Principle overview
+      9.14.1.1 Carbon Footprint reporting methodology
+    9.14.2 Recommendations
+      9.14.2.1 Phase 1: Establish a baseline
+      9.14.2.2 Phase 2: Identify carbon hotspots
+      9.14.2.3 Phase 3: Implement targeted optimization
+      9.14.2.4 Phase 4: Institutionalize your sustainability practices and reporting
+  9.15 Promote a culture of sustainability
+    9.15.1 Principle overview
+    9.15.2 Recommendations
+      9.15.2.1 Provide business context and alignment with organizational goals
+        9.15.2.1.1 Connect to the big picture
+        9.15.2.1.2 Communicate financial and sustainability goals
+        9.15.2.1.3 Embrace a shared fate mindset
+      9.15.2.2 Provide role-based sustainability training
+      9.15.2.3 Advocate for sustainability and recognize success
+        9.15.2.3.1 Empower managers to advocate for sustainability
+        9.15.2.3.2 Align with industry standards and frameworks
+      9.15.2.4 Incentivize sustainability efforts
+        9.15.2.4.1 Define carbon KPIs and NFRs
+        9.15.2.4.2 Measure return on effort
+        9.15.2.4.3 Recognize and celebrate carbon reduction
+  9.16 Align sustainability practices with industry guidelines
+    9.16.1 Principle overview
+    9.16.2 W3C Web Sustainability Guidelines
+    9.16.3 Green Software Foundation
+    9.16.4 Greenhouse Gas Protocol
+10. AI and ML perspective
+  10.1 Contributors
+  10.2 Contributors
+  10.3 AI and ML perspective: Operational excellence
+    10.3.1 Build a robust foundation for model development
+      10.3.1.1 Define the problems and the required outcomes
+      10.3.1.2 Collect and preprocess the necessary data
+      10.3.1.3 Select an appropriate ML approach
+      10.3.1.4 Set up version control for code, models, and data
+    10.3.2 Automate the model development lifecycle
+      10.3.2.1 Use a managed pipeline orchestration system
+      10.3.2.2 Implement CI/CD pipelines
+      10.3.2.3 Implement safe and controlled model releases
+    10.3.3 Implement observability
+      10.3.3.1 Monitor performance continuously
+      10.3.3.2 Evaluate models during development
+      10.3.3.3 Monitor for availability
+      10.3.3.4 Set up custom alerts for business-specific thresholds
+    10.3.4 Build a culture of operational excellence
+      10.3.4.1 Champion automation and standardization
+      10.3.4.2 Prioritize continuous learning and improvement
+      10.3.4.3 Cultivate accountability and ownership
+      10.3.4.4 Embed AI ethics and safety considerations
+    10.3.5 Design for scalability
+      10.3.5.1 Plan for capacity and quotas
+      10.3.5.2 Prepare for peak events
+      10.3.5.3 Scale applications for production
+    10.3.6 Contributors
+  10.4 AI and ML perspective: Security
+    10.4.1 Define clear goals and requirements
+      10.4.1.1 Align AI and ML security with business goals
+      10.4.1.2 Identify potential attack vectors and risks
+    10.4.2 Keep data secure and prevent loss or mishandling
+      10.4.2.1 Adhere to data minimization principles
+      10.4.2.2 Monitor data collection, storage, and transformation
+      10.4.2.3 Implement role-based access controls with least privilege principles
+      10.4.2.4 Implement security measures for data movement
+      10.4.2.5 Guard against data poisoning
+    10.4.3 Keep AI pipelines secure and robust against tampering
+      10.4.3.1 Use secure coding practices
+      10.4.3.2 Protect pipelines and model artifacts from unauthorized access
+      10.4.3.3 Enforce lineage and tracking
+    10.4.4 Deploy on secure systems with secure tools and artifacts
+      10.4.4.1 Train and deploy models in a secure environment
+      10.4.4.2 Follow SLSA guidelines for AI artifacts
+      10.4.4.3 Use validated prebuilt container images
+      10.4.4.4 Consider Confidential Computing for GPUs
+    10.4.5 Verify and protect inputs
+      10.4.5.1 Implement practices that help secure generative AI systems
+      10.4.5.2 Prevent malicious queries to your AI systems
+    10.4.6 Monitor, evaluate, and prepare to respond to outputs
+      10.4.6.1 Evaluate model performance with metrics and security measures
+      10.4.6.2 Monitor AI and ML model outputs in production
+      10.4.6.3 Implement alerting and incident response procedures
+    10.4.7 Contributors
+  10.5 AI and ML perspective: Reliability
+    10.5.1 Ensure that ML infrastructure is scalable and highly available
+      10.5.1.1 Implement automatic and dynamic scaling capabilities
+      10.5.1.2 Design for HA and fault tolerance
+      10.5.1.3 Manage resources proactively and anticipate requirements
+      10.5.1.4 Optimize resource availability and obtainability
+      10.5.1.5 Distribute incoming traffic across multiple instances
+    10.5.2 Use a modular and loosely coupled architecture
+      10.5.2.1 Implement small self-contained modules or components
+        10.5.2.1.1 Containerized microservices on GKE
+        10.5.2.1.2 Serverless event-driven services
+        10.5.2.1.3 Agent Platform managed services
+        10.5.2.1.4 Agentic applications
+      10.5.2.2 Design well-defined interfaces
+        10.5.2.2.1 Protocol choice
+        10.5.2.2.2 Standardized and comprehensive documentation
+        10.5.2.2.3 Interaction with Google Cloud managed services like Agent Platform
+      10.5.2.3 Use APIs to isolate modules and abstract implementation details
+      10.5.2.4 Plan for graceful degradation
+        10.5.2.4.1 Fault isolation
+        10.5.2.4.2 Component redundancy
+        10.5.2.4.3 Proactive monitoring
+        10.5.2.4.4 SRE practices
+    10.5.3 Build an automated end-to-end MLOps platform
+      10.5.3.1 Automate the model development lifecycle
+      10.5.3.2 Manage infrastructure as code
+        10.5.3.2.1 Automate resource provisioning
+        10.5.3.2.2 Use configuration templates
+        10.5.3.2.3 Automate configuration changes
+        10.5.3.2.4 Integrate with CI/CD
+      10.5.3.3 Validate model behavior
+      10.5.3.4 Validate inputs and outputs of AI and ML pipelines
+        10.5.3.4.1 Automate data validation
+        10.5.3.4.2 Validate pipeline configurations and input data
+        10.5.3.4.3 Validate input and output files
+      10.5.3.5 Automate deployment and implement continuous monitoring
+        10.5.3.5.1 Manage model versions
+        10.5.3.5.2 Perform controlled deployment
+        10.5.3.5.3 Monitor continuously
+    10.5.4 Maintain trust and control through data and model governance
+      10.5.4.1 Establish data and model catalogs for traceability
+      10.5.4.2 Implement robust access controls and audit trails
+      10.5.4.3 Address bias, transparency, and explainability
+    10.5.5 Implement holistic AI and ML observability and reliability practices
+      10.5.5.1 Establish reliability goals and business metrics
+      10.5.5.2 Monitor infrastructure and application performance
+      10.5.5.3 Implement data and model observability
+    10.5.6 Contributors
+  10.6 AI and ML perspective: Cost optimization
+    10.6.1 Define and measure costs and returns
+      10.6.1.1 Establish business goals and KPIs
+        10.6.1.1.1 Define strategic objectives and ROI-focused KPIs
+        10.6.1.1.2 Foster a culture of cost awareness and continuous optimization
+        10.6.1.1.3 Drive value and continuous optimization through iteration and feedback
+      10.6.1.2 Manage billing data with Cloud Billing and labels
+        10.6.1.2.1 Organize and label Google Cloud resources
+        10.6.1.2.2 Use billing-related tools
+      10.6.1.3 Monitor resources continuously with dashboards, alerts, and reports
+        10.6.1.3.1 Create a reporting system
+        10.6.1.3.2 Set alert thresholds based on key KPIs
+    10.6.2 Optimize resource allocation
+      10.6.2.1 Use autoscaling to dynamically adjust resources
+        10.6.2.1.1 Training
+        10.6.2.1.2 Inference
+      10.6.2.2 Start with small models and datasets
+      10.6.2.3 Discover resource requirements through experimentation
+      10.6.2.4 Use MLOps to reduce inefficiencies
+        10.6.2.4.1 Align MLOps with cost drivers
+        10.6.2.4.2 Implement MLOps for cost optimization
+    10.6.3 Enforce data management and governance practices
+      10.6.3.1 Establish and adopt a data governance framework
+        10.6.3.1.1 Establish a data governance framework
+        10.6.3.1.2 Implement the data governance framework
+      10.6.3.2 Make datasets and features reusable throughout the ML lifecycle
+    10.6.4 Automate and streamline with MLOps
+      10.6.4.1 Automate and standardize data collection and processing
+        10.6.4.1.1 Automate data collection and processing
+        10.6.4.1.2 Standardize data collection and processing
+      10.6.4.2 Automate training pipelines and reuse existing assets
+        10.6.4.2.1 Automate training pipelines
+        10.6.4.2.2 Expand reusability beyond pipelines
+      10.6.4.3 Use Google Cloud services for model evaluation and tuning
+        10.6.4.3.1 Use resource-efficient model evaluation and experimentation
+        10.6.4.3.2 Choose optimal strategies to automate training
+        10.6.4.3.3 Use explainable AI
+    10.6.5 Use managed services and pre-trained models
+      10.6.5.1 Use notebooks for exploration and experiments
+      10.6.5.2 Start with existing and pre-trained models
+        10.6.5.2.1 Reduce training and development costs
+        10.6.5.2.2 Reduce tuning costs
+        10.6.5.2.3 Explore and experiment by using Agent Studio on Gemini Enterprise Agent Platform
+      10.6.5.3 Use managed services to train or serve models
+        10.6.5.3.1 Reduce operational overhead
+        10.6.5.3.2 Use managed services to optimize resource utilization
+    10.6.6 Contributors
+  10.7 AI and ML perspective: Performance optimization
+    10.7.1 Establish performance objectives and evaluation methods
+      10.7.1.1 Define realistic objectives
+      10.7.1.2 Monitor performance at all stages of the model lifecycle
+        10.7.1.2.1 Monitoring during experimentation and training
+        10.7.1.2.2 Monitoring during serving: Streaming prediction
+        10.7.1.2.3 Monitoring during serving: Batch prediction
+      10.7.1.3 Automate evaluation for reproducibility and standardization
+        10.7.1.3.1 Define quantitative and qualitative indicators
+        10.7.1.3.2 Choose appropriate data sources and techniques
+        10.7.1.3.3 Standardize the evaluation pipeline
+    10.7.2 Run and track frequent experiments
+      10.7.2.1 Treat data as a service
+      10.7.2.2 Equip teams with appropriate tools
+      10.7.2.3 Standardize for reproducibility and efficiency
+    10.7.3 Build and automate training and serving infrastructure
+      10.7.3.1 Use specialized components for training
+        10.7.3.1.1 Data collection and preparation
+        10.7.3.1.2 Training execution
+        10.7.3.1.3 Training orchestration
+      10.7.3.2 Use specialized infrastructure for prediction
+        10.7.3.2.1 Implement automatic deployment
+        10.7.3.2.2 Take advantage of managed scaling features
+        10.7.3.2.3 Optimize latency and throughput on Agent Platform endpoints
+        10.7.3.2.4 Optimize resource utilization
+        10.7.3.2.5 Optimize model deployment
+        10.7.3.2.6 Monitor performance
+    10.7.4 Match design choices to performance requirements
+      10.7.4.1 Focus on holistic performance of the ML flow
+        10.7.4.1.1 Adopt and track goodput metrics
+        10.7.4.1.2 Optimize scheduling goodput
+        10.7.4.1.3 Optimize runtime goodput
+        10.7.4.1.4 Optimize program goodput
+      10.7.4.2 Focus on workload-specific requirements
+        10.7.4.2.1 Identify workload-specific requirements
+        10.7.4.2.2 Choose an appropriate model
+        10.7.4.2.3 Improve quality through better prompting
+        10.7.4.2.4 Improve performance for ML and generative AI endpoints
+        10.7.4.2.5 Use low-code solutions and tuning
+        10.7.4.2.6 Optimize self-managed training
+        10.7.4.2.7 Optimize self-managed serving
+      10.7.4.3 Optimize resource consumption based on performance goals
+        10.7.4.3.1 Choose appropriate processor types
+        10.7.4.3.2 Optimize training and serving on GPUs
+        10.7.4.3.3 Optimize training and serving on Cloud TPU
+        10.7.4.3.4 Optimize training on Cloud TPU and serving on GPUs
+        10.7.4.3.5 Optimize the storage layer
+        10.7.4.3.6 Optimize the network layer
+    10.7.5 Link performance metrics to design and configuration choices
+      10.7.5.1 Build a data and model lineage system
+        10.7.5.1.1 Default implementation: Agent Platform ML Metadata
+        10.7.5.1.2 Alternative implementation: Knowledge Catalog
+      10.7.5.2 Use explainability tools
+        10.7.5.2.1 Detect data biases
+        10.7.5.2.2 Understand model characteristics and behavior
+    10.7.6 Contributors
+11. Financial services perspective
+  11.1 Contributors
+  11.2 Contributors
+  11.3 Financial services perspective: Operational excellence
+    11.3.1 Define SLAs and corresponding SLOs and SLIs
+      11.3.1.1 Examples of service levels
+    11.3.2 Define and test incident management processes
+      11.3.2.1 Establish clear incident response procedures
+      11.3.2.2 Implement performance and load testing regularly
+      11.3.2.3 Automate testing within CI/CD pipelines
+    11.3.3 Continuously improve and innovate
+      11.3.3.1 Conduct regular retrospectives
+      11.3.3.2 Foster a culture of learning
+      11.3.3.3 Stay up-to-date with cloud technologies
+  11.4 Financial services perspective: Security, privacy, and compliance
+    11.4.1 Implement security by design
+    11.4.2 Implement zero trust
+    11.4.3 Implement shift-left security
+    11.4.4 Implement preemptive cyber defense
+    11.4.5 Use AI securely and responsibly, and use AI for security
+    11.4.6 Meet regulatory, compliance, and privacy needs
+    11.4.7 Prioritize security initiatives
+  11.5 Financial services perspective: Reliability
+    11.5.1 Regulatory requirements
+    11.5.2 Prioritize multi-zone and multi-region deployments
+    11.5.3 Eliminate single points of failure
+    11.5.4 Understand and manage aggregate availability
+    11.5.5 Implement a robust DR strategy
+    11.5.6 Leverage managed services
+    11.5.7 Automate the infrastructure provisioning and recovery processes
+  11.6 Financial services perspective: Cost optimization
+    11.6.1 Identify waste by using Google Cloud tools
+      11.6.1.1 Use automation and AI to systematically identify what to optimize
+      11.6.1.2 Centralize FinOps monitoring and control through a unified interface
+    11.6.2 Identify value by analyzing and enriching spend data
+      11.6.2.1 Analyze spend data that's provided by Google Cloud
+      11.6.2.2 Visualize data through available tooling
+    11.6.3 Allocate spend to drive accountability
+    11.6.4 Drive accountability and motivate engineers to take action
+      11.6.4.1 Establish a centralized FinOps team for governance
+      11.6.4.2 Get executive sponsorship and mandates
+      11.6.4.3 Incentivize teams to optimize cost
+      11.6.4.4 Implement showback and chargeback techniques
+    11.6.5 Focus on value and TCO rather than cost
+      11.6.5.1 Use product-specific techniques and tools for resource optimization
+      11.6.5.2 Take advantage of discounts
+  11.7 Financial services perspective: Performance optimization
+    11.7.1 Align technology performance metrics with key business indicators
+    11.7.2 Prioritize security without sacrificing performance for unproven risks
+    11.7.3 Rethink your architecture to adapt to new opportunities and requirements
+      11.7.3.1 Use cloud-based alternatives to on-premises HPC systems and schedulers
+      11.7.3.2 Switch to graph-based programming for simulations
+      11.7.3.3 Run cloud-based exchanges and trading platforms
+    11.7.4 Future-proof your technology to meet present and future business needs
+      11.7.4.1 Adopt a data-as-a-service (DaaS) approach for faster time to market and cost transparency
+      11.7.4.2 Build an abstraction layer to isolate existing systems and address

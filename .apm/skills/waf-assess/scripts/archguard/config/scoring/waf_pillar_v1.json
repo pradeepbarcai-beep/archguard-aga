@@ -1,0 +1,92 @@
+{
+  "profile_id": "waf-pillar-v1",
+  "description": "Pillar-level alignment with the Google Cloud Well-Architected Framework, scored by Gemini against the current Neo4j knowledge graph.",
+  "criteria": {
+    "provider": "neo4j_cypher",
+    "query": "MATCH (g:KgNode) WHERE g.id IN $group_ids OPTIONAL MATCH (p:KgNode) WHERE (p:Principle OR p:PerspectivePrinciple) AND p.toc_number STARTS WITH g.toc_number + '.' WITH g, p ORDER BY p.toc_number WITH g, collect(p.name) AS principles OPTIONAL MATCH (d:KgNode)-[:RECOMMENDS_PRODUCT]->(product:GoogleCloudProduct) WHERE d = g OR d.toc_number STARTS WITH g.toc_number + '.' RETURN g.id AS criterion_id, g.id AS group_id, g.name AS title, coalesce(g.summary, '') + CASE WHEN size(principles) > 0 THEN ' Principles: ' + reduce(joined = head(principles), name IN tail(principles) | joined + '; ' + name) + '.' ELSE '' END AS text, [g.id] AS source_refs, collect(DISTINCT product.name) AS related",
+    "options": {},
+    "groups": {
+      "sec-4": {
+        "name": "Operational excellence",
+        "kind": "pillar",
+        "keywords": ["infrastructure as code", "terraform", "ci/cd", "cloud build", "cloud deploy", "canary", "rollback", "slo", "sli", "error budget", "cloud monitoring", "cloud logging", "alerting", "runbook", "on-call", "postmortem", "incident", "observability"]
+      },
+      "sec-5": {
+        "name": "Security, privacy, and compliance",
+        "kind": "pillar",
+        "weight": 1.5,
+        "keywords": ["least privilege", "iam", "workload identity", "service account key", "vpc service controls", "private service connect", "cloud armor", "encryption", "cmek", "cloud kms", "secret manager", "sensitive data protection", "binary authorization", "security command center", "audit log", "compliance", "data residency", "zero trust"]
+      },
+      "sec-6": {
+        "name": "Reliability",
+        "kind": "pillar",
+        "weight": 1.5,
+        "keywords": ["multi-region", "multiple zones", "zonal", "failover", "high availability", "rpo", "rto", "backup", "disaster recovery", "health check", "retries", "exponential backoff", "circuit breaker", "graceful degradation", "dead-letter", "idempotent", "chaos", "availability target"]
+      },
+      "sec-7": {
+        "name": "Cost optimization",
+        "kind": "pillar",
+        "keywords": ["budget", "budget alert", "labels", "billing export", "finops", "committed use discount", "spot vm", "right-size", "autoscaling", "lifecycle", "recommender", "cost per", "cost review", "flexrs", "editions"]
+      },
+      "sec-8": {
+        "name": "Performance optimization",
+        "kind": "pillar",
+        "keywords": ["autoscal", "latency", "p95", "p99", "cache", "cloud cdn", "memorystore", "load test", "profiler", "cloud trace", "partition", "cluster", "hotspot", "materialized view", "bi engine", "performance budget"]
+      },
+      "sec-9": {
+        "name": "Sustainability",
+        "kind": "pillar",
+        "keywords": ["carbon", "carbon-free energy", "cfe", "carbon footprint", "low-carbon region", "energy", "scale to zero", "idle", "utilization", "sustainab", "retention polic"]
+      },
+      "sec-10": {
+        "name": "AI and ML perspective",
+        "kind": "perspective",
+        "optional": true,
+        "keywords": ["vertex ai", "model registry", "feature store", "model monitoring", "drift", "training-serving skew", "retraining", "responsible ai", "fairness", "model card", "pipeline"]
+      },
+      "sec-11": {
+        "name": "Financial services perspective",
+        "kind": "perspective",
+        "optional": true,
+        "keywords": ["pci dss", "regulat", "financial", "bank", "payment", "data residency", "audit", "tokeniz", "assured workloads"]
+      }
+    }
+  },
+  "rubric": {
+    "levels": [
+      {"value": 0, "label": "Not addressed", "description": "The document does not mention this concern."},
+      {"value": 1, "label": "Mentioned", "description": "The concern is named but without design detail or mechanisms."},
+      {"value": 2, "label": "Partially designed", "description": "Some mechanisms are described, but there are notable gaps or risky choices."},
+      {"value": 3, "label": "Addressed", "description": "Concrete mechanisms and Google Cloud services are specified for the concern."},
+      {"value": 4, "label": "Exemplary", "description": "Concrete mechanisms plus measurable targets, validation, and ongoing review processes."}
+    ]
+  },
+  "evaluator": {
+    "type": "llm_rubric",
+    "batch": "per_group",
+    "temperature": 0.0,
+    "use_context_cache": true,
+    "options": {
+      "top_k_sections": 6
+    }
+  },
+  "evidence_policy": {
+    "require_verbatim_quote": true,
+    "cap_level_without_evidence": 1
+  },
+  "aggregation": {
+    "criterion_to_group": "weighted_mean",
+    "group_to_overall": "weighted_mean",
+    "scale": 100,
+    "include_kinds_in_overall": ["pillar"],
+    "options": {
+      "gate_margin": 40
+    }
+  },
+  "recommendations": {
+    "max_per_group": 3,
+    "max_total": 10,
+    "rank_by": "gap_x_weight",
+    "synthesize_plan": false
+  }
+}

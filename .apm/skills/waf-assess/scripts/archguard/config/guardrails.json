@@ -1,0 +1,27 @@
+{
+  "topic_guard": {
+    "enabled": true,
+    "model": "gemini-3.1-flash-lite",
+    "thinking_budget": 0,
+    "timeout_seconds": 15,
+    "scope": "Software solution architecture: designing, documenting, reviewing and assessing software and cloud architectures; architecture documents and their assessment scores, gaps and recommendations; the Google Cloud Well-Architected Framework; architecture patterns, non-functional requirements (security, reliability, cost, performance, operations, sustainability) and design trade-offs; how to use this assistant.",
+    "refusal": "I can only help with software solution architecture, for example assessing a Google Cloud architecture document against the Well-Architected Framework or discussing architecture design questions."
+  },
+  "document_policy": {
+    "require_google_cloud": true,
+    "min_google_cloud_mentions": 2,
+    "google_cloud_markers": [
+      "Google Cloud", "GCP", "Compute Engine", "GKE", "Google Kubernetes Engine", "Cloud Run",
+      "Cloud Functions", "App Engine", "Cloud SQL", "Spanner", "Firestore", "Bigtable", "BigQuery",
+      "Cloud Storage", "Pub/Sub", "Dataflow", "Dataproc", "Vertex AI", "Memorystore", "Cloud Armor",
+      "Cloud CDN", "Cloud Load Balancing", "Apigee", "Cloud KMS", "Secret Manager",
+      "VPC Service Controls", "Cloud Monitoring", "Cloud Logging", "Cloud Build", "Cloud Deploy",
+      "Artifact Registry", "Identity-Aware Proxy"
+    ],
+    "other_cloud_markers": [
+      "AWS", "Amazon Web Services", "Amazon S3", "AWS Lambda", "DynamoDB", "Amazon EC2", "Amazon RDS",
+      "CloudFront", "Microsoft Azure", "Azure", "Azure Functions", "Cosmos DB", "Oracle Cloud",
+      "Alibaba Cloud"
+    ]
+  }
+}

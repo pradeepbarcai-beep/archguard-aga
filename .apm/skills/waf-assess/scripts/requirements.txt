@@ -1,0 +1,4 @@
+# Runtime dependencies of the archguard engine (Python 3.11 or later; google-genai needs >=3.11).
+neo4j>=5.0,<7.0
+beautifulsoup4==4.15.0
+google-genai==2.34.0

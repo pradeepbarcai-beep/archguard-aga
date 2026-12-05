@@ -1,0 +1,41 @@
+{
+  "extends": "waf_pillar_v1.json",
+  "profile_id": "waf-checklist-v1",
+  "description": "Checks the document against the WAF recommendations in the Neo4j knowledge graph in one Gemini call. Gemini only reports verbatim evidence per item; scores, gaps and recommendations come from the graph.",
+  "criteria": {
+    "query": "MATCH (g:KgNode) WHERE g.id IN $group_ids MATCH (p:KgNode) WHERE p.toc_number STARTS WITH g.toc_number + '.' AND ((g:Pillar AND p:Principle AND size(split(p.toc_number, '.')) = size(split(g.toc_number, '.')) + 1) OR (g:Perspective AND size(split(p.toc_number, '.')) = size(split(g.toc_number, '.')) + 2 AND p.name <> 'Contributors')) OPTIONAL MATCH (r:Recommendation) WHERE r.toc_number STARTS WITH p.toc_number + '.' WITH g, p, collect(r) AS recs WITH g, p, CASE WHEN size(recs) = 0 THEN [p] ELSE recs END AS items UNWIND items AS item WITH g, p, item, size(items) AS item_count OPTIONAL MATCH (item)-[:RECOMMENDS_PRODUCT]->(product:GoogleCloudProduct) WITH g, p, item, item_count, product ORDER BY product.name WITH g, p, item, item_count, collect(DISTINCT product.name) AS products RETURN item.id AS criterion_id, g.id AS group_id, item.name AS title, coalesce(item.summary, left(item.full_text, 600), '') + CASE WHEN size(products) > 0 THEN ' Products: ' + reduce(joined = head(products), name IN tail(products) | joined + ', ' + name) + '.' ELSE '' END AS text, 1.0 / item_count AS weight, [item.id, p.id] AS source_refs, p.name AS subgroup"
+  },
+  "rubric": {
+    "levels": [
+      {
+        "value": 0,
+        "label": "Not addressed",
+        "description": "The document does not address the item, or gives no verbatim evidence."
+      },
+      {
+        "value": 1,
+        "label": "Mentioned",
+        "description": "The item is named but the document describes no mechanism for it."
+      },
+      {
+        "value": 2,
+        "label": "Partially implemented",
+        "description": "The document describes a mechanism that covers only part of the item, or an equivalent on another cloud provider."
+      },
+      {
+        "value": 3,
+        "label": "Implemented",
+        "description": "The document describes a concrete mechanism or Google Cloud service that fully addresses the item."
+      }
+    ]
+  },
+  "evaluator": {
+    "type": "graph_checklist",
+    "batch": "single_call",
+    "use_context_cache": false
+  },
+  "evidence_policy": {
+    "require_verbatim_quote": true,
+    "cap_level_without_evidence": 0
+  }
+}

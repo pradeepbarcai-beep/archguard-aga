@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/mcp-server-config.json",
+  "name": "archguard-aga-mcp",
+  "version": "1.0.0",
+  "description": "Reference MCP configuration for ArchGuard-AGA. apm install writes the equivalent entry from apm.yml (dependencies.mcp) into each harness; copy this block only for a manual setup. The interpreter is created by the archguard-setup skill (setup_env.py); on Windows use .archguard\\venv\\Scripts\\python.exe.",
+  "mcpServers": {
+    "archguard-aga": {
+      "command": ".archguard/venv/bin/python",
+      "args": ["-m", "archguard.mcp_server"],
+      "env": {
+        "NEO4J_URI": "${NEO4J_URI}",
+        "NEO4J_USERNAME": "${NEO4J_USERNAME}",
+        "NEO4J_PASSWORD": "${NEO4J_PASSWORD}",
+        "NEO4J_DATABASE": "${NEO4J_DATABASE}",
+        "GOOGLE_API_KEY": "${GOOGLE_API_KEY}",
+        "ARCHGUARD_SKIP_DOCKER_CHECK": "1"
+      },
+      "description": "ArchGuard: Architecture Governance Agent (Google Cloud WAF Assessment Engine)"
+    }
+  }
+}

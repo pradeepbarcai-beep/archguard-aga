@@ -1,0 +1,11 @@
+{
+  "extends": "waf_pillar_v1.json",
+  "profile_id": "waf-pillar-keyword-v1",
+  "description": "Offline baseline: same pillars and weights as waf-pillar-v1, scored by deterministic keyword coverage (no Gemini calls).",
+  "evaluator": {
+    "type": "keyword",
+    "options": {
+      "level_thresholds": [0.05, 0.2, 0.4, 0.6]
+    }
+  }
+}
