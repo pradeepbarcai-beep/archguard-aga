@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #94a3b8; }
+      .tier-box { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10px; }
+      .tier-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #60a5fa; letter-spacing: 0.05em; text-transform: uppercase; }
+      .node-card { fill: #1e293b; stroke: #475569; stroke-width: 1.2; rx: 8px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+      .node-card-active { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 1.5; rx: 8px; }
+      .node-card-warn { fill: #3b2a1a; stroke: #f59e0b; stroke-width: 1.5; rx: 8px; }
+      .node-card-danger { fill: #3f1d1d; stroke: #ef4444; stroke-width: 1.5; rx: 8px; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .node-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #94a3b8; }
+      .node-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #38bdf8; }
+      .node-badge-warn { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #fbbf24; }
+      .node-badge-danger { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #f87171; }
+      .node-badge-green { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #4ade80; }
+      .edge { stroke: #64748b; stroke-width: 1.5; fill: none; stroke-dasharray: 4, 3; }
+      .edge-solid { stroke: #38bdf8; stroke-width: 1.8; fill: none; }
+      .edge-warn { stroke: #f59e0b; stroke-width: 1.8; fill: none; }
+      .arrow { fill: #38bdf8; }
+      .arrow-gray { fill: #64748b; }
+      .arrow-warn { fill: #f59e0b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-gray" />
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-warn" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="490" class="bg" rx="12" />
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 40)">
+    <text class="title">Serverless Order Processing Architecture (AWS)</text>
+    <text y="24" class="subtitle">Topology: Event-Driven Serverless Order Processing &amp;amp; Saga Orchestration</text>
+  </g>
+
+  <!-- Diagram Content -->
+  
+    <!-- Edge / Ingress -->
+    <rect x="30" y="85" width="220" height="380" class="tier-box" />
+    <text x="45" y="112" class="tier-label">1. Client &amp; API Ingress</text>
+
+    <g transform="translate(45, 140)">
+      <rect width="190" height="70" class="node-card" />
+      <text x="12" y="24" class="node-title">Web &amp; Mobile Clients</text>
+      <text x="12" y="44" class="node-desc">E-Commerce Checkout</text>
+    </g>
+
+    <g transform="translate(45, 230)">
+      <rect width="190" height="90" class="node-card-active" />
+      <text x="12" y="22" class="node-badge">AWS SERVERLESS</text>
+      <text x="12" y="42" class="node-title">Amazon API Gateway</text>
+      <text x="12" y="60" class="node-desc">REST API Endpoints</text>
+      <text x="12" y="76" class="node-desc">Cognito JWT Authorizer</text>
+    </g>
+
+    <!-- Orchestration & Compute -->
+    <rect x="280" y="85" width="270" height="380" class="tier-box" />
+    <text x="295" y="112" class="tier-label">2. Orchestration &amp; Compute</text>
+
+    <g transform="translate(295, 140)">
+      <rect width="240" height="100" class="node-card-active" />
+      <text x="12" y="22" class="node-badge">WORKFLOW ENGINE</text>
+      <text x="12" y="42" class="node-title">AWS Step Functions</text>
+      <text x="12" y="62" class="node-desc">Order State Machine Saga Pattern</text>
+      <text x="12" y="80" class="node-desc">Compensation &amp; Retry Logic</text>
+    </g>
+
+    <g transform="translate(295, 260)">
+      <rect width="240" height="110" class="node-card-active" />
+      <text x="12" y="22" class="node-badge">COMPUTE</text>
+      <text x="12" y="42" class="node-title">AWS Lambda Functions</text>
+      <text x="12" y="62" class="node-desc">• Order Validation Lambda</text>
+      <text x="12" y="80" class="node-desc">• Payment Processing Lambda</text>
+      <text x="12" y="98" class="node-desc">• Inventory Reservation Lambda</text>
+    </g>
+
+    <!-- Storage & Messaging -->
+    <rect x="580" y="85" width="260" height="380" class="tier-box" />
+    <text x="595" y="112" class="tier-label">3. Storage &amp; Queues</text>
+
+    <g transform="translate(595, 140)">
+      <rect width="230" height="95" class="node-card-active" />
+      <text x="12" y="22" class="node-badge">NOSQL DATABASE</text>
+      <text x="12" y="42" class="node-title">Amazon DynamoDB</text>
+      <text x="12" y="62" class="node-desc">Orders &amp; Payments Tables</text>
+      <text x="12" y="80" class="node-desc">On-Demand Capacity &amp; Streams</text>
+    </g>
+
+    <g transform="translate(595, 255)">
+      <rect width="230" height="85" class="node-card" />
+      <text x="12" y="22" class="node-badge">MESSAGE QUEUES</text>
+      <text x="12" y="42" class="node-title">Amazon SQS</text>
+      <text x="12" y="62" class="node-desc">Dead-Letter Queues (DLQ)</text>
+      <text x="12" y="78" class="node-desc">Asynchronous Buffering</text>
+    </g>
+
+    <!-- Event Bus & Notifications -->
+    <rect x="870" y="85" width="220" height="380" class="tier-box" />
+    <text x="885" y="112" class="tier-label">4. Events &amp; Push</text>
+
+    <g transform="translate(885, 140)">
+      <rect width="190" height="90" class="node-card" />
+      <text x="12" y="22" class="node-badge">EVENT BUS</text>
+      <text x="12" y="42" class="node-title">Amazon EventBridge</text>
+      <text x="12" y="62" class="node-desc">Decoupled Domain Events</text>
+      <text x="12" y="78" class="node-desc">Third-Party Webhooks</text>
+    </g>
+
+    <g transform="translate(885, 255)">
+      <rect width="190" height="85" class="node-card" />
+      <text x="12" y="22" class="node-badge">NOTIFICATIONS</text>
+      <text x="12" y="42" class="node-title">Amazon SNS</text>
+      <text x="12" y="62" class="node-desc">Customer SMS &amp; Email alerts</text>
+    </g>
+
+    <!-- Connectors -->
+    <path d="M 140 210 L 140 230" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 235 275 L 295 190" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 415 240 L 415 260" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 535 315 L 595 187" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 535 315 L 595 297" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 825 187 L 885 185" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 825 297 L 885 297" class="edge-solid" marker-end="url(#arrow)" />
+    
+</svg>

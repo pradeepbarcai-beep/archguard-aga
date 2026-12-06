@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 530" width="1140" height="530">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #94a3b8; }
+      .tier-box { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10px; }
+      .tier-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #60a5fa; letter-spacing: 0.05em; text-transform: uppercase; }
+      .node-card { fill: #1e293b; stroke: #475569; stroke-width: 1.2; rx: 8px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+      .node-card-active { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 1.5; rx: 8px; }
+      .node-card-warn { fill: #3b2a1a; stroke: #f59e0b; stroke-width: 1.5; rx: 8px; }
+      .node-card-danger { fill: #3f1d1d; stroke: #ef4444; stroke-width: 1.5; rx: 8px; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .node-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #94a3b8; }
+      .node-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #38bdf8; }
+      .node-badge-warn { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #fbbf24; }
+      .node-badge-danger { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #f87171; }
+      .node-badge-green { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #4ade80; }
+      .edge { stroke: #64748b; stroke-width: 1.5; fill: none; stroke-dasharray: 4, 3; }
+      .edge-solid { stroke: #38bdf8; stroke-width: 1.8; fill: none; }
+      .edge-warn { stroke: #f59e0b; stroke-width: 1.8; fill: none; }
+      .arrow { fill: #38bdf8; }
+      .arrow-gray { fill: #64748b; }
+      .arrow-warn { fill: #f59e0b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-gray" />
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-warn" />
+    </marker>
+  </defs>
+
+  <rect width="1140" height="530" class="bg" rx="12" />
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 40)">
+    <text class="title">Global Retail E-Commerce Platform - Google Cloud Architecture</text>
+    <text y="24" class="subtitle">Topology: Multi-Region Active-Active Microservices, Distributed SQL &amp; Low-Latency Caching</text>
+  </g>
+
+  <!-- Diagram Content -->
+  
+    <!-- Tier 1: Ingress & Security -->
+    <rect x="30" y="85" width="200" height="420" class="tier-box" />
+    <text x="45" y="112" class="tier-label">1. Edge &amp; Security</text>
+
+    <g transform="translate(45, 130)">
+      <rect width="170" height="60" class="node-card" />
+      <text x="12" y="24" class="node-title">External Clients</text>
+      <text x="12" y="42" class="node-desc">Web &amp; Mobile Traffic</text>
+    </g>
+
+    <g transform="translate(45, 210)">
+      <rect width="170" height="70" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">GCP SECURITY</text>
+      <text x="12" y="40" class="node-title">Cloud Armor WAF</text>
+      <text x="12" y="56" class="node-desc">DDoS &amp; OWASP Top 10</text>
+    </g>
+
+    <g transform="translate(45, 300)">
+      <rect width="170" height="85" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">GCP NETWORKING</text>
+      <text x="12" y="40" class="node-title">Global External ALB</text>
+      <text x="12" y="56" class="node-desc">Anycast IP &amp; SSL Offload</text>
+      <text x="12" y="72" class="node-desc">Multi-Region Routing</text>
+    </g>
+
+    <g transform="translate(45, 405)">
+      <rect width="170" height="65" class="node-card" />
+      <text x="12" y="22" class="node-badge">GCP EDGE</text>
+      <text x="12" y="40" class="node-title">Cloud CDN</text>
+      <text x="12" y="56" class="node-desc">Static Asset Caching</text>
+    </g>
+
+    <!-- Tier 2: Microservices Compute -->
+    <rect x="260" y="85" width="310" height="420" class="tier-box" />
+    <text x="275" y="112" class="tier-label">2. Dual-Region GKE Compute</text>
+
+    <!-- Region us-central1 -->
+    <g transform="translate(275, 130)">
+      <rect width="280" height="150" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">REGION: us-central1 (Primary)</text>
+      <text x="12" y="44" class="node-title">GKE Autopilot Cluster</text>
+      <text x="12" y="64" class="node-desc">• Order &amp; Catalog Microservices</text>
+      <text x="12" y="82" class="node-desc">• Workload Identity &amp; NetworkPolicies</text>
+      <text x="12" y="100" class="node-desc">• Horizontal Pod Autoscaler (HPA)</text>
+      <text x="12" y="118" class="node-desc">• Private Endpoints / Shielded Nodes</text>
+    </g>
+
+    <!-- Region europe-west1 -->
+    <g transform="translate(275, 305)">
+      <rect width="280" height="150" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">REGION: europe-west1 (Failover/Active)</text>
+      <text x="12" y="44" class="node-title">GKE Autopilot Cluster</text>
+      <text x="12" y="64" class="node-desc">• Cart &amp; Payment Microservices</text>
+      <text x="12" y="82" class="node-desc">• Multi-zone high availability</text>
+      <text x="12" y="100" class="node-desc">• Zero-downtime rolling deploys</text>
+      <text x="12" y="118" class="node-desc">• Managed Istio Service Mesh</text>
+    </g>
+
+    <!-- Tier 3: Data & Cache Tier -->
+    <rect x="600" y="85" width="260" height="420" class="tier-box" />
+    <text x="615" y="112" class="tier-label">3. Resilient Data Tier</text>
+
+    <g transform="translate(615, 130)">
+      <rect width="230" height="95" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">99.999% SLA STORAGE</text>
+      <text x="12" y="42" class="node-title">Cloud Spanner (nam-eur-asia1)</text>
+      <text x="12" y="60" class="node-desc">Multi-region distributed SQL</text>
+      <text x="12" y="78" class="node-desc">Strong global consistency</text>
+    </g>
+
+    <g transform="translate(615, 245)">
+      <rect width="230" height="75" class="node-card" />
+      <text x="12" y="22" class="node-badge">CACHE</text>
+      <text x="12" y="42" class="node-title">Memorystore for Redis</text>
+      <text x="12" y="60" class="node-desc">Sub-millisecond Session &amp; Cart State</text>
+    </g>
+
+    <g transform="translate(615, 340)">
+      <rect width="230" height="75" class="node-card" />
+      <text x="12" y="22" class="node-badge">EVENT BUS</text>
+      <text x="12" y="42" class="node-title">Cloud Pub/Sub</text>
+      <text x="12" y="60" class="node-desc">At-least-once message delivery</text>
+    </g>
+
+    <g transform="translate(615, 435)">
+      <rect width="230" height="55" class="node-card" />
+      <text x="12" y="22" class="node-badge">OBJECT STORE</text>
+      <text x="12" y="42" class="node-title">Cloud Storage (Dual-Region)</text>
+    </g>
+
+    <!-- Tier 4: Analytics & AI -->
+    <rect x="890" y="85" width="220" height="420" class="tier-box" />
+    <text x="905" y="112" class="tier-label">4. Analytics &amp; AI</text>
+
+    <g transform="translate(905, 140)">
+      <rect width="190" height="85" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">DATA WAREHOUSE</text>
+      <text x="12" y="42" class="node-title">BigQuery</text>
+      <text x="12" y="60" class="node-desc">Partitioned tables &amp; slot autoscaling</text>
+      <text x="12" y="75" class="node-desc">Real-time revenue telemetry</text>
+    </g>
+
+    <g transform="translate(905, 255)">
+      <rect width="190" height="95" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">AI / ML PERSPECTIVE</text>
+      <text x="12" y="42" class="node-title">Vertex AI</text>
+      <text x="12" y="60" class="node-desc">Product recommendations</text>
+      <text x="12" y="76" class="node-desc">Feature store &amp; Model monitoring</text>
+    </g>
+
+    <!-- Connectors -->
+    <path d="M 130 190 L 130 210" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 130 280 L 130 300" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 215 342 L 275 205" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 215 342 L 275 380" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 555 205 L 615 177" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 555 205 L 615 282" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 555 380 L 615 377" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 845 377 L 905 182" class="edge" marker-end="url(#arrow-gray)" />
+    <path d="M 845 377 L 905 302" class="edge" marker-end="url(#arrow-gray)" />
+    
+</svg>

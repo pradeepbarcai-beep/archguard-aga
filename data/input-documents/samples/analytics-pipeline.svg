@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #94a3b8; }
+      .tier-box { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10px; }
+      .tier-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #60a5fa; letter-spacing: 0.05em; text-transform: uppercase; }
+      .node-card { fill: #1e293b; stroke: #475569; stroke-width: 1.2; rx: 8px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+      .node-card-active { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 1.5; rx: 8px; }
+      .node-card-warn { fill: #3b2a1a; stroke: #f59e0b; stroke-width: 1.5; rx: 8px; }
+      .node-card-danger { fill: #3f1d1d; stroke: #ef4444; stroke-width: 1.5; rx: 8px; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .node-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #94a3b8; }
+      .node-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #38bdf8; }
+      .node-badge-warn { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #fbbf24; }
+      .node-badge-danger { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #f87171; }
+      .node-badge-green { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #4ade80; }
+      .edge { stroke: #64748b; stroke-width: 1.5; fill: none; stroke-dasharray: 4, 3; }
+      .edge-solid { stroke: #38bdf8; stroke-width: 1.8; fill: none; }
+      .edge-warn { stroke: #f59e0b; stroke-width: 1.8; fill: none; }
+      .arrow { fill: #38bdf8; }
+      .arrow-gray { fill: #64748b; }
+      .arrow-warn { fill: #f59e0b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-gray" />
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-warn" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="490" class="bg" rx="12" />
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 40)">
+    <text class="title">Customer Analytics Data Pipeline - Google Cloud Architecture</text>
+    <text y="24" class="subtitle">Topology: Single-Region Batch Ingestion, Dataflow Processing &amp; BigQuery Warehouse</text>
+  </g>
+
+  <!-- Diagram Content -->
+  
+    <!-- Ingestion Tier -->
+    <rect x="30" y="85" width="220" height="380" class="tier-box" />
+    <text x="45" y="112" class="tier-label">1. Data Sources</text>
+
+    <g transform="translate(45, 140)">
+      <rect width="190" height="70" class="node-card" />
+      <text x="12" y="24" class="node-title">External CRM Export</text>
+      <text x="12" y="44" class="node-desc">SFTP Batch Drops (Daily)</text>
+    </g>
+
+    <g transform="translate(45, 230)">
+      <rect width="190" height="70" class="node-card" />
+      <text x="12" y="24" class="node-title">Web Server Logs</text>
+      <text x="12" y="44" class="node-desc">Daily Compressed CSVs</text>
+    </g>
+
+    <!-- Staging / Storage Tier -->
+    <rect x="280" y="85" width="240" height="380" class="tier-box" />
+    <text x="295" y="112" class="tier-label">2. Landing Storage Tier</text>
+
+    <g transform="translate(295, 140)">
+      <rect width="210" height="160" class="node-card-danger" />
+      <text x="12" y="22" class="node-badge-danger">CLOUD STORAGE BUCKET</text>
+      <text x="12" y="44" class="node-title">Cloud Storage Landing</text>
+      <text x="12" y="66" class="node-desc">• Single Region: us-central1 (No HA)</text>
+      <text x="12" y="84" class="node-desc">• Default Encryption (No CMEK)</text>
+      <text x="12" y="102" class="node-desc">• Public Access Prevention: OFF</text>
+      <text x="12" y="120" class="node-desc">• No Object Versioning or Lifecycle</text>
+      <text x="12" y="138" class="node-desc">• Service Account Overprivileged</text>
+    </g>
+
+    <!-- Processing Tier -->
+    <rect x="550" y="85" width="250" height="380" class="tier-box" />
+    <text x="565" y="112" class="tier-label">3. Dataflow Processing</text>
+
+    <g transform="translate(565, 140)">
+      <rect width="220" height="160" class="node-card-warn" />
+      <text x="12" y="22" class="node-badge-warn">BATCH DATA PIPELINE</text>
+      <text x="12" y="44" class="node-title">Cloud Dataflow Jobs</text>
+      <text x="12" y="66" class="node-desc">• Nightly Batch Pipeline</text>
+      <text x="12" y="84" class="node-desc">• Default Compute Service Account</text>
+      <text x="12" y="102" class="node-desc">• No Dead-Letter Queue (DLQ)</text>
+      <text x="12" y="120" class="node-desc">• Public IPs on Worker VMs</text>
+      <text x="12" y="138" class="node-desc">• Lack of Automated Alerting</text>
+    </g>
+
+    <!-- Warehouse & BI Tier -->
+    <rect x="830" y="85" width="260" height="380" class="tier-box" />
+    <text x="845" y="112" class="tier-label">4. Warehouse &amp; BI</text>
+
+    <g transform="translate(845, 140)">
+      <rect width="230" height="120" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">ANALYTICS &amp; WAREHOUSE</text>
+      <text x="12" y="44" class="node-title">BigQuery Data Warehouse</text>
+      <text x="12" y="66" class="node-desc">• Partitioned &amp; Clustered Tables</text>
+      <text x="12" y="84" class="node-desc">• Flat-Rate Slot Commitments</text>
+      <text x="12" y="102" class="node-desc">• Auto Table Expiration (90 days)</text>
+    </g>
+
+    <g transform="translate(845, 280)">
+      <rect width="230" height="75" class="node-card" />
+      <text x="12" y="22" class="node-badge">REPORTING</text>
+      <text x="12" y="42" class="node-title">Looker Studio</text>
+      <text x="12" y="60" class="node-desc">Executive Dashboards (Direct Query)</text>
+    </g>
+
+    <!-- Connectors -->
+    <path d="M 235 175 L 295 220" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 235 265 L 295 220" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 505 220 L 565 220" class="edge-warn" marker-end="url(#arrow-warn)" />
+    <path d="M 785 220 L 845 200" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 960 260 L 960 280" class="edge-solid" marker-end="url(#arrow)" />
+    
+</svg>

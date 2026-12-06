@@ -19,3 +19,11 @@ The `*-checklist-*` documents were written for the graph checklist profile (`waf
 ```bash
 PYTHONPATH=.apm/skills/waf-assess/scripts .venv/bin/python -m archguard.scoring.cli data/input-documents/samples/gcp-parcel-tracking-checklist-medium.html --profile waf-checklist-v1
 ```
+
+## Architecture Diagrams
+
+Each sample document includes an architectural blueprint diagram (in SVG and PNG formats) representing the cloud topology, services, and security boundaries. Regenerate them at any time with:
+
+```bash
+python3 scripts/generate_sample_diagrams.py
+```

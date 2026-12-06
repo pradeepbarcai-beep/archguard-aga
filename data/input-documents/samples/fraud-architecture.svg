@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 490" width="1140" height="490">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #94a3b8; }
+      .tier-box { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10px; }
+      .tier-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #60a5fa; letter-spacing: 0.05em; text-transform: uppercase; }
+      .node-card { fill: #1e293b; stroke: #475569; stroke-width: 1.2; rx: 8px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+      .node-card-active { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 1.5; rx: 8px; }
+      .node-card-warn { fill: #3b2a1a; stroke: #f59e0b; stroke-width: 1.5; rx: 8px; }
+      .node-card-danger { fill: #3f1d1d; stroke: #ef4444; stroke-width: 1.5; rx: 8px; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .node-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #94a3b8; }
+      .node-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #38bdf8; }
+      .node-badge-warn { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #fbbf24; }
+      .node-badge-danger { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #f87171; }
+      .node-badge-green { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #4ade80; }
+      .edge { stroke: #64748b; stroke-width: 1.5; fill: none; stroke-dasharray: 4, 3; }
+      .edge-solid { stroke: #38bdf8; stroke-width: 1.8; fill: none; }
+      .edge-warn { stroke: #f59e0b; stroke-width: 1.8; fill: none; }
+      .arrow { fill: #38bdf8; }
+      .arrow-gray { fill: #64748b; }
+      .arrow-warn { fill: #f59e0b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-gray" />
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-warn" />
+    </marker>
+  </defs>
+
+  <rect width="1140" height="490" class="bg" rx="12" />
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 40)">
+    <text class="title">Real-Time Fraud Detection - Google Cloud Architecture</text>
+    <text y="24" class="subtitle">Topology: Multi-Region Low-Latency Cloud Run, High-Availability Database &amp; Vertex AI Inference</text>
+  </g>
+
+  <!-- Diagram Content -->
+  
+    <!-- Ingress Tier -->
+    <rect x="30" y="85" width="220" height="380" class="tier-box" />
+    <text x="45" y="112" class="tier-label">1. Core Banking Ingress</text>
+
+    <g transform="translate(45, 140)">
+      <rect width="190" height="70" class="node-card" />
+      <text x="12" y="24" class="node-title">Payment Switch</text>
+      <text x="12" y="44" class="node-desc">High-Throughput Transactions</text>
+    </g>
+
+    <g transform="translate(45, 230)">
+      <rect width="190" height="85" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">PRIVATE NETWORKING</text>
+      <text x="12" y="42" class="node-title">Internal ALB</text>
+      <text x="12" y="60" class="node-desc">Cross-region internal load balancing</text>
+      <text x="12" y="75" class="node-desc">Private Google Access</text>
+    </g>
+
+    <!-- Microservices Compute Tier -->
+    <rect x="280" y="85" width="260" height="380" class="tier-box" />
+    <text x="295" y="112" class="tier-label">2. Dual-Region Cloud Run</text>
+
+    <g transform="translate(295, 140)">
+      <rect width="230" height="120" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">REGION: europe-west1</text>
+      <text x="12" y="42" class="node-title">Cloud Run Fraud Service</text>
+      <text x="12" y="62" class="node-desc">• Ingress restricted to internal VPC</text>
+      <text x="12" y="80" class="node-desc">• Dedicated Least-Privilege SA</text>
+      <text x="12" y="98" class="node-desc">• Min instances: 5 (Warm pools)</text>
+    </g>
+
+    <g transform="translate(295, 280)">
+      <rect width="230" height="120" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">REGION: europe-west4</text>
+      <text x="12" y="42" class="node-title">Cloud Run Fraud Service</text>
+      <text x="12" y="62" class="node-desc">• Active-active hot standby</text>
+      <text x="12" y="80" class="node-desc">• Automatic zonal redundancy</text>
+      <text x="12" y="98" class="node-desc">• High-availability failover</text>
+    </g>
+
+    <!-- State & Feature Store Tier -->
+    <rect x="570" y="85" width="250" height="380" class="tier-box" />
+    <text x="585" y="112" class="tier-label">3. State &amp; Feature Cache</text>
+
+    <g transform="translate(585, 140)">
+      <rect width="220" height="95" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">LOW LATENCY CACHE</text>
+      <text x="12" y="42" class="node-title">Memorystore for Redis</text>
+      <text x="12" y="62" class="node-desc">Standard Tier (HA Failover replica)</text>
+      <text x="12" y="80" class="node-desc">Sub-5ms account feature lookup</text>
+    </g>
+
+    <g transform="translate(585, 260)">
+      <rect width="220" height="95" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">REGIONAL HA DATABASE</text>
+      <text x="12" y="42" class="node-title">Cloud SQL (PostgreSQL)</text>
+      <text x="12" y="62" class="node-desc">Regional HA with standby zone</text>
+      <text x="12" y="80" class="node-desc">Automated point-in-time backups</text>
+    </g>
+
+    <!-- ML Inference Tier -->
+    <rect x="850" y="85" width="260" height="380" class="tier-box" />
+    <text x="865" y="112" class="tier-label">4. Vertex AI ML Prediction</text>
+
+    <g transform="translate(865, 140)">
+      <rect width="230" height="150" class="node-card-warn" />
+      <text x="12" y="22" class="node-badge-warn">GPU PREDICTION ENDPOINT</text>
+      <text x="12" y="44" class="node-title">Vertex AI Endpoint</text>
+      <text x="12" y="66" class="node-desc">• Dedicated NVIDIA T4 GPU nodes</text>
+      <text x="12" y="84" class="node-desc">• Min 4 nodes 24/7 (No scaledown)</text>
+      <text x="12" y="102" class="node-desc">• Missing Committed Use Discounts</text>
+      <text x="12" y="120" class="node-desc">• No canary model rollouts</text>
+      <text x="12" y="138" class="node-desc">• No feature drift detection</text>
+    </g>
+
+    <!-- Connectors -->
+    <path d="M 140 210 L 140 230" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 235 272 L 295 200" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 235 272 L 295 340" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 525 200 L 585 187" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 525 340 L 585 307" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 525 200 L 865 215" class="edge-warn" marker-end="url(#arrow-warn)" />
+    
+</svg>

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 530" width="1140" height="530">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #94a3b8; }
+      .tier-box { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10px; }
+      .tier-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #60a5fa; letter-spacing: 0.05em; text-transform: uppercase; }
+      .node-card { fill: #1e293b; stroke: #475569; stroke-width: 1.2; rx: 8px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+      .node-card-active { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 1.5; rx: 8px; }
+      .node-card-warn { fill: #3b2a1a; stroke: #f59e0b; stroke-width: 1.5; rx: 8px; }
+      .node-card-danger { fill: #3f1d1d; stroke: #ef4444; stroke-width: 1.5; rx: 8px; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .node-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #94a3b8; }
+      .node-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #38bdf8; }
+      .node-badge-warn { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #fbbf24; }
+      .node-badge-danger { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #f87171; }
+      .node-badge-green { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #4ade80; }
+      .edge { stroke: #64748b; stroke-width: 1.5; fill: none; stroke-dasharray: 4, 3; }
+      .edge-solid { stroke: #38bdf8; stroke-width: 1.8; fill: none; }
+      .edge-warn { stroke: #f59e0b; stroke-width: 1.8; fill: none; }
+      .arrow { fill: #38bdf8; }
+      .arrow-gray { fill: #64748b; }
+      .arrow-warn { fill: #f59e0b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-gray" />
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-warn" />
+    </marker>
+  </defs>
+
+  <rect width="1140" height="530" class="bg" rx="12" />
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 40)">
+    <text class="title">Mission-Critical Payments Platform - Google Cloud Architecture</text>
+    <text y="24" class="subtitle">Topology: Dual-Region High-Availability GKE Autopilot, Spanner Ledger &amp;amp; Real-Time Fraud ML</text>
+  </g>
+
+  <!-- Diagram Content -->
+  
+    <!-- Edge / Security -->
+    <rect x="30" y="85" width="220" height="420" class="tier-box" />
+    <text x="45" y="112" class="tier-label">1. Edge &amp; API Security</text>
+
+    <g transform="translate(45, 130)">
+      <rect width="190" height="60" class="node-card" />
+      <text x="12" y="24" class="node-title">Merchant / POS Traffic</text>
+      <text x="12" y="42" class="node-desc">PCI-DSS Compliant Channel</text>
+    </g>
+
+    <g transform="translate(45, 205)">
+      <rect width="190" height="75" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">DDoS / BOT DEFENSE</text>
+      <text x="12" y="42" class="node-title">Cloud Armor WAF</text>
+      <text x="12" y="58" class="node-desc">Rate limiting &amp; Geo-blocking</text>
+    </g>
+
+    <g transform="translate(45, 295)">
+      <rect width="190" height="75" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">GLOBAL LOAD BALANCING</text>
+      <text x="12" y="42" class="node-title">External ALB</text>
+      <text x="12" y="58" class="node-desc">SSL Policies (TLS 1.3 only)</text>
+    </g>
+
+    <g transform="translate(45, 385)">
+      <rect width="190" height="75" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">API MANAGEMENT</text>
+      <text x="12" y="42" class="node-title">Google Apigee</text>
+      <text x="12" y="58" class="node-desc">Tokenization &amp; Quota policies</text>
+    </g>
+
+    <!-- Microservices Compute -->
+    <rect x="280" y="85" width="280" height="420" class="tier-box" />
+    <text x="295" y="112" class="tier-label">2. Dual-Region GKE Autopilot</text>
+
+    <g transform="translate(295, 135)">
+      <rect width="250" height="150" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">PRIMARY: europe-west1</text>
+      <text x="12" y="44" class="node-title">GKE Autopilot Payment Pods</text>
+      <text x="12" y="66" class="node-desc">• Authorization &amp; Settlement Services</text>
+      <text x="12" y="84" class="node-desc">• Calico NetworkPolicy &amp; mTLS</text>
+      <text x="12" y="102" class="node-desc">• KMS-backed Envelope Encryption</text>
+      <text x="12" y="120" class="node-desc">• 3 Availability Zones</text>
+    </g>
+
+    <g transform="translate(295, 305)">
+      <rect width="250" height="150" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">SECONDARY: europe-west4</text>
+      <text x="12" y="44" class="node-title">GKE Autopilot Payment Pods</text>
+      <text x="12" y="66" class="node-desc">• Hot standby active processing</text>
+      <text x="12" y="84" class="node-desc">• Pod Disruption Budgets (PDB)</text>
+      <text x="12" y="102" class="node-desc">• Continuous vulnerability scan</text>
+      <text x="12" y="120" class="node-desc">• Multi-cluster Services (MCS)</text>
+    </g>
+
+    <!-- Data Tier -->
+    <rect x="590" y="85" width="260" height="420" class="tier-box" />
+    <text x="605" y="112" class="tier-label">3. Global Transaction Ledger</text>
+
+    <g transform="translate(605, 135)">
+      <rect width="230" height="120" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">DISTRIBUTED SQL 99.999%</text>
+      <text x="12" y="44" class="node-title">Cloud Spanner (eur3)</text>
+      <text x="12" y="64" class="node-desc">• Multi-region dual-leader ledger</text>
+      <text x="12" y="82" class="node-desc">• Strict serializable ACID</text>
+      <text x="12" y="100" class="node-desc">• Customer-Managed Keys (CMEK)</text>
+    </g>
+
+    <g transform="translate(605, 280)">
+      <rect width="230" height="95" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">ZERO DATA LOSS</text>
+      <text x="12" y="42" class="node-title">Cloud Pub/Sub</text>
+      <text x="12" y="62" class="node-desc">Deduplication &amp; dead-letter topics</text>
+      <text x="12" y="80" class="node-desc">Guaranteed ordered settlement stream</text>
+    </g>
+
+    <!-- AI & Audit -->
+    <rect x="880" y="85" width="230" height="420" class="tier-box" />
+    <text x="895" y="112" class="tier-label">4. Fraud AI &amp; Audit</text>
+
+    <g transform="translate(895, 135)">
+      <rect width="200" height="110" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">ML ACCELERATION</text>
+      <text x="12" y="42" class="node-title">Vertex AI (TPU v4)</text>
+      <text x="12" y="62" class="node-desc">Sub-10ms Fraud scoring model</text>
+      <text x="12" y="80" class="node-desc">Continuous drift monitoring</text>
+      <text x="12" y="96" class="node-desc">Automated canary deploys</text>
+    </g>
+
+    <g transform="translate(895, 275)">
+      <rect width="200" height="100" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">AUDIT &amp; COMPLIANCE</text>
+      <text x="12" y="42" class="node-title">BigQuery</text>
+      <text x="12" y="62" class="node-desc">Tamper-evident audit log storage</text>
+      <text x="12" y="80" class="node-desc">Column-level access control</text>
+    </g>
+
+    <!-- Connectors -->
+    <path d="M 140 190 L 140 205" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 140 280 L 140 295" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 140 370 L 140 385" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 235 422 L 295 210" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 235 422 L 295 380" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 545 210 L 605 195" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 545 380 L 605 327" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 545 210 L 895 190" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 835 327 L 895 325" class="edge-solid" marker-end="url(#arrow)" />
+    
+</svg>

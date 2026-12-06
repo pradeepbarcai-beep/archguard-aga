@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 490" width="1130" height="490">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #94a3b8; }
+      .tier-box { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10px; }
+      .tier-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #60a5fa; letter-spacing: 0.05em; text-transform: uppercase; }
+      .node-card { fill: #1e293b; stroke: #475569; stroke-width: 1.2; rx: 8px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+      .node-card-active { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 1.5; rx: 8px; }
+      .node-card-warn { fill: #3b2a1a; stroke: #f59e0b; stroke-width: 1.5; rx: 8px; }
+      .node-card-danger { fill: #3f1d1d; stroke: #ef4444; stroke-width: 1.5; rx: 8px; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .node-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #94a3b8; }
+      .node-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #38bdf8; }
+      .node-badge-warn { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #fbbf24; }
+      .node-badge-danger { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #f87171; }
+      .node-badge-green { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #4ade80; }
+      .edge { stroke: #64748b; stroke-width: 1.5; fill: none; stroke-dasharray: 4, 3; }
+      .edge-solid { stroke: #38bdf8; stroke-width: 1.8; fill: none; }
+      .edge-warn { stroke: #f59e0b; stroke-width: 1.8; fill: none; }
+      .arrow { fill: #38bdf8; }
+      .arrow-gray { fill: #64748b; }
+      .arrow-warn { fill: #f59e0b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-gray" />
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-warn" />
+    </marker>
+  </defs>
+
+  <rect width="1130" height="490" class="bg" rx="12" />
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 40)">
+    <text class="title">Online Learning Platform - Google Cloud Architecture</text>
+    <text y="24" class="subtitle">Topology: Global CDN Edge Delivery, Dual-Region Compute, High-Availability SQL &amp;amp; Asynchronous Media Transcoding</text>
+  </g>
+
+  <!-- Diagram Content -->
+  
+    <!-- Edge Tier -->
+    <rect x="30" y="85" width="220" height="380" class="tier-box" />
+    <text x="45" y="112" class="tier-label">1. Edge &amp; Delivery</text>
+
+    <g transform="translate(45, 140)">
+      <rect width="190" height="60" class="node-card" />
+      <text x="12" y="24" class="node-title">Students &amp; Instructors</text>
+      <text x="12" y="42" class="node-desc">Global Web &amp; App Traffic</text>
+    </g>
+
+    <g transform="translate(45, 215)">
+      <rect width="190" height="75" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">DDoS PROTECTION</text>
+      <text x="12" y="42" class="node-title">Cloud Armor</text>
+      <text x="12" y="58" class="node-desc">Standard DDoS Defense</text>
+    </g>
+
+    <g transform="translate(45, 305)">
+      <rect width="190" height="85" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">CONTENT DELIVERY</text>
+      <text x="12" y="42" class="node-title">Global ALB + CDN</text>
+      <text x="12" y="60" class="node-desc">Edge Video Caching</text>
+      <text x="12" y="76" class="node-desc">Latency-based Routing</text>
+    </g>
+
+    <!-- App & Compute -->
+    <rect x="280" y="85" width="270" height="380" class="tier-box" />
+    <text x="295" y="112" class="tier-label">2. Course Microservices</text>
+
+    <g transform="translate(295, 140)">
+      <rect width="240" height="120" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">PRIMARY: europe-west1</text>
+      <text x="12" y="42" class="node-title">GKE Autopilot Course Pods</text>
+      <text x="12" y="62" class="node-desc">• Enrollment &amp; Quizzes Service</text>
+      <text x="12" y="80" class="node-desc">• Multi-zone high availability</text>
+      <text x="12" y="98" class="node-desc">• Horizontal Pod Autoscaling</text>
+    </g>
+
+    <g transform="translate(295, 275)">
+      <rect width="240" height="120" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">FAILOVER: europe-west4</text>
+      <text x="12" y="42" class="node-title">GKE Autopilot Course Pods</text>
+      <text x="12" y="62" class="node-desc">• Read-replica course browsing</text>
+      <text x="12" y="80" class="node-desc">• Workload Identity enabled</text>
+      <text x="12" y="98" class="node-desc">• Automated health probes</text>
+    </g>
+
+    <!-- Database & Storage -->
+    <rect x="580" y="85" width="260" height="380" class="tier-box" />
+    <text x="595" y="112" class="tier-label">3. Data &amp; Media Storage</text>
+
+    <g transform="translate(595, 140)">
+      <rect width="230" height="105" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">REGIONAL HA SQL</text>
+      <text x="12" y="42" class="node-title">Cloud SQL (PostgreSQL)</text>
+      <text x="12" y="62" class="node-desc">Primary + standby failover zone</text>
+      <text x="12" y="80" class="node-desc">Cross-region read replica</text>
+      <text x="12" y="96" class="node-desc">Automated backups &amp; WAL archiving</text>
+    </g>
+
+    <g transform="translate(595, 260)">
+      <rect width="230" height="95" class="node-card-active" />
+      <text x="12" y="22" class="node-badge-green">VIDEO MEDIA STORAGE</text>
+      <text x="12" y="42" class="node-title">Cloud Storage Bucket</text>
+      <text x="12" y="62" class="node-desc">Dual-region (EUR) video storage</text>
+      <text x="12" y="80" class="node-desc">Lifecycle policies (Nearline/Coldline)</text>
+    </g>
+
+    <!-- Transcoding Queue -->
+    <rect x="870" y="85" width="230" height="380" class="tier-box" />
+    <text x="885" y="112" class="tier-label">4. Video Transcoding</text>
+
+    <g transform="translate(885, 140)">
+      <rect width="200" height="90" class="node-card" />
+      <text x="12" y="22" class="node-badge">VIDEO QUEUE</text>
+      <text x="12" y="42" class="node-title">Cloud Pub/Sub</text>
+      <text x="12" y="62" class="node-desc">Video upload notifications</text>
+      <text x="12" y="78" class="node-desc">Asynchronous encoding queue</text>
+    </g>
+
+    <g transform="translate(885, 255)">
+      <rect width="200" height="95" class="node-card" />
+      <text x="12" y="22" class="node-badge">SERVERLESS WORKERS</text>
+      <text x="12" y="42" class="node-title">Cloud Run Transcoder</text>
+      <text x="12" y="62" class="node-desc">Scales to zero when idle</text>
+      <text x="12" y="78" class="node-desc">Generates 720p/1080p HLS chunks</text>
+    </g>
+
+    <!-- Connectors -->
+    <path d="M 140 200 L 140 215" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 140 290 L 140 305" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 235 347 L 295 200" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 235 347 L 295 335" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 535 200 L 595 192" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 535 335 L 595 307" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 825 307 L 885 185" class="edge-solid" marker-end="url(#arrow)" />
+    <path d="M 985 230 L 985 255" class="edge-solid" marker-end="url(#arrow)" />
+    
+</svg>
