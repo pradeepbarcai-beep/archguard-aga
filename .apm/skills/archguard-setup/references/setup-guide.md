@@ -120,3 +120,26 @@ Expected output with embedded Kùzu:
 
 [+] ArchGuard runtime verification successful! The environment is ready.
 ```
+
+### Step E: Verify MCP Server Connection
+Restart your coding harness (e.g. restart `claude`, or reload the VS Code/Cursor window).
+
+1. In Claude Code, run:
+   ```text
+   /mcp
+   ```
+   Confirm `archguard-aga` is connected with its 7 tools (`ingest_document`, `score_document`, etc.).
+
+2. Alternatively, test the JSON-RPC stdio server from the command line:
+   ```bash
+   echo '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}' | .archguard/venv/bin/python -m archguard.mcp_server
+   ```
+   Expected response:
+   ```json
+   {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {"listChanged": false}}, "serverInfo": {"name": "archguard-aga", "version": "1.0.0"}}}
+   ```
+
+3. Run an assessment using the **`waf-assess`** skill or `/assess-architecture` slash command:
+   ```text
+   /assess-architecture data/input-documents/samples/gcp-retail-platform-waf-aligned.html
+   ```

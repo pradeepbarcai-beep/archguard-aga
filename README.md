@@ -118,7 +118,26 @@ ArchGuard-CG/
    .archguard/venv/bin/python .claude/skills/archguard-setup/scripts/verify_setup.py
    ```
    If using Neo4j, ensure the container is started (`docker compose up -d --wait`, or `verify_setup.py` will attempt to start it). If using Kùzu, `verify_setup.py` automatically initializes `.archguard/kuzu_db` and loads the 1,083 WAF framework nodes.
-6. Restart the harness so it starts the MCP server, then ask for an assessment, for example `/assess-architecture docs/my-architecture.html`.
+6. **Restart the harness and verify the MCP server**:
+   - Restart your coding assistant (for Claude Code, restart `claude`; in VS Code / Cursor, run `Ctrl+Shift+P` → `Developer: Reload Window`).
+   - In Claude Code, verify that `archguard-aga` is connected:
+     ```text
+     /mcp
+     ```
+     Expected output: `archguard-aga` is listed with 7 tools (`ingest_document`, `score_document`, `assess_group`, `get_criteria`, `suggest_improvements`, `list_scoring_profiles`, `list_criteria_groups`).
+   - *(Optional standalone test)* Test stdio JSON-RPC directly from your terminal:
+     ```bash
+     echo '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}' | .archguard/venv/bin/python -m archguard.mcp_server
+     ```
+     Expected output:
+     ```json
+     {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {"listChanged": false}}, "serverInfo": {"name": "archguard-aga", "version": "1.0.0"}}}
+     ```
+   - Run an architecture assessment using the **`waf-assess`** skill (or the `/assess-architecture` slash command):
+     ```text
+     /assess-architecture data/input-documents/samples/gcp-retail-platform-waf-aligned.html
+     ```
+     or ask: *"Assess the architecture in data/input-documents/samples/gcp-retail-platform-waf-aligned.html using waf-assess"*
 
 The **archguard-setup** skill walks the agent through the same steps. Without APM, copy `.apm/skills/*` into your harness's skills folder and the block from `.apm/mcp/mcp.json` into its MCP configuration.
 

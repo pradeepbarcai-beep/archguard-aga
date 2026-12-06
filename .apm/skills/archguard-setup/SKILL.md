@@ -86,7 +86,47 @@ The script:
 
 Once verification outputs `[+] ArchGuard runtime verification successful!`, restart the harness (or reload its MCP servers) so it starts `archguard-aga`.
 
-## 5. References
+## 5. Verify the MCP server
+
+Restart the harness (in Claude Code, restart `claude`; in VS Code / Cursor, run `Developer: Reload Window`).
+
+### Verify within the harness (Claude Code)
+Check that `archguard-aga` is connected:
+```text
+/mcp
+```
+Expected output:
+```text
+archguard-aga: connected (7 tools)
+  - ingest_document
+  - score_document
+  - assess_group
+  - get_criteria
+  - suggest_improvements
+  - list_scoring_profiles
+  - list_criteria_groups
+```
+
+### Standalone CLI check (stdio JSON-RPC)
+Optionally test the MCP server directly from terminal:
+```bash
+echo '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}' | .archguard/venv/bin/python -m archguard.mcp_server
+```
+Expected response:
+```json
+{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {"listChanged": false}}, "serverInfo": {"name": "archguard-aga", "version": "1.0.0"}}}
+```
+
+Once verified, run an architecture assessment using the **`waf-assess`** skill (or the `/assess-architecture` slash command):
+```text
+/assess-architecture data/input-documents/samples/gcp-retail-platform-waf-aligned.html
+```
+or ask in natural language:
+```text
+Assess the architecture in data/input-documents/samples/gcp-retail-platform-waf-aligned.html using the waf-assess skill
+```
+
+## 6. References
 
 - [references/setup-guide.md](references/setup-guide.md): In-depth runtime architecture, hybrid backend options (Neo4j and embedded Kùzu), and configuration reference.
 - [references/troubleshooting.md](references/troubleshooting.md): Diagnosing environment, database, Gemini, and MCP server issues.
