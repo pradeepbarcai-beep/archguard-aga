@@ -4,13 +4,13 @@ These documents describe the **current implementation** of the Well-Architected 
 
 | # | Document | Contents |
 |---|---|---|
-| 01 | [System architecture](01-system-architecture.md) | Context, layered architecture diagram, components (including the APM primitives, MCP server and guardrails), module map, deployment view (apm install, `.archguard/venv`, Neo4j seeding from the committed dump), technology stack, key design decisions |
-| 02 | [Class diagrams](02-class-diagrams.md) | Domain models, scoring profile model, strategy interfaces and registry, Gemini client and retry policy, response schemas, tool and store layer, MCP server, settings (path model), guardrail policy |
-| 03 | [Sequence diagrams](03-sequence-diagrams.md) | CLI scoring with the document policy, criteria loading, Gemini evaluation (streaming, retries, quota fail-fast), checklist evaluation, cached follow-ups, harness assessment through MCP, error paths |
-| 04 | [Data and configuration](04-data-and-configuration.md) | Neo4j graph model, scoring profile schema, environment settings, guardrail policy schema, report schema, cache keys and versioning, file locations |
+| 01 | [System architecture](01-system-architecture.md) | Context, layered architecture diagram, components (including the APM primitives, MCP server, guardrails, and hybrid graph backends), module map, deployment view (apm install, `.archguard/venv`, embedded Kùzu and Neo4j options), technology stack, key design decisions |
+| 02 | [Class diagrams](02-class-diagrams.md) | Domain models, scoring profile model, strategy interfaces, CriteriaProvider implementations (Neo4j, Kùzu, Processed JSON) and registry, Gemini client and retry policy, response schemas, tool and store layer, MCP server, settings (path model), guardrail policy |
+| 03 | [Sequence diagrams](03-sequence-diagrams.md) | CLI scoring with the document policy, criteria loading (Neo4j & embedded Kùzu), Gemini evaluation (streaming, retries, quota fail-fast), checklist evaluation, cached follow-ups, harness assessment through MCP, error paths |
+| 04 | [Data and configuration](04-data-and-configuration.md) | Graph models (Neo4j and embedded Kùzu), scoring profile schema, environment settings (ARCHGUARD_GRAPH_BACKEND), guardrail policy schema, report schema, cache keys and versioning, file locations |
 | 05 | [Scoring algorithm](05-scoring-algorithm.md) | Rubric, evaluators, evidence policy, aggregation formulas, recommendation ranking, worked example |
 | 06 | [LLM integration](06-llm-integration.md) | Model roles, model selection, endpoints, prompt composition, generation config, streaming, retries and timeouts, caching, harness integration (APM + MCP), latency observations |
-| 07 | [Quality, security and operations](07-quality-security-operations.md) | Test strategy, error handling, security controls, operations (repository and consumer), limitations, extension points |
+| 07 | [Quality, security and operations](07-quality-security-operations.md) | Test strategy (168 unit tests), error handling, security controls, operations (repository, consumer, and zero-Docker Kùzu), limitations, extension points |
 
 ## Conventions
 

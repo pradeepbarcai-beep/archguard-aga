@@ -2,13 +2,14 @@
 
 ## 7.1 Test strategy
 
-Run: `.venv/bin/python -m unittest discover -s tests -t .`. There are 164 tests; they make no Gemini API calls and do not need Neo4j. `tests/__init__.py` puts the engine folder (`.apm/skills/waf-assess/scripts`) on `sys.path`; the tests live only in the repository and are not shipped with the APM package.
+Run: `.venv/bin/python -m unittest discover -s tests -t .`. There are 168 tests; they make no Gemini API calls and do not need Neo4j or external services. `tests/__init__.py` puts the engine folder (`.apm/skills/waf-assess/scripts`) on `sys.path`; the tests live only in the repository and are not shipped with the APM package.
 
 | Test module | Scope | Test doubles |
 |---|---|---|
 | `test_html_document.py` | Sectioning, tables and alt text, noise removal, stable IDs, duplicate headings, size limit, path traversal | none |
 | `test_scoring_profile.py` | Shipped profiles valid; `extends` deep merge; circular chains; hash stability; validation errors | none |
 | `test_criteria.py` | Cypher query and parameters, JSON enrichment, column contract, group validation, `criteria_version` | `MagicMock` Neo4j driver |
+| `test_kuzu_provider.py` | Embedded Kùzu criteria provider: checklist criteria (25 for sec-4, 176 across 6 pillars), pillar criteria, perspectives (`sec-10`), and hybrid registry backend routing (`auto`, `neo4j`, `kuzu`) | temporary Kùzu database |
 | `test_evidence.py` | Verified, hallucinated and short quotes; unknown section IDs; level cap; `quote_in_document` (used by `verify_evidence.py`) | none |
 | `test_aggregators.py` | `weighted_mean` and `min_gate` maths, edge cases | none |
 | `test_checklist_evaluator.py` | Graph checklist: one call (`single_call`) or one per group, sparse findings → level 0, unknown IDs ignored, clamping, template rationale/gaps, graph recommendations, static instruction, engine weighting and evidence cap, shipped profile, report `subgroups`, ToC-order ranking | `FakeGemini` callable returning `ChecklistOut`; `MagicMock` Neo4j driver |
@@ -45,7 +46,7 @@ Expected outcomes per sample are in `data/input-documents/samples/expected_align
 | Invalid profile | `parse_profile` | exit 1 | `isError` result; invalid profiles are skipped in listings (with a warning) |
 | Missing Gemini credentials, or invalid `ARCHGUARD_LLM_*` values | `LLMSettings.from_env` | exit 1 | `isError` result on the first Gemini-backed call; the keyword profile still works |
 | Invalid guardrail policy | `parse_guardrails` | exit 1 | `isError` result from `ingest_document` |
-| Neo4j unavailable | `ensure_ready` / driver | exit 1 (`RuntimeError`, `ServiceUnavailable`, `Neo4jError`) | `isError` result; the archguard-setup skill's `check_connection.py` diagnoses it |
+| Graph backend error (Neo4j unavailable when backend=neo4j, or uninstalled kuzu) | `ensure_ready` / driver / kuzu | exit 1 (`RuntimeError`, `ServiceUnavailable`, `Neo4jError`, `ImportError`) | `isError` result; the archguard-setup skill's `check_connection.py` diagnoses it |
 | Gemini transient error (408/429/5xx, network, timeout, mid-stream) | `_call_with_retries` | retried up to `ARCHGUARD_LLM_MAX_ATTEMPTS` (6) with backoff, then `GeminiUnavailableError` → exit 1 | `isError` result; the skill tells the model to ask the user to retry later |
 | Gemini quota exhausted (429 for a daily quota, or a reset later than the maximum retry delay) | `_call_with_retries` | `GeminiUnavailableError` at once, with the reset time → exit 1 | same |
 | Response that fails schema validation, empty or truncated | `generate_structured` / `generate_json` | `ValueError` (pydantic `ValidationError`) → exit 1 | `isError` result |
@@ -91,7 +92,7 @@ Consumer commands (project root, after `apm install`):
 | Task | Command |
 |---|---|
 | Create the runtime | `python3 <skills-dir>/archguard-setup/scripts/setup_env.py` (re-run after package updates) |
-| Check settings and Neo4j | `.archguard/venv/bin/python <skills-dir>/archguard-setup/scripts/check_connection.py` |
+| Check settings and graph backend | `.archguard/venv/bin/python <skills-dir>/archguard-setup/scripts/check_connection.py` |
 | MCP server (started by the harness) | `.archguard/venv/bin/python -m archguard.mcp_server` |
 
 **Observability (current):**
@@ -114,7 +115,7 @@ Consumer commands (project root, after `apm install`):
 7. **The topic scope depends on the harness model** following the agent and skill instructions; there is no pre-model classifier in harnesses.
 8. **No progress output during tool runs.** A scoring call returns only when all Gemini calls have finished.
 9. **POSIX MCP command.** `apm.yml` uses `.archguard/venv/bin/python`; Windows consumers must change it to `.archguard\venv\Scripts\python.exe`. Harnesses must start the server in the project root.
-10. **Neo4j is not shipped.** Consumers run the Neo4j container from a clone of this repository (or their own Neo4j loaded with the waf-knowledge-graph skill).
+10. **Neo4j server is optional.** While the Neo4j container image is not shipped in the APM package, consumers on restricted systems or workstations without Docker can run completely in-process using the embedded **Kùzu** backend (`ARCHGUARD_GRAPH_BACKEND=kuzu`), or connect to a remote Neo4j instance with `ARCHGUARD_SKIP_DOCKER_CHECK=1`.
 11. **The Google Cloud document check counts marker names.** It does not judge whether the design really runs on Google Cloud, and a multi-cloud document passes only when Google Cloud markers are at least as many as other-cloud markers.
 
 ## 7.6 Extension and roadmap hooks

@@ -1,8 +1,8 @@
 # 04. Data and Configuration
 
-## 4.1 Knowledge graph model (current Neo4j content)
+## 4.1 Knowledge graph model (Neo4j and embedded Kùzu content)
 
-Loaded by `archguard/ingestion/neo4j_loader.py` (run through `.apm/skills/waf-knowledge-graph/scripts/load_graph.py`) from the section files `data/processed/gcp_well_architected_framework_<NN>_<section>.json` (schema `2.1-neo4j-graphrag`, written by `kg_extraction.py`). The 12 files (sections 0–11) merge into 1,083 nodes with 18 labels and 1,713 relationships, with no remaining placeholders. Load them with `load_graph.py --clean` (after confirmation); see the waf-knowledge-graph skill.
+Loaded into Neo4j by `archguard/ingestion/neo4j_loader.py` (run through `.apm/skills/waf-knowledge-graph/scripts/load_graph.py`) or into embedded Kùzu (`.archguard/kuzu_db`) by `archguard/graph/kuzu_provider.py` from the section files `data/processed/gcp_well_architected_framework_<NN>_<section>.json` (schema `2.1-neo4j-graphrag`, written by `kg_extraction.py`). The 12 files (sections 0–11) merge into 1,083 nodes with 18 labels and 1,713 relationships, with no remaining placeholders. For Neo4j, load them with `load_graph.py --clean` (after confirmation); for Kùzu, the embedded database is populated automatically on first access.
 
 ```mermaid
 erDiagram
@@ -94,7 +94,7 @@ Location: `archguard/config/scoring/*.json`, bundled with the engine in `.apm/sk
 | `extends` | string (file name, relative) | | Deep merge: nested objects merge, other values replace. Circular chains are rejected. |
 | `profile_id` | string | **required** | non-empty |
 | `description` | string | `""` | |
-| `criteria.provider` | string | **required** | must be registered (`neo4j_cypher`, `processed_json`) |
+| `criteria.provider` | string | **required** | must be registered (`neo4j_cypher`, `kuzu`, `processed_json`; `neo4j_cypher` dynamically resolves to Kùzu when `ARCHGUARD_GRAPH_BACKEND=kuzu` or on auto-fallback) |
 | `criteria.query` | string | `null` | non-empty if present; required by `neo4j_cypher` |
 | `criteria.options` | object | `{}` | e.g. `enrich_from_processed_json`, `processed_json` |
 | `criteria.groups.<id>.name` | string | **required** | non-empty |
@@ -139,7 +139,9 @@ Read from the process environment first (empty values and unexpanded `${VAR}` re
 
 | Variable | Dataclass | Default | Required |
 |---|---|---|---|
-| `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE` | `Settings` | | yes (validated at import) |
+| `ARCHGUARD_GRAPH_BACKEND` | `Settings` | `auto` | no (`auto`, `neo4j`, `kuzu`) |
+| `ARCHGUARD_KUZU_DB_PATH` | `Settings` | `.archguard/kuzu_db` | no |
+| `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE` | `Settings` | | only if `ARCHGUARD_GRAPH_BACKEND=neo4j` |
 | `ARCHGUARD_SKIP_DOCKER_CHECK` | `Settings` | `false` (the MCP server and `run_assessment.py` default it to `1`) | no |
 | `GOOGLE_GENAI_USE_VERTEXAI` | `LLMSettings` | `false` | no |
 | `GOOGLE_API_KEY` | `LLMSettings` | | if not using Vertex |
@@ -245,6 +247,6 @@ Other tool outputs:
 | `docker/neo4j/backups/neo4j.dump` | Dump of the full section graph; seeds an empty data volume on container start | tracked |
 | `data/processed/.partial/` | `kg_extraction` saved parts for resuming | ignored |
 | `data/reports/` | CLI reports `<stem>.<profile_id>.json` (`--out data/reports`; the CLI creates the folder) | ignored |
-| `.archguard/` | Consumer runtime (`venv` with `archguard.pth`), created by `setup_env.py` | ignored |
+| `.archguard/` | Consumer runtime (`venv` with `archguard.pth`, and embedded `kuzu_db`), created by `setup_env.py` and `kuzu_provider.py` | ignored |
 | `.agents/`, `.claude/`, `.mcp.json`, `apm_modules/`, ... | Output of `apm install` into this repository | ignored |
 | `.env` | Secrets and settings | ignored |

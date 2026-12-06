@@ -68,37 +68,44 @@ sequenceDiagram
     CLI-->>User: text summary or JSON (--json)
 ```
 
-## 3.2 Criteria loading from Neo4j
+## 3.2 Criteria loading (Neo4j and embedded Kùzu)
 
-`Neo4jCypherCriteriaProvider.load` (`graph/criteria.py`).
+`Neo4jCypherCriteriaProvider.load` and `KuzuCriteriaProvider.load` (`graph/criteria.py`, `graph/kuzu_provider.py`).
 
 ```mermaid
 sequenceDiagram
     autonumber
+    participant REG as registry.create_criteria_provider
     participant CP as Neo4jCypherCriteriaProvider
+    participant KP as KuzuCriteriaProvider
     participant GC as graph.client
-    participant CT as graph.container
-    participant N as Neo4j
+    participant N as Neo4j (Docker / Remote)
+    participant KZ as Embedded Kùzu (.archguard/kuzu_db)
     participant J as processed JSON file
 
-    CP->>CP: query = profile.criteria.query (required)
-    alt first use of this provider instance
-        CP->>GC: ensure_ready()
-        GC->>CT: ensure_neo4j_container() (skipped for non-local URI or ARCHGUARD_SKIP_DOCKER_CHECK)
-        GC->>N: verify_connection() (up to 10 attempts, 2 s apart)
+    REG->>REG: check settings.graph_backend (auto | neo4j | kuzu)
+    alt backend is neo4j or (auto and is_neo4j_reachable())
+        REG-->>CP: create Neo4jCypherCriteriaProvider
+        alt first use of this provider instance
+            CP->>GC: ensure_ready()
+            GC->>N: verify_connection()
+        end
+        CP->>GC: get_driver()
+        CP->>N: session(database).execute_read(run(query, group_ids))
+        N-->>CP: rows {criterion_id, group_id, title, text?, source_refs?, related?}
+    else backend is kuzu or (auto fallback)
+        REG-->>KP: create KuzuCriteriaProvider
+        KP->>KZ: ensure_kuzu_database() (populates from data/processed/*.json on first run)
+        KP->>KZ: load_kuzu_checklist_rows / load_kuzu_pillar_rows
+        KZ-->>KP: rows {criterion_id, group_id, title, text?, source_refs?, related?}
     end
-    CP->>GC: get_driver()
-    CP->>N: session(database).execute_read(run(query, group_ids))
-    N-->>CP: rows {criterion_id, group_id, title, text?, source_refs?, related?}
-    opt options.enrich_from_processed_json is set (not used by the default profile)
+    opt options.enrich_from_processed_json is set
         CP->>J: _load_enrichment(options.enrich_from_processed_json)
         J-->>CP: section_id → {title, summary, statements}
     end
     loop each row
-        CP->>CP: _row_to_criterion: text = row.text (+ summary + statements) + related entities
-        Note over CP: kind and weight default from GroupConfig.<br/>Unknown group_id raises ValueError
+        Note over CP,KP: _row_to_criterion maps row to Criterion record
     end
-    CP-->>CP: order by requested group_ids
 ```
 
 ## 3.3 Gemini evaluation (`LlmRubricEvaluator.evaluate`)
@@ -273,8 +280,8 @@ sequenceDiagram
         X-->>T: raise ValueError
     else Gemini unavailable (retries exhausted, or quota exhausted)
         X-->>T: raise GeminiUnavailableError (a RuntimeError)
-    else Neo4j down
-        X-->>T: raise RuntimeError (ensure_ready) or Neo4jError / DriverError (driver)
+    else Graph backend unavailable (Neo4j down when backend=neo4j, or Kùzu missing)
+        X-->>T: raise RuntimeError (ensure_ready), Neo4jError / DriverError, or ImportError
     end
     alt caller is the CLI
         T-->>C: "Assessment failed: ..." on stderr, exit code 1

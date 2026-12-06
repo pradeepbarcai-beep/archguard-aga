@@ -211,10 +211,15 @@ classDiagram
         +load(profile, group_ids) list~Criterion~
         -_active_driver() Driver
     }
+    class KuzuCriteriaProvider {
+        -Path _db_path
+        +load(profile, group_ids) list~Criterion~
+    }
     class ProcessedJsonCriteriaProvider {
         +load(profile, group_ids) list~Criterion~
     }
     CriteriaProvider <|.. Neo4jCypherCriteriaProvider
+    CriteriaProvider <|.. KuzuCriteriaProvider
     CriteriaProvider <|.. ProcessedJsonCriteriaProvider
 
     class Evaluator {
@@ -312,7 +317,8 @@ Registered names:
 
 | Registry | Name | Class |
 |---|---|---|
-| `CRITERIA_PROVIDERS` | `neo4j_cypher` | `Neo4jCypherCriteriaProvider` |
+| `CRITERIA_PROVIDERS` | `neo4j_cypher` | `Neo4jCypherCriteriaProvider` (dynamically resolves to `KuzuCriteriaProvider` when `graph_backend=kuzu` or auto-fallback) |
+| | `kuzu` | `KuzuCriteriaProvider` |
 | | `processed_json` | `ProcessedJsonCriteriaProvider` |
 | `EVALUATORS` | `llm_rubric` | `LlmRubricEvaluator` |
 | | `hybrid` | `HybridEvaluator` |
@@ -481,6 +487,8 @@ classDiagram
         +str neo4j_password  repr=False
         +str neo4j_database
         +bool skip_docker_check
+        +str graph_backend = "auto"
+        +Path kuzu_db_path
         +from_env(env_file) Settings
     }
     class LLMSettings {

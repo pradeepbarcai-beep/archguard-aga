@@ -2,7 +2,7 @@
 
 ## 1.1 Purpose and scope
 
-ArchGuard-AGA assesses an **HTML architecture document** against the **Google Cloud Well-Architected Framework (WAF)** knowledge graph stored in Neo4j. It returns:
+ArchGuard-AGA assesses an **HTML architecture document** against the **Google Cloud Well-Architected Framework (WAF)** knowledge graph stored in Neo4j or embedded Kùzu. It returns:
 
 - a score for each framework group (pillar or perspective) on a configurable scale (default 0–100);
 - an overall score: a weighted roll-up of the groups whose kind is listed in `aggregation.include_kinds_in_overall` (default: pillars only);
@@ -53,17 +53,17 @@ flowchart TB
         EVID["scoring/evidence.py"]
         AGG["scoring/aggregators.py<br/>weighted_mean · min_gate"]
         RECS["scoring/recommendations.py"]
-        CRIT["graph/criteria.py<br/>neo4j_cypher · processed_json"]
+        CRIT["graph/criteria.py · kuzu_provider.py<br/>neo4j_cypher · kuzu · processed_json"]
     end
 
     subgraph Infra["Integration layer"]
         GEM["scoring/gemini_client.py<br/>(only ArchGuard Gemini caller: streaming, retries, timeouts)"]
-        NEO["graph/client.py · container.py<br/>Neo4j driver + Docker check"]
+        NEO["graph/client.py · container.py · kuzu_provider.py<br/>Neo4j driver + Kùzu embedded engine"]
         SET["config/settings.py<br/>Settings · LLMSettings · AssessmentSettings · PACKAGE_DIR"]
     end
 
-    subgraph External["External systems"]
-        NEO4J[("Neo4j 5.26<br/>Docker container")]
+    subgraph External["External systems / Storage"]
+        NEO4J[("Neo4j 5.26 (Docker / Remote)<br/>or embedded Kùzu .archguard/kuzu_db")]
         GEMINI(["Gemini API<br/>AI Studio or Vertex AI"])
         FILES[("Files<br/>bundled: archguard/config/scoring/*.json · guardrails.json<br/>workspace: .env · architecture documents · data/processed/*.json")]
     end
@@ -105,23 +105,23 @@ flowchart TB
 |---|---|---|---|
 | APM primitives | `.apm/skills/*/SKILL.md`, `.apm/agents/waf-assessor.agent.md`, `.apm/prompts/*.prompt.md` | Instructions the harness loads: workflow, presentation, topic scope and refusal, setup and graph maintenance | The harness model |
 | MCP server | `mcp_server.py` | stdio JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`, `ping`); tool schemas; maps tool errors to `isError` results | No |
-| Setup scripts | `.apm/skills/archguard-setup/scripts/` | `setup_env.py` creates `.archguard/venv`, installs requirements and writes `archguard.pth`; `check_connection.py` checks Gemini settings and Neo4j | No |
+| Setup scripts | `.apm/skills/archguard-setup/scripts/` | `setup_env.py` creates `.archguard/venv`, installs requirements and writes `archguard.pth`; `check_connection.py` checks Gemini settings, Neo4j, and Kùzu fallback | No |
 | CLI and skill scripts | `scoring/cli.py`, `waf-assess/scripts/*.py`, `waf-knowledge-graph/scripts/*.py` | Parse arguments, call the tools or ingestion modules, print or save results | No |
 | Tool contract | `tools/assessment_tools.py` | Public JSON API; profile resolution; report caching; compact report serialisation (a per-principle view for checklist profiles); applies the Google Cloud document policy in `ingest_document`; loads the guardrail policy (reloaded when the file changes) | No |
 | Guardrails | `guardrails.py` | Parse and validate `config/guardrails.json`; deterministic Google Cloud document check (whole-word marker matching) | No |
 | Stores | `tools/store.py` | Thread-safe in-memory LRU stores (50 documents, 200 reports) | No |
 | HTML parser | `ingestion/html_document.py` | Split HTML into sections; turn tables and images into text; derive a content-based document ID; restrict file paths to the document root | No |
-| Criteria providers | `graph/criteria.py` | Turn graph content into generic `Criterion` records; compute the graph version hash | No |
+| Criteria providers | `graph/criteria.py`, `graph/kuzu_provider.py` | Turn graph content into generic `Criterion` records from Neo4j, embedded Kùzu, or processed JSON; compute the graph version hash | No |
 | Scoring profile | `scoring/profile.py` | Load, merge (`extends`), validate and hash profiles | No |
-| Registry | `scoring/registry.py` | Map strategy names to classes; factories | No |
+| Registry | `scoring/registry.py` | Map strategy names to classes; factories; dynamic hybrid backend routing | No |
 | Evaluators | `scoring/evaluators.py` | Assign rubric levels: `llm_rubric`, `hybrid`, `keyword`, `graph_checklist` | `llm_rubric`, `hybrid` and `graph_checklist` |
 | Evidence policy | `scoring/evidence.py` | Verify quotes against the document; cap levels that lack evidence | No |
 | Aggregators | `scoring/aggregators.py` | Combine weighted values: `weighted_mean`, `min_gate` | No |
 | Recommendations | `scoring/recommendations.py` | Rank, deduplicate and limit suggestions; optional plan synthesis | Synthesis only |
 | Engine | `scoring/engine.py` | Orchestrate criteria → evaluate → verify → aggregate → rank | No |
 | Gemini client | `scoring/gemini_client.py` | The only Gemini caller: structured and JSON output, streaming, retries with backoff, quota fail-fast, per-call timeouts and thinking budget, context cache, token usage | Yes |
-| Neo4j client | `graph/client.py`, `graph/container.py` | Shared driver; readiness and Docker container checks (existing code) | No |
-| Settings | `config/settings.py` | Validated settings from the environment and the workspace `.env` (Neo4j, Gemini backend, model, retries, timeout, streaming, assessment and guardrail paths); bundled resources resolved from `PACKAGE_DIR`, workspace paths from the working directory; Gemini settings load lazily | No |
+| Neo4j & Kùzu client | `graph/client.py`, `graph/container.py`, `graph/kuzu_provider.py` | Shared Neo4j driver with readiness checks; embedded Kùzu database engine with automatic schema & data loading | No |
+| Settings | `config/settings.py` | Validated settings from the environment and workspace `.env` (Neo4j, Kùzu, graph backend selection, Gemini backend, model, retries, timeout, streaming, assessment and guardrail paths); bundled resources resolved from `PACKAGE_DIR`, workspace paths from the working directory; Gemini settings load lazily | No |
 
 ## 1.5 Module map
 
@@ -145,7 +145,7 @@ apm.yml                          manifest; dependencies.mcp declares the archgua
             guardrails.json      topic guard (scope, refusal, classifier settings) and Google Cloud document policy
           guardrails.py          guardrail policy model, loader and Google Cloud document check
           mcp_server.py          stdio JSON-RPC MCP server over tools/assessment_tools.py
-          graph/        client.py · container.py · criteria.py
+          graph/        client.py · container.py · criteria.py · kuzu_provider.py
           ingestion/    neo4j_loader.py · kg_extraction.py · html_document.py
           scoring/      models.py · profile.py · registry.py · evaluators.py · evidence.py
                         aggregators.py · recommendations.py · engine.py · gemini_client.py
@@ -219,7 +219,7 @@ flowchart LR
 | Language | Python | 3.11+ (developed on 3.12) |
 | Packaging and distribution | APM (Agent Package Manager) | `apm.yml` + `.apm/` primitives; consumers run `apm install --target` |
 | Tool protocol | MCP over stdio (JSON-RPC 2.0, protocol `2024-11-05`) | built in, no MCP library |
-| Knowledge graph | Neo4j Community (Docker) | 5.26.33; driver `neo4j>=5,<7` |
+| Knowledge graph | Neo4j Community (Docker / Remote) or Kùzu (embedded in-process) | 5.26.33 (Neo4j driver `neo4j>=5,<7`); `kuzu>=0.11.0` |
 | HTML parsing | BeautifulSoup (stdlib `html.parser`) | `beautifulsoup4==4.15.0` |
 | LLM SDK | google-genai | `2.34.0` |
 | Structured output schemas | pydantic (a google-genai dependency) | used only in `scoring/llm_schemas.py` |
@@ -242,5 +242,6 @@ flowchart LR
 | D11 | The topic scope and fixed refusal are enforced through the agent and skill instructions, taken from `topic_guard` in `guardrails.json` | Harnesses do not offer a portable pre-model hook; the instruction text is checked against the policy by a test. The classifier settings and `ScopeDecisionOut` stay available for a harness that supports a pre-model callback | The former ADK `before_model_callback` classifier (removed with the ADK agent) |
 | D12 | Streamed generation, configurable retries and timeouts, and fail-fast on unrecoverable 429 | Long generations are not cut off by idle connections; transient overload is absorbed; a daily quota or a long reset is reported at once instead of after minutes of silent retries | Fixed 4 retries (previous); retrying every 429 (rejected: up to about 2.5 minutes wasted per call) |
 | D13 | Pinned GA model default (`gemini-2.5-flash`) | Reproducible scores and predictable latency | `gemini-flash-latest` (rejected: resolved to a preview model with about 60–85 s to the first token on the Free Tier) |
+| D14 | Hybrid graph backend (`auto`, `neo4j`, `kuzu`) with embedded Kùzu fallback | Allows evaluation on restricted enterprise workstations, air-gapped systems, and CI pipelines where Docker and databases cannot be installed | Hard dependency on Neo4j Docker container (rejected) |
 | D14 | Distribute as an APM package (skills, agent, prompts, MCP in `apm.yml`) | One source for every harness; `apm install --target` writes each harness's native files and MCP config | A framework-specific agent (ADK, removed); per-harness copies (rejected: drift) |
 | D15 | The engine is vendored in the `waf-assess` skill and linked into `.archguard/venv` with a `.pth` file | No Python package publishing; the skill folder location differs per harness (`.claude/skills` vs `.agents/skills`), the `.pth` makes the MCP command identical everywhere | A pip/uvx-installable package (rejected for now: needs a package index or git install); a Docker image for the server |
