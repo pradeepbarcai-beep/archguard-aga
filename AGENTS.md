@@ -22,7 +22,7 @@ Run every command from the repository root.
 - APM CLI: `apm` v0.39.1, installed in `~/.local/bin` with the official installer (`sh install.sh --prefix "$HOME/.local" @v0.39.1`; root installs need `--prefix`). Upgrade with `apm self-update`.
   - `apm install --target claude,copilot --dry-run` validates the manifest without writing files. A real `apm install` in this repo writes git-ignored harness folders (`.claude/`, `.agents/`, `.mcp.json`, ...) and `apm.lock.yaml`.
   - Capgemini catalog metadata in `apm.yml` uses APM extension keys (`x-display-name`, `x-maintainers`, `x-organization`, `x-category`, `x-capability`); other unknown top-level keys make APM warn and ignore them.
-- Consumer runtime: `python3 <skills-dir>/archguard-setup/scripts/setup_env.py` creates `.archguard/venv` in the current directory and links the engine into it.
+- Consumer runtime: `python3 <skills-dir>/archguard-setup/scripts/setup_env.py` creates `.archguard/venv` in the current directory, links the engine into it, and copies `.env.example` to `.env` if not present.
 - Extract the framework knowledge graph with Gemini: `.venv/bin/python .apm/skills/waf-knowledge-graph/scripts/extract_graph.py --all` (or `--sections 4 10`). It writes one file per top-level ToC section to `data/processed/`.
   - Add `--dry-run` to see the planned calls without calling Gemini.
   - Do not run it without `--dry-run` unless asked, because it makes about 33 large Gemini calls.

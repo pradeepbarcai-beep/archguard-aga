@@ -105,7 +105,7 @@ flowchart TB
 |---|---|---|---|
 | APM primitives | `.apm/skills/*/SKILL.md`, `.apm/agents/waf-assessor.agent.md`, `.apm/prompts/*.prompt.md` | Instructions the harness loads: workflow, presentation, topic scope and refusal, setup and graph maintenance | The harness model |
 | MCP server | `mcp_server.py` | stdio JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`, `ping`); tool schemas; maps tool errors to `isError` results | No |
-| Setup scripts | `.apm/skills/archguard-setup/scripts/` | `setup_env.py` creates `.archguard/venv`, installs requirements and writes `archguard.pth`; `check_connection.py` checks Gemini settings, Neo4j, and Kùzu fallback | No |
+| Setup scripts | `.apm/skills/archguard-setup/scripts/` | `setup_env.py` creates `.archguard/venv`, installs requirements, copies `.env.example`, and writes `archguard.pth`; `verify_setup.py` checks Gemini settings, Neo4j, and Kùzu initialization | No |
 | CLI and skill scripts | `scoring/cli.py`, `waf-assess/scripts/*.py`, `waf-knowledge-graph/scripts/*.py` | Parse arguments, call the tools or ingestion modules, print or save results | No |
 | Tool contract | `tools/assessment_tools.py` | Public JSON API; profile resolution; report caching; compact report serialisation (a per-principle view for checklist profiles); applies the Google Cloud document policy in `ingest_document`; loads the guardrail policy (reloaded when the file changes) | No |
 | Guardrails | `guardrails.py` | Parse and validate `config/guardrails.json`; deterministic Google Cloud document check (whole-word marker matching) | No |
@@ -151,7 +151,7 @@ apm.yml                          manifest; dependencies.mcp declares the archgua
                         aggregators.py · recommendations.py · engine.py · gemini_client.py
                         llm_schemas.py · cli.py
           tools/        store.py · assessment_tools.py
-    archguard-setup/   SKILL.md · scripts/setup_env.py · scripts/check_connection.py
+    archguard-setup/   SKILL.md · scripts/setup_env.py · scripts/verify_setup.py
     waf-knowledge-graph/  SKILL.md · scripts/extract_graph.py · scripts/load_graph.py
                        references/gcp_waf_toc.txt · references/kg-extraction-prompt.md
   agents/waf-assessor.agent.md   reviewer persona, scope and refusal

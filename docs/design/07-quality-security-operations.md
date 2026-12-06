@@ -46,7 +46,7 @@ Expected outcomes per sample are in `data/input-documents/samples/expected_align
 | Invalid profile | `parse_profile` | exit 1 | `isError` result; invalid profiles are skipped in listings (with a warning) |
 | Missing Gemini credentials, or invalid `ARCHGUARD_LLM_*` values | `LLMSettings.from_env` | exit 1 | `isError` result on the first Gemini-backed call; the keyword profile still works |
 | Invalid guardrail policy | `parse_guardrails` | exit 1 | `isError` result from `ingest_document` |
-| Graph backend error (Neo4j unavailable when backend=neo4j, or uninstalled kuzu) | `ensure_ready` / driver / kuzu | exit 1 (`RuntimeError`, `ServiceUnavailable`, `Neo4jError`, `ImportError`) | `isError` result; the archguard-setup skill's `check_connection.py` diagnoses it |
+| Graph backend error (Neo4j unavailable when backend=neo4j, or uninstalled kuzu) | `ensure_ready` / driver / kuzu | exit 1 (`RuntimeError`, `ServiceUnavailable`, `Neo4jError`, `ImportError`) | `isError` result; the archguard-setup skill's `verify_setup.py` diagnoses it |
 | Gemini transient error (408/429/5xx, network, timeout, mid-stream) | `_call_with_retries` | retried up to `ARCHGUARD_LLM_MAX_ATTEMPTS` (6) with backoff, then `GeminiUnavailableError` → exit 1 | `isError` result; the skill tells the model to ask the user to retry later |
 | Gemini quota exhausted (429 for a daily quota, or a reset later than the maximum retry delay) | `_call_with_retries` | `GeminiUnavailableError` at once, with the reset time → exit 1 | same |
 | Response that fails schema validation, empty or truncated | `generate_structured` / `generate_json` | `ValueError` (pydantic `ValidationError`) → exit 1 | `isError` result |
@@ -92,7 +92,7 @@ Consumer commands (project root, after `apm install`):
 | Task | Command |
 |---|---|
 | Create the runtime | `python3 <skills-dir>/archguard-setup/scripts/setup_env.py` (re-run after package updates) |
-| Check settings and graph backend | `.archguard/venv/bin/python <skills-dir>/archguard-setup/scripts/check_connection.py` |
+| Check settings and graph backend | `.archguard/venv/bin/python <skills-dir>/archguard-setup/scripts/verify_setup.py` |
 | MCP server (started by the harness) | `.archguard/venv/bin/python -m archguard.mcp_server` |
 
 **Observability (current):**

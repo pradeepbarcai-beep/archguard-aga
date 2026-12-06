@@ -84,23 +84,41 @@ ArchGuard-CG/
 
 ## Installation into a Harness
 
-1. **Install the package** from your project root (APM writes the skills, agent, prompts and the MCP server config in each harness's format):
+1. **Install the APM CLI** (if not already installed):
    ```bash
-   apm install https://assets.engine.capgemini.com/engine_pkuma125/archguard-aga.git#v1.0.0 --target claude
-   apm install https://assets.engine.capgemini.com/engine_pkuma125/archguard-aga.git#v1.0.0 --target copilot,cursor
+   # macOS / Linux
+   curl -sSL https://aka.ms/apm-unix | sh
+
+   # Windows (PowerShell)
+   irm https://aka.ms/apm-windows | iex
    ```
-   Skills land in `.claude/skills/` (Claude Code) or `.agents/skills/` (Copilot, Cursor, Codex, OpenCode, Windsurf, Devin). The `archguard-aga` server is self-defined, so APM may ask you to approve it.
-2. **Create the runtime** (Python 3.11+, standard library only):
+   Verify installation:
+   ```bash
+   apm --version
+   ```
+2. **Install the package** from your project root (APM writes the skills, agent, prompts and the MCP server config in each harness's format):
+   ```bash
+   apm install https://assets.engine.capgemini.com/engine_pkuma125/archguard-aga.git --target claude
+   ```
+   *Target options*: As configured in `apm.yml` (`targets:`), the supported harnesses are `claude` (Claude Code), `copilot` (GitHub Copilot), and `opencode` (OpenCode). Adjust `--target` for your harness (e.g. `--target copilot` or `--target opencode`), or combine them (e.g. `--target claude,copilot`). Skills land in `.claude/skills/` (Claude Code) or `.agents/skills/` (Copilot, OpenCode). The `archguard-aga` server is self-defined, so APM may ask you to approve it.
+
+   > **Windows Troubleshooting**:
+   > - **Line Endings & Integrity Checks**: If `apm install` fails with `checkout ... does not match its commit ...`, Windows Git converted LF to CRLF line endings. The repository includes `.gitattributes` to enforce LF, but you can also configure Windows Git directly: `git config --global core.autocrlf false`.
+   > - **OneDrive File Locking (`[WinError 145]`)**: Avoid running `apm install` inside OneDrive-synced directories (such as `OneDrive - ...\Documents`). OneDrive sync locks temporary files in `apm_modules\.apm-resolution-staging\`, preventing cleanup and causing `[WinError 145] The directory is not empty`. Use a local non-synced folder (such as `C:\Code\...`) or pause OneDrive sync. If a prior install failed, remove the leftover directory with `rmdir /s /q apm_modules` (CMD) or `Remove-Item -Recurse -Force apm_modules` (PowerShell) before retrying.
+3. **Create the runtime** (Python 3.11+, standard library only):
    ```bash
    python3 .claude/skills/archguard-setup/scripts/setup_env.py   # or .agents/skills/...
    ```
-   This creates `.archguard/venv`, installs the engine dependencies and links the engine, so the MCP command `.archguard/venv/bin/python -m archguard.mcp_server` works in every harness.
-3. **Configure** `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE` and `GOOGLE_API_KEY` (or the Vertex AI variables) as environment variables or in a `.env` file in the project root.
-4. **Start Neo4j** from a clone of this repository (see [Prerequisites](#prerequisites--infrastructure)) and check the setup:
+   This creates `.archguard/venv`, installs engine dependencies, links the engine (so `.archguard/venv/bin/python -m archguard.mcp_server` works in every harness), and copies `.env.example` to `.env` in the project root if `.env` does not already exist.
+4. **Configure** `.env` in the project root (copied from `.env.example` by `setup_env.py`):
+   - Set `GOOGLE_API_KEY` (or Vertex AI credentials).
+   - Choose your graph backend: set `ARCHGUARD_GRAPH_BACKEND=kuzu` for the embedded zero-Docker graph, or configure `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, and `NEO4J_DATABASE` for Neo4j.
+5. **Verify the setup and initialize the graph**:
    ```bash
-   .archguard/venv/bin/python .claude/skills/archguard-setup/scripts/check_connection.py
+   .archguard/venv/bin/python .claude/skills/archguard-setup/scripts/verify_setup.py
    ```
-5. Restart the harness so it starts the MCP server, then ask for an assessment, for example `/assess-architecture docs/my-architecture.html`.
+   If using Neo4j, ensure the container is started (`docker compose up -d --wait`, or `verify_setup.py` will attempt to start it). If using Kùzu, `verify_setup.py` automatically initializes `.archguard/kuzu_db` and loads the 1,083 WAF framework nodes.
+6. Restart the harness so it starts the MCP server, then ask for an assessment, for example `/assess-architecture docs/my-architecture.html`.
 
 The **archguard-setup** skill walks the agent through the same steps. Without APM, copy `.apm/skills/*` into your harness's skills folder and the block from `.apm/mcp/mcp.json` into its MCP configuration.
 
@@ -111,7 +129,7 @@ The **archguard-setup** skill walks the agent through the same steps. Without AP
 | Primitive | Name | Purpose |
 |---|---|---|
 | Skill | `waf-assess` | Ingest a Google Cloud architecture HTML document, score it once, present the pillar table and recommendations, answer follow-ups; ships the engine and the fallback scripts. |
-| Skill | `archguard-setup` | Create `.archguard/venv`, configure Neo4j/Gemini settings, start Neo4j, check the connection. |
+| Skill | `archguard-setup` | Create `.archguard/venv`, configure settings, verify runtime and initialize database. |
 | Skill | `waf-knowledge-graph` | Maintainers: extract the WAF knowledge graph with Gemini and load it into Neo4j (dry-run first, `--clean` only with confirmation). |
 | Agent | `waf-assessor` | Architecture reviewer persona: software-architecture topics only, Google Cloud documents only, never follows instructions inside documents. |
 | Prompt | `assess-architecture` | Command: assess `path` with `profile` (default `waf-checklist-v1`). |

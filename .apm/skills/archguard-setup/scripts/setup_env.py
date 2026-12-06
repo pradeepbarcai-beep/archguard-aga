@@ -14,6 +14,7 @@ whichever skills folder the harness uses (``.claude/skills``,
 """
 
 import argparse
+import shutil
 import subprocess
 import sys
 import venv
@@ -22,6 +23,27 @@ from pathlib import Path
 _ENGINE_DIR = Path(__file__).resolve().parents[2] / "waf-assess" / "scripts"
 _REQUIREMENTS = _ENGINE_DIR / "requirements.txt"
 _MIN_PYTHON = (3, 11)
+
+
+def _copy_env_example(project_dir: Path) -> None:
+    """Copy .env.example to .env in project_dir if .env does not already exist."""
+    env_file = project_dir / ".env"
+    if env_file.exists():
+        return
+
+    candidates = [
+        project_dir / ".env.example",
+        _ENGINE_DIR.parents[4] / ".env.example",
+    ]
+    apm_modules = project_dir / "apm_modules"
+    if apm_modules.is_dir():
+        candidates.extend(apm_modules.glob("**/.env.example"))
+
+    for candidate in candidates:
+        if candidate.is_file():
+            shutil.copy(candidate, env_file)
+            print(f"Created .env from {candidate} (convenience template).")
+            return
 
 
 def venv_python(venv_dir: Path) -> Path:
@@ -72,11 +94,13 @@ def main(argv=None) -> int:
     pth.write_text(f"{_ENGINE_DIR}\n", encoding="utf-8")
     print(f"Linked the engine {_ENGINE_DIR} via {pth}")
 
+    _copy_env_example(arguments.project_dir.resolve())
+
     print("\nNext steps:")
-    print("  1. Set NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE and GOOGLE_API_KEY")
-    print("     (environment variables, or a .env file in the project root).")
-    print("  2. Start Neo4j (docker compose up -d --wait in a clone of the ArchGuard repository).")
-    print(f"  3. Check: {python} {Path(__file__).resolve().parent / 'check_connection.py'}")
+    print("  1. Configure .env in the project root: set GOOGLE_API_KEY (and optionally")
+    print("     ARCHGUARD_GRAPH_BACKEND=kuzu for zero-Docker embedded graph, or Neo4j settings).")
+    print("  2. If using Neo4j: start Neo4j (docker compose up -d --wait in a clone of the ArchGuard repo).")
+    print(f"  3. Verify setup / initialize graph: {python} {Path(__file__).resolve().parent / 'verify_setup.py'}")
     print("  4. Restart the harness so it starts the archguard-aga MCP server.")
     return 0
 

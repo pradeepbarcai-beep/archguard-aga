@@ -36,7 +36,30 @@ ArchGuard supports flexible graph deployment through `ARCHGUARD_GRAPH_BACKEND` (
 
 ## 3. Step-by-Step Setup
 
-### Step A: Initialize the Python Environment
+### Step A: Install APM CLI & Deploy Package
+Install the APM CLI (if not already installed):
+```bash
+# macOS / Linux
+curl -sSL https://aka.ms/apm-unix | sh
+
+# Windows (PowerShell)
+irm https://aka.ms/apm-windows | iex
+```
+Verify installation:
+```bash
+apm --version
+```
+Then deploy the ArchGuard package to your coding harness from the project root:
+```bash
+apm install https://assets.engine.capgemini.com/engine_pkuma125/archguard-aga.git --target claude
+```
+*Target options*: Supported targets in `apm.yml` are `claude` (Claude Code), `copilot` (GitHub Copilot), and `opencode` (OpenCode). You can specify `--target copilot` or `--target opencode` as needed.
+
+> **Windows Troubleshooting**:
+> - If `apm install` fails with `checkout ... does not match its commit`, disable Git CRLF conversion: `git config --global core.autocrlf false`.
+> - If installing on Windows inside a OneDrive folder, OneDrive file locking can cause `[WinError 145] The directory is not empty` on staging cleanup. Use a non-synced folder (e.g. `C:\Code\...`) or pause OneDrive sync, and remove any leftover `apm_modules` before retrying.
+
+### Step B: Initialize the Python Environment
 From the project root:
 ```bash
 python3 <skills-dir>/archguard-setup/scripts/setup_env.py
@@ -48,9 +71,10 @@ This script:
 2. Creates `.archguard/venv` with `pip`.
 3. Installs requirements from `waf-assess/scripts/requirements.txt`.
 4. Writes an `archguard.pth` path link into `.archguard/venv/lib/python3.X/site-packages/` pointing to the deployed engine.
+5. Copies `.env.example` to `.env` in the project root if `.env` does not already exist.
 
-### Step B: Configure Environment Variables
-Set the following variables in your shell or in a `.env` file at the project root:
+### Step C: Configure Environment Variables
+Configure the generated `.env` file at the project root (or set environment variables):
 
 | Variable | Description | Example |
 |---|---|---|
@@ -71,18 +95,28 @@ GOOGLE_CLOUD_PROJECT=your-gcp-project-id
 GOOGLE_CLOUD_LOCATION=us-central1
 ```
 
-### Step C: Connection Diagnostics
-Run the connection check script to confirm that the graph backend and Gemini are operational:
+### Step D: Verification and Database Initialization
+Run the verification script to confirm that Gemini is operational and initialize/verify the database:
 ```bash
-.archguard/venv/bin/python <skills-dir>/archguard-setup/scripts/check_connection.py
+.archguard/venv/bin/python <skills-dir>/archguard-setup/scripts/verify_setup.py
 ```
 Expected output with Neo4j:
 ```text
-Gemini: OK (Gemini API key, model gemini-2.5-flash)
-Neo4j: OK (bolt://127.0.0.1:7687, database neo4j, 1083 nodes)
+============================================================
+  ArchGuard Runtime & Database Verification
+============================================================
+[+] LLM: OK (Gemini API key, model: gemini-2.5-flash)
+[+] Neo4j: OK (bolt://127.0.0.1:7687, database: neo4j, 1083 nodes)
+
+[+] ArchGuard runtime verification successful! The environment is ready.
 ```
 Expected output with embedded Kùzu:
 ```text
-Gemini: OK (Gemini API key, model gemini-2.5-flash)
-Graph backend: Kùzu embedded (path: .archguard/kuzu_db, 1083 nodes)
+============================================================
+  ArchGuard Runtime & Database Verification
+============================================================
+[+] LLM: OK (Gemini API key, model: gemini-2.5-flash)
+[+] Graph backend: Kùzu embedded (verified at .archguard/kuzu_db, 1083 nodes)
+
+[+] ArchGuard runtime verification successful! The environment is ready.
 ```

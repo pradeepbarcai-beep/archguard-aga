@@ -77,3 +77,24 @@ Common issues and solutions when setting up and running ArchGuard across differe
      echo '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}' | .archguard/venv/bin/python -m archguard.mcp_server
      ```
   3. Restart Claude Code or reload MCP servers in your editor.
+
+---
+
+## 5. Windows Installation Issues (APM & OneDrive)
+
+### Issue: `Failed to download dependency ... checkout ... does not match its commit`
+- **Cause**: Windows Git defaults to `core.autocrlf = true`, which converts LF line endings (`\n`) to CRLF (`\r\n`) upon checking out text files (e.g. `data/processed/*.json`). APM checks that disk contents match the committed Git blob hashes, and refuses the candidate if line endings were mutated.
+- **Solution**:
+  1. The repository includes `.gitattributes` to enforce `eol=lf`.
+  2. You can also explicitly disable Git CRLF conversion globally on Windows:
+     ```cmd
+     git config --global core.autocrlf false
+     ```
+
+### Issue: `[WinError 145] The directory is not empty: '...apm_modules\.apm-resolution-staging\...'`
+- **Cause**: The project is located in a OneDrive-synced folder (e.g., `OneDrive - ...\Documents\Code`). OneDrive background sync immediately locks downloaded files in `apm_modules/.apm-resolution-staging/`, blocking APM from cleaning up staging directories.
+- **Solution**:
+  1. Relocate your code directory outside of OneDrive (e.g., `C:\Code\` or `C:\Users\<user>\Code\`), or temporarily pause OneDrive sync.
+  2. If an install fails, close any open terminals or explorer windows and clean up the failed staging directory before retrying:
+     - PowerShell: `Remove-Item -Recurse -Force apm_modules`
+     - Command Prompt: `rmdir /s /q apm_modules`

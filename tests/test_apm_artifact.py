@@ -81,6 +81,7 @@ class ApmArtifactTests(unittest.TestCase):
             "waf-assess/references/report-format.md",
             "waf-assess/references/guardrails.md",
             "archguard-setup/scripts/setup_env.py",
+            "archguard-setup/scripts/verify_setup.py",
             "archguard-setup/scripts/check_connection.py",
             "waf-knowledge-graph/scripts/extract_graph.py",
             "waf-knowledge-graph/scripts/load_graph.py",
