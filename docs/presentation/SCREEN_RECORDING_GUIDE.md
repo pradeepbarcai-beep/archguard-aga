@@ -77,7 +77,7 @@ You can record the video in 5 minutes using any of these standard corporate tool
 *(This script runs the full architecture assessment on our sample cloud application blueprint in real time).*
 
 **What to Say as the Output Runs:**
-> *"Let's see ArchGuard in action on a realistic cloud architecture document. With a single command, ArchGuard ingests the document and queries our Neo4j Knowledge Graph—which indexes over 1,000 WAF principles, recommendations, and GCP services.*
+> *"Let's see ArchGuard in action on a realistic cloud architecture document. With a single command, ArchGuard ingests the document and queries our Knowledge Graph in Neo4j or embedded Kùzu—which indexes over 1,000 WAF principles, recommendations, and GCP services.*
 >
 > *Notice what just appeared on screen:*
 > 1. *First, an **Overall Alignment Score of 32.1 out of 100**, alongside a granular breakdown across all 6 Well-Architected pillars: Security, Reliability, Operational Excellence, Cost, Performance, and Sustainability.*
@@ -91,13 +91,15 @@ You can record the video in 5 minutes using any of these standard corporate tool
 *Screen: Switch back to Slide 3 & Slide 4 (GraphRAG Engine & Enterprise Safety)*
 
 **What to Say:**
-> *"Under the hood, ArchGuard introduces two major enterprise architectural innovations:*
+> *"Under the hood, ArchGuard introduces three major enterprise architectural innovations:
 >
-> *First, **Configurable Profile-Based Scoring**: All governance rules—rubric levels, pillar weights, and Neo4j Cypher queries—live in versioned JSON profiles. An Architecture Board can update weights or add banking perspectives without touching a single line of code, stamped with an immutable audit hash.*
+> *First, **Configurable Profile-Based Scoring**: All governance rules—rubric levels, pillar weights, and graph queries—live in versioned JSON profiles. An Architecture Board can update weights or add banking perspectives without touching a single line of code, stamped with an immutable audit hash.*
 >
-> *Second, **Dual-Layer Document Caching**: Because architecture documents are large, we use Gemini's Context Caching to cache the blueprint once and share it across all 6 parallel pillar evaluations—slashing input token costs by over 80%. In-memory report caching ensures follow-up agent questions cost zero dollars in LLM calls.*
+> *Second, **Hybrid Graph Backend**: ArchGuard can connect to an enterprise Neo4j database, or run completely in-process using embedded Kùzu with zero Docker and zero database setup required—making it portable to any restricted developer laptop.*
 >
-> *ArchGuard delivers the **complete 5-part Agentic Harness Suite**: an Autonomous Agent, three reusable Skills led by `@waf-assess`, standardized Prompts, a zero-dependency MCP server that APM installs into Claude Code, Copilot, Cursor, OpenCode and more, and deterministic Guardrails, backed by **164 automated unit tests**."*
+> *Third, **Dual-Layer Document Caching**: Because architecture documents are large, we use Gemini's Context Caching to cache the blueprint once in AI memory and share it across all evaluations—slashing input token costs by over 80%. In-memory report caching ensures follow-up agent questions cost zero dollars in LLM calls.*
+>
+> *ArchGuard delivers the **complete 5-part Agentic Harness Suite**: an Autonomous Agent, three reusable Skills led by `@waf-assess`, standardized Prompts, a universal MCP server for Claude Code, Copilot, Cursor, OpenCode and Devin, and deterministic Guardrails, backed by **168 automated unit tests**."*
 
 ---
 

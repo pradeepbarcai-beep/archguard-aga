@@ -5,6 +5,23 @@
 
 ---
 
+## Executive Cheat Sheet: Key Terms Demystified for Evaluators
+
+Before reviewing the slides, here is a quick plain-English guide to the key concepts used in this presentation:
+
+| Technical Term | What It Means in Plain English | Why It Matters to the Business |
+|---|---|---|
+| **GraphRAG** *(Knowledge Graph AI)* | Instead of searching flat text like a regular search engine, it maps rules, best practices, and cloud services as an interconnected web (like a mind map). | Connects architectural rules across Security, Reliability, and Cost without missing hidden dependencies. |
+| **APM** *(Agent Package Manager)* | An enterprise packaging standard (like an App Store for AI developer tools) that packages AI skills, instructions, and tools together. | One-line install (`apm install archguard-aga`) into any developer assistant (Claude Code, GitHub Copilot, Cursor, etc.). |
+| **MCP** *(Model Context Protocol)* | An open industry standard allowing AI agents to connect directly to backend tools, APIs, and databases. | Universal compatibility across all major developer environments without custom plugins. |
+| **Zero-Trust Fact Verification** | An anti-hallucination engine: code independently verifies that every claim made by the AI cites an exact word-for-word quote from the design document. | Guarantees 0% hallucinated compliance; prevents AI from falsely approving an insecure design. |
+| **Dual-Layer Caching (FinOps)** | Smart AI memory: large architecture documents are cached once, avoiding sending 50-page blueprints repeatedly to the LLM. | Slashes cloud AI token costs by **80%+**, reducing review cost from $3,200 to pennies. |
+| **"Minimum Gate" Algorithm** | Prevents "grade averaging": if an architecture fails Security, the entire project score is capped, regardless of how cheap or green it is. | Prevents teams from "gaming" the review by scoring high on Cost or Sustainability while ignoring critical security flaws. |
+| **Hybrid Graph Backend (Kùzu & Neo4j)** | Runs either connected to an enterprise Neo4j database or completely self-contained in-memory using embedded Kùzu. | **Zero Docker and zero database installation** needed on locked-down developer laptops or CI/CD pipelines. |
+| **ARB** *(Architecture Review Board)* | A committee of senior enterprise architects who manually inspect software designs before deployment. | The #1 release bottleneck in enterprises today, taking 2–3 weeks of scheduling per document. |
+
+---
+
 <!-- SLIDE 1 -->
 # Slide 1: Title & Hook
 
@@ -24,48 +41,51 @@
 │   meets enterprise standards before implementation."                  │
 │                                                                        │
 │  APM Package: archguard-aga  |  Targets: Claude, Copilot, OpenCode, ...│
-│  Neo4j GraphRAG (1,083 nodes)  |  Dual-Layer Caching (80%+ Savings)   │
-│  Zero-Trust Fact Verification  |  Configurable Profile-Based Governance│
+│  Hybrid Graph: Neo4j + Embedded Kùzu (Zero-Docker Support)             │
+│  Zero-Trust Fact Verification  |  Dual-Layer Caching (80%+ Savings)   │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
+### Subtitle for Non-Technical Evaluators:
+*ArchGuard-AGA is an automated AI architect that reviews cloud software blueprints in 90 seconds against 1,000+ enterprise standards, providing verified, audit-ready governance with zero hallucinations.*
+
 ### Speaker Notes (Slide 1):
-> *"Good morning, members of the jury and fellow engineers. Today, our teams are building software at unprecedented speeds using Generative AI. But how do we ensure that every architecture design—whether created by a human architect or an AI assistant—actually meets enterprise security, reliability, and cost standards before code is deployed to production?*
+> *"Good morning, members of the jury and fellow engineers. Today, development teams are building software at unprecedented speeds using Generative AI. But how do we ensure that every architecture design—whether created by a human architect or an AI assistant—actually meets enterprise security, reliability, and cost standards before code is deployed to production?
 > 
-> *Introducing **ArchGuard-AGA: The Architecture Governance Agent**. Published as a production-grade APM Package for Capgemini ER&D, ArchGuard transforms manual, slow architecture governance into an automated, evidence-backed GraphRAG engine."*
+> Introducing **ArchGuard-AGA: The Architecture Governance Agent**. Published as a production-ready APM Package for Capgemini ER&D, ArchGuard transforms manual, weeks-long architecture reviews into an automated, evidence-backed evaluation engine that runs in seconds."*
 
 ---
 
 <!-- SLIDE 2 -->
 # Slide 2: The Enterprise Challenge
 
-### The Problem: AI Code Acceleration vs. The 3-Week Manual Review Wall
+### The Problem: AI Speed vs. The 3-Week Manual Review Wall
 
 ```
    ┌───────────────────────────┐         ┌───────────────────────────┐         ┌───────────────────────────┐
    │  10x Architecture Gen     │         │  The 3-Week ARB Wall      │         │  Regulatory Penalty       │
    ├───────────────────────────┤         ├───────────────────────────┤         ├───────────────────────────┤
-   │ • Copilot, Claude & Kiro  │         │ • Architecture Review     │         │ • FSI / DORA resilience   │
-   │   produce designs in mins │   VS    │   Boards meet bi-weekly   │   ==>   │   and audit mandates      │
-   │ • Creates massive review  │         │ • 15-20 senior hours per  │         │ • High risk of production │
-   │   backlog across teams    │         │   manual document review  │         │   outages & security breaches
-   │ • Latent architectural    │         │ • Reviewer fatigue leads  │         │ • Teams bypass ARB to hit │
-   │   drift goes unnoticed    │         │   to subjective spot-checks│        │   sprint deadlines ($$$)  │
+   │ • AI tools create complex │         │ • Architecture Review     │         │ • Strict banking & AI     │
+   │   designs in minutes      │   VS    │   Boards meet bi-weekly   │   ==>   │   regulations (DORA/EU)   │
+   │ • Creates massive review  │         │ • 16 senior hours per     │         │ • High risk of production │
+   │   backlog across teams    │         │   manual document review  │         │   outages & security gaps │
+   │ • Subtle architectural    │         │ • Reviewer fatigue leads  │         │ • Teams bypass review to  │
+   │   flaws go unnoticed      │         │   to subjective spot-checks│        │   hit deadlines ($$$)     │
    └───────────────────────────┘         └───────────────────────────┘         └───────────────────────────┘
 ```
 
-### Key Business Pain Points:
-1. **The GenAI Acceleration Paradox**: Generative AI has made designing architectures 10x faster, but the governance mechanism remains entirely human and manual.
-2. **Review Bottleneck**: Manual Architecture Review Boards (ARBs) take 2 to 3 weeks of scheduling and 15–20 hours of expensive architect time per document.
-3. **Severe Downstream Risks**: Teams under deadline pressure often bypass review, leading to critical security flaws, unbudgeted cloud waste, or regulatory non-compliance in banking and healthcare.
+### Key Business Pain Points (Demystified):
+1. **The GenAI Acceleration Paradox**: Generative AI has made designing software architectures 10x faster, but the governance mechanism (the Architecture Review Board) remains entirely human and manual.
+2. **Review Bottleneck (The ARB Wall)**: Getting human approval takes 2 to 3 weeks of scheduling and 15–20 hours of expensive senior architect time (~$3,200 per document).
+3. **Severe Downstream Risks & Compliance Penalties**: Under sprint pressure, teams often bypass review. In regulated sectors like Banking and Healthcare, an unvetted architecture can lead to millions in regulatory fines under operational resilience mandates (e.g. DORA) or the EU AI Act.
 
 ### Speaker Notes (Slide 2):
-> *"Across our enterprise accounts, we face a paradox: Generative AI allows developers to draft cloud architectures in minutes, but getting them approved by an Architecture Review Board still takes up to three weeks. In regulated industries like Banking and Healthcare, an unvetted design can lead to millions in regulatory fines under DORA or the EU AI Act. When projects stall waiting for ARB sign-off, or worse, bypass governance to meet deadlines, the risk of architectural drift and critical outages explodes."*
+> *"Across our enterprise accounts, we face a major paradox: Generative AI allows developers to draft cloud architectures in minutes, but getting them approved by an Architecture Review Board still takes up to three weeks. In regulated industries like Banking and Healthcare, an unvetted design can lead to millions in fines or disastrous production outages. When engineering teams stall waiting for review sign-off, or worse, bypass governance to meet sprint deadlines, technical debt and security risks explode."*
 
 ---
 
 <!-- SLIDE 3 -->
-# Slide 3: ArchGuard-AGA Solution: GraphRAG & Configurable Profiles
+# Slide 3: ArchGuard-AGA Solution: Hybrid Knowledge Graph & Smart Policies
 
 ### Automated, Evidence-Backed Alignment with Zero-Code Policy Flexibility
 
@@ -82,9 +102,10 @@
                                      │                            │
                                      ▼                            ▼
                  ┌─────────────────────────────────┐   ┌────────────────────────────────┐
-                 │       Neo4j Knowledge Graph     │   │      Gemini 2.5 Reasoner       │
-                 │   1,083 Nodes | 1,713 Relations │   │   Checklist Evaluation         │
-                 │   6 Pillars + FSI & AI-ML       │   │   Structured Evidence Output   │
+                 │    Hybrid Graph Backend         │   │      Gemini 2.5 Reasoner       │
+                 │   Neo4j OR Embedded Kùzu        │   │   Checklist Evaluation         │
+                 │   1,083 Nodes | 1,713 Relations │   │   Structured Evidence Output   │
+                 │   Zero-Docker Support           │   │                                │
                  └─────────────────────────────────┘   └────────────────────────────────┘
                                      │                            │
                                      └─────────────┬──────────────┘
@@ -102,27 +123,28 @@
 ```
 
 ### Key Architectural Capabilities:
-- **Extensible Enterprise Knowledge Graph**: 1,000+ nodes & relationships dynamically mapping hierarchical WAF pillars, principles, actionable recommendations, and GCP services.
-- **Comprehensive WAF Coverage & Pluggable Perspectives**: Full evaluation across all 6 core Google Cloud Well-Architected Framework pillars, with modular domain subgraphs for **Financial Services (FSI)**, **Enterprise AI/ML**, and extensible to future industry verticals.
-- **Multimodal Blueprint Ingestion**: Preserves structured tabular specifications and visual architecture diagram metadata (captions & alt-text) for comprehensive, multi-format design audits.
+- **Enterprise Knowledge Graph (GraphRAG)**: Over 1,000 interconnected nodes mapping Google Cloud Well-Architected Framework (WAF) pillars, principles, concrete recommendations, and specific cloud products.
+- **★ Hybrid Graph Backend (Runs Anywhere — Even Without Docker)**:
+  - Supports enterprise **Neo4j** (remote or local container).
+  - Automatically falls back to **embedded Kùzu**—running in-process like SQLite with **zero Docker, zero background daemons, and zero open ports**. Ideal for locked-down laptops and CI/CD pipelines.
+- **Multimodal Blueprint Ingestion**: Understands both written text and visual architecture diagrams (captions, tables, and alt-text) for comprehensive design audits.
 - **★ Configurable Profile-Based Assessment (Zero Code Changes)**:
-  - All scoring logic lives in versioned JSON profiles (`archguard/config/scoring/`, shipped with the waf-assess skill).
-  - Teams can inherit baseline profiles (`"extends"`) and customize weights, rubrics, or Cypher queries in 5 lines of JSON.
-  - Every assessment stamps `profile_id`, `profile_hash`, `graph_version`, and `model` for immutable auditability.
+  - All scoring criteria, weights, and rubrics live in versioned JSON profiles (`archguard/config/scoring/`).
+  - Teams can inherit baseline profiles and tune rules for Banking, Retail, or Healthcare in 5 lines of configuration without changing code.
 - **★ "Minimum Gate" Scoring Algorithm**:
   - Eliminates "compensatory bias": if a critical pillar fails (e.g. Security score < 40), the overall score is strictly capped—preventing high Sustainability or Cost scores from hiding critical vulnerabilities.
 
 ### Speaker Notes (Slide 3):
-> *"ArchGuard-AGA solves this by automating the review against the Google Cloud Well-Architected Framework using GraphRAG. We ingested the entire WAF into Neo4j, creating an interconnected graph of over 1,000 nodes—linking pillars, principles, concrete recommendations, and GCP services.*
+> *"ArchGuard-AGA automates this review against the Google Cloud Well-Architected Framework using Knowledge Graph AI. We ingested the entire framework into an interconnected graph of over 1,000 nodes—linking pillars, principles, recommendations, and cloud services.
 > 
-> *Crucially, ArchGuard is built for governance agility through **Configurable Profile-Based Scoring**. Everything—rubric levels, pillar weights, and Neo4j Cypher queries—lives in versioned JSON profiles. An Architecture Board can update weights or add banking perspectives without touching a single line of code.*
+> And with our latest **Hybrid Graph Backend**, ArchGuard runs anywhere: it can connect to an enterprise Neo4j server, or run completely in-process using embedded Kùzu with zero Docker and zero database setup required.
 > 
-> *We also introduced our **Minimum Gate algorithm**: if an architecture fails Security, its overall score is capped, ensuring teams cannot game the system by having high scores in Cost or Sustainability."*
+> Crucially, our scoring logic is entirely configurable via JSON profiles—allowing governance teams to adjust weights or add banking compliance rules without writing code. And our **Minimum Gate algorithm** ensures that no project can pass if its Security pillar fails, eliminating grade-averaging loopholes."*
 
 ---
 
 <!-- SLIDE 4 -->
-# Slide 4: Enterprise Safety, Dual-Layer Caching & The Agentic Harness
+# Slide 4: Enterprise Safety, Dual-Layer Caching & The Agentic Suite
 
 ### Zero-Trust Verification Paired with 80%+ Token Cost Savings
 
@@ -142,23 +164,21 @@
 
 ### High-Value Safety & Cost Innovations:
 1. **Zero-Trust Verbatim Quote Verification**:
-   - The model must cite exact verbatim text from the architecture document.
-   - Python code verifies every quote against the source HTML; unsupported claims are discarded and ratings capped at "Mentioned" (Level 1).
+   - The AI cannot simply claim a design is compliant. It must cite an exact verbatim quote from the architecture document.
+   - Deterministic Python code checks the quote against the source text; ungrounded claims are dropped, guaranteeing **0% hallucination**.
 2. **★ Dual-Layer Document Caching (FinOps Optimization)**:
-   - **Layer 1: Gemini Context Caching (`caches.create`)**: Large architecture blueprints (10k–50k tokens) are cached once in Gemini and shared across all 6 parallel pillar evaluations. This slashes input token costs by **75% to 85%**.
-   - **Layer 2: In-Memory Handle & Report Caching (`store.py`)**: Documents are referenced by lightweight 16-character content hashes (`document_id`). Evaluated reports are cached by `(document_id, profile_hash, graph_version)`. Follow-up conversational agent turns and remediation Q&A cost **$0 in LLM calls and return with 0ms latency**.
-3. **2-Tier Deterministic Guardrails**:
-   - Fast deterministic string checks reject foreign cloud blueprints (AWS) without LLM calls.
-   - `gemini-3.1-flash-lite` (0 thinking budget) immediately rejects out-of-scope chat.
-4. **164 Automated Unit Tests**: Complete mocked test suite running in under 0.5s guarantees production stability.
+   - **Layer 1: Gemini Context Caching**: Large architecture blueprints (10k–50k tokens) are cached in Gemini memory and shared across all parallel evaluations—slashing input token costs by **80%+**.
+   - **Layer 2: In-Memory Handle & Report Store**: Documents are given lightweight 16-character content IDs (`document_id`). Evaluated reports are cached in memory. Follow-up conversational agent queries and remediation discussions cost **$0 in LLM calls and return with 0ms latency**.
+3. **Deterministic Guardrails**: Fast string pattern matching automatically filters out foreign cloud documents (e.g., AWS) without wasting LLM calls.
+4. **168 Automated Unit Tests**: Complete test suite runs in under 2 seconds with zero external database dependencies, ensuring enterprise stability.
 
 ### Speaker Notes (Slide 4):
-> *"Why can enterprise architects and FinOps teams trust ArchGuard?
-> First, our **Zero-Trust Evidence Verification**: Every finding requires an exact verbatim quote from the document. If an LLM hallucinates compliance, our code drops the finding and caps the score.*
+> *"Why can enterprise architects and FinOps leaders trust ArchGuard?
+> First, our **Zero-Trust Evidence Verification**: Every positive finding requires an exact verbatim quote from the document. If an LLM hallucinates compliance, our code drops the finding and caps the score.
 > 
-> *Second, our **Dual-Layer Document Caching**: In enterprise architectures, documents are massive. Using Gemini's Context Caching, we cache the architecture once and reuse it across all 6 parallel pillar evaluations—slashing input token costs by over 80%. When an architect asks follow-up questions in the agent, our in-memory report store answers instantly at zero LLM cost.*
+> Second, our **Dual-Layer Document Caching**: Massive blueprints are cached once in AI memory and shared across all evaluations—cutting token costs by over 80%. When an architect asks follow-up questions, our in-memory report store answers instantly at zero LLM cost.
 > 
-> *Backed by deterministic guardrails and 164 unit tests, ArchGuard delivers enterprise-grade robustness."*
+> Backed by deterministic guardrails and 168 automated unit tests, ArchGuard delivers true enterprise-grade reliability."*
 
 ---
 
@@ -171,21 +191,21 @@
 |---|---|---|---|
 | **Review Velocity** | 14 – 21 Days (Scheduling + Meeting) | **90 Seconds** | **> 99.3% Reduction** in cycle time |
 | **Architect Billable Hours** | 16 Senior Hours (~$3,200) | **Zero Manual Hours** ($0.04 API) | **> 99.9% Direct Cost Savings** |
-| **Token Efficiency** | Repeated un-cached inputs | **Gemini Context Caching** | **80%+ Token Cost Reduction** |
+| **Token Efficiency** | Repeated un-cached inputs | **Context Caching** | **80%+ Token Cost Reduction** |
 | **Review Coverage** | Subjective spot-checks (10–15 items) | **100% Comprehensive** (176 criteria) | **10x Deeper Review Depth** |
 | **Hallucination Rate** | High risk with generic LLM chat | **0% Ungrounded Findings** | **Verbatim Evidence Verification** |
 | **Scoring Reproducibility** | Varies by reviewer & mood | **100% Deterministic** | **Standardized Enterprise Benchmark** |
 | **Remediation Speed** | 3-page email drafted over 2 days | **Instant Ranked Roadmap** | **Immediate sprint backlog items** |
 
-### What this means across Capgemini ER&D:
-- **Velocity**: Releases that were blocked for 3 weeks waiting for architecture sign-off can now achieve pre-approval in their first sprint.
-- **Scale**: A single architect can oversee 50 projects instead of 5, shifting their focus from tedious checklist verification to strategic innovation.
+### What This Means Across Capgemini ER&D:
+- **Velocity**: Releases blocked for 3 weeks waiting for architecture approval can now achieve pre-approval in sprint planning.
+- **Scale**: A single lead architect can oversee 50 projects instead of 5, shifting focus from manual checklist verification to strategic innovation.
 - **Cost**: Dual-layer caching ensures automated governance costs pennies per review, making enterprise-wide rollout cost-neutral.
 
 ### Speaker Notes (Slide 5):
-> *"Let's examine the hard numbers. Today, an Architecture Review costs approximately 16 hours of senior architect time—around $3,200 per review—and delays sprints by 2 to 3 weeks. ArchGuard runs in 90 seconds for less than 5 cents in API compute.*
+> *"Let's look at the hard numbers. Today, an Architecture Review Board requires approximately 16 hours of senior architect time—around $3,200 per review—and delays sprints by 2 to 3 weeks. ArchGuard completes the entire audit in 90 seconds for less than 5 cents in API compute.
 > 
-> *With our context caching, token consumption drops by over 80%. Instead of subjective spot-checks, ArchGuard systematically evaluates 176 Google Cloud criteria across all 6 pillars. That is a 99.3% reduction in turnaround time, giving engineering teams immediate feedback and a prioritized remediation roadmap."*
+> With context caching, token consumption drops by over 80%. Instead of subjective spot-checks, ArchGuard systematically evaluates 176 Google Cloud criteria across all 6 pillars. That is a 99.3% reduction in turnaround time, giving engineering teams immediate feedback and a prioritized remediation roadmap."*
 
 ---
 
@@ -203,23 +223,24 @@
                ┌───────────────────────────┬───────────────┴───────────────┬───────────────────────────┐
                ▼                           ▼                               ▼                           ▼
   ┌─────────────────────────┐ ┌─────────────────────────┐     ┌─────────────────────────┐ ┌─────────────────────────┐
-  │   OpenCode / Claude     │ │     GitHub Copilot      │     │  Cursor / Codex / Devin │ │     CI/CD CLI         │
+  │   OpenCode / Claude     │ │     GitHub Copilot      │     │  Cursor / Codex / Devin │ │  Restricted Workstation │
   ├─────────────────────────┤ ├─────────────────────────┤     ├─────────────────────────┤ ├─────────────────────────┤
-  │ Run @waf-assess or      │ │ Connect as MCP tool;    │     │ Same skills and MCP     │ │ python -m scoring.cli   │
-  │ converse directly with  │ │ audit architecture docs │     │ server, written by      │ │ runs in pipelines for   │
-  │ agent in CLI terminal   │ │ in VS Code / IDE        │     │ apm install --target    │ │ zero-LLM gate checks    │
+  │ Run @waf-assess or      │ │ Connect as MCP tool;    │     │ Same skills and MCP     │ │ Zero-Docker Kùzu mode   │
+  │ converse directly with  │ │ audit architecture docs │     │ server, written by      │ │ runs in-process without │
+  │ agent in CLI terminal   │ │ in VS Code / IDE        │     │ apm install --target    │ │ admin or database setup │
   └─────────────────────────┘ └─────────────────────────┘     └─────────────────────────┘ └─────────────────────────┘
 ```
 
 ### Reusability Highlights:
-- **Published to Capgemini Catalog**: Fully aligned with the APM specification (`apm.yml`, semantic tag `v1.0.0`).
-- **Target Harness Versatility**: `apm install --target` deploys the same skills, agent, prompts and MCP server to Claude Code, GitHub Copilot, OpenCode, Cursor, Codex, Windsurf and Devin.
-- **Offline / Zero-Cost Mode**: Supports offline keyword-based assessment for air-gapped environments or build pipeline execution without LLM costs.
+- **Published to Capgemini Catalog**: Fully aligned with the APM specification (`apm.yml`, semantic tag `v1.0.0`) under the PSE capability.
+- **Target Harness Versatility**: `apm install --target` deploys the same skills, agent, prompts, and MCP server to Claude Code, GitHub Copilot, OpenCode, Cursor, Codex, Windsurf, and Devin.
+- **★ Zero-Docker Flexibility**: In restricted environments where Docker and database daemons are prohibited by policy, ArchGuard runs 100% in-process via embedded Kùzu.
+- **Offline / Zero-Cost Mode**: Supports offline keyword-based assessment for air-gapped environments or CI/CD pre-commit hooks with zero LLM costs.
 
 ### Speaker Notes (Slide 6):
-> *"ArchGuard was built for immediate adoption. It is packaged according to Capgemini's APM standard and can be installed with a single command: `apm install archguard-aga`.*
+> *"ArchGuard was built for immediate adoption. It is packaged according to Capgemini's APM standard and installs with a single command: `apm install archguard-aga`.
 > 
-> *Because we built a standard MCP server, engineers can invoke the `@waf-assess` skill inside OpenCode or Claude, query it from GitHub Copilot inside VS Code or any other harness APM supports, or run it headlessly in CI/CD pipelines."*
+> Because we built a standard MCP server, engineers can invoke the `@waf-assess` skill inside OpenCode or Claude, query it from GitHub Copilot inside VS Code, or run it headlessly in CI/CD pipelines. And on locked-down laptops where Docker is prohibited, our embedded Kùzu backend runs self-contained without needing any local database setup."*
 
 ---
 
@@ -240,7 +261,7 @@
 ├─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ 🏆 COMMUNITY FAVORITES                                                                                  │
 │    The developer companion every engineer wishes they had before facing an ARB: 1-click install,       │
-│    zero hallucination via verbatim quote verification, and actionable 1-2-3 remediation roadmaps.       │
+│    zero hallucination via verbatim quote verification, zero-Docker portability, and 1-2-3 roadmaps.     │
 └─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -253,6 +274,6 @@
 > *"To summarize: ArchGuard-AGA represents the pinnacle of agentic engineering.
 > - For the **Best Business Challenge**, it saves thousands of engineering hours and removes the single largest blocker in software release cycles.
 > - For the **Best Industry Challenge**, it provides domain-specific governance for Banking, Financial Services, and Mission-Critical AI.
-> - And for the **Community Favorite**, it is a developer-first tool that helps every engineer pass their architecture review on the first try.
+> - And for the **Community Favorite**, it is a developer-first tool with zero-Docker portability that helps every engineer pass their architecture review on the first try.
 > 
 > Thank you, and we welcome your questions!"*

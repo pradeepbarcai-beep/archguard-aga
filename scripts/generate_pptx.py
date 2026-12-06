@@ -1,7 +1,9 @@
 """
 Generator script for ArchGuard-AGA Hackathon Pitch Deck PowerPoint (.pptx).
 Creates an executive 16:9 widescreen presentation with Capgemini ER&D branding.
-Includes high-value features: Dual-Layer Caching, Configurable Profiles, Minimum Gate, and Guardrails.
+Includes high-value features: Dual-Layer Caching, Configurable Profiles, Minimum Gate,
+Hybrid Graph Backend (Neo4j + Zero-Docker Embedded Kùzu), and 168 Unit Tests.
+Designed with clear, evaluator-friendly language demystifying technical terms.
 """
 
 import os
@@ -102,7 +104,7 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     p3.space_after = Pt(30)
 
     p4 = tf1.add_paragraph()
-    p4.text = "Package: archguard-aga (APM)  |  Capability: PSE  |  Neo4j GraphRAG + Gemini 2.5 + MCP  |  Dual-Layer Caching"
+    p4.text = "Package: archguard-aga (APM)  |  Capability: PSE  |  Hybrid Graph (Neo4j + Zero-Docker Kùzu)  |  80%+ Cost Caching"
     p4.font.size = Pt(13)
     p4.font.bold = True
     p4.font.color.rgb = C_CYAN
@@ -125,9 +127,9 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     p.space_after = Pt(12)
 
     bullets1 = [
-        ("GenAI Explosion", "Developers use Copilot, Claude & Kiro to produce architecture designs 10x faster."),
-        ("Architectural Drift", "Unreviewed AI designs introduce latent security flaws, cost overruns, and reliability gaps."),
-        ("Manual Backlog", "Review demands have doubled, but architect capacity remains fixed.")
+        ("AI Drafting Speed", "Developers use AI assistants (Copilot, Claude) to produce complex cloud architectures 10x faster."),
+        ("Silent Architectural Drift", "Unreviewed designs introduce latent security vulnerabilities, runaway cloud costs, and reliability flaws."),
+        ("Review Backlog", "Architecture review volume has multiplied, but senior architect capacity remains completely fixed.")
     ]
     for title, desc in bullets1:
         p = tf.add_paragraph()
@@ -154,9 +156,9 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     p.space_after = Pt(12)
 
     bullets2 = [
-        ("2-3 Week Wait Time", "Architecture Review Boards (ARBs) meet bi-weekly, delaying sprint releases."),
-        ("15-20 Senior Hours", "Reviewing an architecture requires costly manual cross-checks against checklists."),
-        ("Inconsistent Audits", "Reviews depend heavily on individual reviewer subjectivity and memory.")
+        ("2-3 Week Delay", "Architecture Review Boards (ARBs)—committees of senior architects—meet bi-weekly, delaying sprint releases."),
+        ("16 Senior Hours ($3,200)", "Auditing a single design requires manual cross-referencing against 100+ pages of best practices."),
+        ("Subjective Spot-Checks", "Fatigued human reviewers perform inconsistent spot-checks, letting critical defects slip into production.")
     ]
     for title, desc in bullets2:
         p = tf.add_paragraph()
@@ -183,9 +185,9 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     p.space_after = Pt(12)
 
     bullets3 = [
-        ("DORA & FSI Mandates", "Strict digital operational resilience rules in Banking & Financial Services."),
-        ("AI Safety & EU AI Act", "High-risk AI architectures require verifiable governance and audit trails."),
-        ("Bypassing ARB = Catastrophe", "Teams facing deadlines skip reviews, causing costly security & outage crises.")
+        ("DORA & FSI Mandates", "Strict digital operational resilience rules in Banking & Financial Services mandate verifiable governance."),
+        ("AI Safety & EU AI Act", "High-risk AI architectures require transparent, reproducible audit trails before deployment."),
+        ("Bypassing Review = Outages", "Under sprint deadlines, teams skip manual review, causing costly security breaches and system outages.")
     ]
     for title, desc in bullets3:
         p = tf.add_paragraph()
@@ -201,10 +203,10 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
         p_desc.space_after = Pt(8)
 
     # ==========================================
-    # SLIDE 3: THE SOLUTION - GRAPHRAG ENGINE & CONFIGURABLE PROFILES
+    # SLIDE 3: THE SOLUTION - HYBRID GRAPHRAG & CONFIGURABLE PROFILES
     # ==========================================
     s3 = prs.slides.add_slide(blank_layout)
-    add_header(s3, "ArchGuard-AGA: Automated GraphRAG & Configurable Governance Profiles")
+    add_header(s3, "ArchGuard-AGA: Hybrid Knowledge Graph & Smart Governance Engine")
 
     # Column Left: Core Capabilities (Cards)
     add_card(s3, Inches(0.8), Inches(1.6), Inches(5.6), Inches(2.6))
@@ -212,16 +214,16 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Neo4j GraphRAG & WAF Alignment"
-    p.font.size = Pt(16)
+    p.text = "Hybrid Graph Backend (Neo4j + Zero-Docker Kùzu)"
+    p.font.size = Pt(15.5)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
     p.space_after = Pt(4)
     p2 = tf.add_paragraph()
     p2.text = (
-        "• Extensible Enterprise Knowledge Graph (1,000+ nodes & relationships) dynamically mapping hierarchical WAF pillars, principles, actionable recommendations, and GCP services.\n"
-        "• Comprehensive 6-pillar Well-Architected alignment with pluggable industry & regulatory perspectives (Financial Services, Enterprise AI/ML, and extensible to future verticals).\n"
-        "• Multimodal Blueprint Ingestion preserving structured tabular specs and architecture diagram metadata (captions & alt-text) for comprehensive design audits."
+        "• Knowledge Graph AI (1,083 nodes & 1,713 relationships) dynamically mapping WAF pillars, principles, concrete recommendations, and GCP services.\n"
+        "• ★ Zero-Docker Flexibility: Connects to enterprise Neo4j, or runs completely in-process using embedded Kùzu (like SQLite) with zero Docker or server setup.\n"
+        "• Multimodal Blueprint Ingestion: Understands written design specs as well as architecture diagram metadata (captions, tables, and alt-text)."
     )
     p2.font.size = Pt(10.5)
     p2.font.color.rgb = C_SLATE
@@ -232,16 +234,16 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "★ Configurable Profile-Based Scoring (Zero Code Changes)"
+    p.text = "★ Configurable Policy Profiles (Zero Code Changes)"
     p.font.size = Pt(15.5)
     p.font.bold = True
     p.font.color.rgb = C_BLUE
     p.space_after = Pt(4)
 
     profile_points = [
-        ("Pure JSON Policy Files", "Scoring profiles in archguard/config/scoring/ control Cypher criteria queries, rubric levels, and weights."),
+        ("Business Policy in JSON", "Scoring profiles in archguard/config/scoring/ define criteria queries, rubric levels, and weights without programming."),
         ("Profile Inheritance ('extends')", "Teams inherit baseline profiles and customize rules for Banking, Retail, or Healthcare in 5 lines."),
-        ("Auditable Version Hashes", "Every assessment stamps profile_id, profile_hash, graph_version, and model for strict regulatory compliance.")
+        ("Auditable Fingerprints", "Every assessment stamps profile_id, profile_hash, graph_version, and model for strict regulatory audit compliance.")
     ]
     for title, desc in profile_points:
         p = tf.add_paragraph()
@@ -261,23 +263,23 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Evaluation Pipeline & Scoring Architecture"
-    p.font.size = Pt(17)
+    p.text = "Automated Evaluation Pipeline & Safety Gates"
+    p.font.size = Pt(16.5)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
     p.space_after = Pt(10)
 
     pipeline_steps = [
-        ("1. Ingestion & Graph Cypher Selection", "Document is hashed and ingested; profile-driven Cypher queries extract tailored criteria dynamically from Neo4j."),
-        ("2. Hybrid & Checklist Evaluation", "Gemini 2.5 evaluates the design against graph checklist items; structured JSON output eliminates fragile parsing."),
-        ("3. Zero-Trust Evidence Verification", "Every finding must cite verbatim document quotes; unsupported claims are discarded and ratings capped in code."),
-        ("4. 'Minimum Gate' Aggregation Algorithm", "Solves compensatory bias: if a critical pillar (e.g. Security) fails, the overall score is strictly capped—preventing high Cost or Sustainability scores from hiding vulnerabilities."),
-        ("5. Prioritized Remediation Roadmap", "Recommendations mathematically ranked by gap_size * pillar_weight and priority (High/Med/Low) for immediate sprint action.")
+        ("1. Blueprint Ingestion & Graph Mapping", "Architecture document is hashed and parsed; criteria are dynamically extracted from Neo4j or embedded Kùzu."),
+        ("2. Checklist Evaluation via Gemini 2.5", "Evaluates design against 176+ checklist items; structured JSON output eliminates unreliable LLM responses."),
+        ("3. Zero-Trust Evidence Verification", "Every positive finding must cite an exact verbatim quote; ungrounded claims are automatically dropped in code."),
+        ("4. ★ 'Minimum Gate' Algorithm (No Grade Averaging)", "Solves compensatory bias: if a critical pillar (e.g. Security) fails, the overall score is strictly capped—preventing high Cost or Sustainability scores from hiding security vulnerabilities."),
+        ("5. Prioritized Remediation Roadmap", "Missing areas are mathematically ranked by severity and business impact for immediate engineering sprint action.")
     ]
     for step, desc in pipeline_steps:
         p = tf.add_paragraph()
         p.text = f"{step}"
-        p.font.size = Pt(12)
+        p.font.size = Pt(11.5)
         p.font.bold = True
         p.font.color.rgb = C_BLUE
         p.space_after = Pt(1)
@@ -300,17 +302,17 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     tf.word_wrap = True
     p = tf.paragraphs[0]
     p.text = "Zero-Trust Evidence & Deterministic Guardrails"
-    p.font.size = Pt(16.5)
+    p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
     p.space_after = Pt(8)
 
     zt_points = [
-        ("Verbatim Quote Fact-Check", "Every finding must cite an exact verbatim quote from the architecture document. Programmatic verification drops unverified claims."),
-        ("Hallucination Cap", "If claimed evidence does not exist in the source document, the rating is capped at 'Mentioned' (Level 1)."),
-        ("Deterministic Code-Based Math", "Scores, weights (Security = 1.5x), and minimum gates are computed in Python code, never by the LLM."),
-        ("2-Tier Platform & Topic Guardrails", "Fast deterministic string checks reject foreign cloud blueprints (AWS) without LLM calls; gemini-3.1-flash-lite (0 thinking budget) filters out-of-scope chat."),
-        ("164 Automated Unit Tests", "Full mock coverage ensures zero-regression stability and reliable execution across all harnesses.")
+        ("Verbatim Quote Fact-Check", "AI cannot guess compliance. Every finding must cite an exact word-for-word quote from the architecture document, verified by code."),
+        ("Anti-Hallucination Cap", "If claimed evidence does not exist in the source document, the finding is discarded and the rating capped at 'Mentioned' (Level 1)."),
+        ("Deterministic Python Math", "Scores, weights (Security = 1.5x), and minimum gates are computed in Python code, never by the LLM."),
+        ("Fast Platform Guardrails", "Fast pattern checks reject non-Google Cloud blueprints (AWS) in 0ms without wasting expensive LLM calls."),
+        ("168 Automated Unit Tests", "Comprehensive test suite runs in 1.5s with zero external database dependencies, ensuring enterprise production stability.")
     ]
     for title, desc in zt_points:
         p = tf.add_paragraph()
@@ -331,18 +333,18 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "★ Dual-Layer Caching & The Agentic Suite"
-    p.font.size = Pt(16.5)
+    p.text = "★ Dual-Layer Smart Caching & The Agentic Suite"
+    p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
     p.space_after = Pt(8)
 
     caching_points = [
-        ("Gemini Context Caching (caches.create)", "Large architecture blueprints (10k-50k tokens) are cached once in Gemini with a TTL and shared across all 6 parallel pillar calls—slashing input token costs by 75% to 85%."),
-        ("In-Memory Report Caching (store.py)", "Reports are cached by (document_id, profile_hash, graph_version). Follow-up agent turns, explanations, and remediation Q&A cost $0 in LLM calls and return with 0ms latency."),
-        ("Primary Reusable Skill (@waf-assess)", ".apm/skills/waf-assess/ encapsulates procedural review knowledge for OpenCode, Claude, and CLI."),
-        ("Zero-Dependency MCP Server", "archguard.mcp_server stdio server (declared in apm.yml) exposes 7 governance tools to Claude Code, Copilot, Cursor and more."),
-        ("Offline Zero-Cost Evaluator", "Keyword evaluator runs 100% locally in 0.5s for air-gapped CI/CD pre-commit hooks.")
+        ("Gemini Context Caching (Smart AI Memory)", "Large architecture blueprints (10k-50k tokens) are cached once in Gemini memory and shared across all parallel evaluations—slashing token costs by 80%+."),
+        ("In-Memory Report Caching (store.py)", "Reports are cached by document ID and profile hash. Follow-up conversational agent turns and Q&A cost $0 in LLM calls and return with 0ms latency."),
+        ("Primary Reusable Skill (@waf-assess)", "Encapsulates procedural review knowledge for Claude Code, OpenCode, and CLI."),
+        ("Universal MCP Server", "Native Model Context Protocol stdio server exposes 7 governance tools to any AI assistant (Claude, Copilot, Cursor)."),
+        ("Zero-Docker Embedded Execution", "Built-in Kùzu graph database runs completely in-process for locked-down laptops or air-gapped CI/CD build checks.")
     ]
     for title, desc in caching_points:
         p = tf.add_paragraph()
@@ -366,7 +368,7 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     metrics = [
         ("Review Velocity", "14 - 21 Days", "90 Seconds", "> 99% Faster", C_GREEN),
         ("Engineering Cost", "$3,200 (16 hrs)", "$0.04 (API Cost)", "> 99.9% Savings", C_GREEN),
-        ("Token Efficiency", "Uncached Repeated Input", "Context Caching", "80%+ Token Saved", C_GREEN),
+        ("Token Efficiency", "Uncached Repeated Input", "Context Caching", "80%+ Cost Saved", C_GREEN),
         ("Review Coverage", "Spot-Checks", "100% (176 items)", "Complete Audit", C_BLUE),
     ]
 
@@ -415,14 +417,18 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     tf.word_wrap = True
 
     p = tf.paragraphs[0]
-    p.text = "Enterprise Value Delivered:"
+    p.text = "Enterprise Business Value Delivered:"
     p.font.size = Pt(14.5)
     p.font.bold = True
     p.font.color.rgb = C_CYAN
     p.space_after = Pt(4)
 
     p2 = tf.add_paragraph()
-    p2.text = "• Accelerates cloud sprint velocity by shifting architecture review left directly into developer workflows.\n• Eliminates unvetted AI architectural drift before deployment, preventing multimillion-dollar outages.\n• Dual-layer caching slashes token costs by 80%+, making automated governance cost-neutral for enterprise scale."
+    p2.text = (
+        "• Unblocks software delivery by shifting architecture governance directly into developer sprint cycles.\n"
+        "• Eliminates unvetted AI architectural drift before production, avoiding multimillion-dollar outages.\n"
+        "• Dual-layer caching slashes token consumption by 80%+, making enterprise-wide deployment cost-neutral."
+    )
     p2.font.size = Pt(11.5)
     p2.font.color.rgb = C_WHITE
 
@@ -430,7 +436,7 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     # SLIDE 6: CONSUMPTION & REUSABILITY
     # ==========================================
     s6 = prs.slides.add_slide(blank_layout)
-    add_header(s6, "Frictionless Adoption: Reusable Across Tools & Teams")
+    add_header(s6, "Frictionless Adoption: Reusable Across Developer Assistants")
 
     add_card(s6, Inches(0.8), Inches(1.7), Inches(5.6), Inches(5.2))
     tb = s6.shapes.add_textbox(Inches(1.0), Inches(1.9), Inches(5.2), Inches(4.8))
@@ -438,27 +444,27 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     tf.word_wrap = True
     p = tf.paragraphs[0]
     p.text = "Published APM Package Standard"
-    p.font.size = Pt(18)
+    p.font.size = Pt(17.5)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
     p.space_after = Pt(12)
 
     apm_points = [
-        ("Capgemini Artifacts Repository", "Indexed under PSE capability (Products & Systems Engineering) and ready for immediate enterprise-wide consumption."),
-        ("One-Line Installation", "apm install https://assets.engine.capgemini.com/engine_pkuma125/archguard-aga.git"),
-        ("Semantic Versioning", "Strict v1.0.0 git tag alignment with apm.yml package manifest."),
-        ("Zero Dependency MCP Server", "Native stdio protocol connects directly to OpenCode, Claude Desktop, and GitHub Copilot without extra middleware.")
+        ("Capgemini Artifacts Repository", "Published under PSE capability (Products & Systems Engineering) as an enterprise-grade AI package."),
+        ("One-Line 1-Click Install", "apm install https://assets.engine.capgemini.com/engine_pkuma125/archguard-aga.git (like an App Store for AI tools)."),
+        ("Semantic Versioning", "Strict v1.0.0 git tag alignment with apm.yml package manifest for deterministic CI/CD."),
+        ("Universal MCP Standard", "Native Model Context Protocol stdio server connects to Claude, Copilot, Cursor, and OpenCode without extra plugins.")
     ]
     for title, desc in apm_points:
         p = tf.add_paragraph()
         p.text = f"★ {title}"
-        p.font.size = Pt(13)
+        p.font.size = Pt(12.5)
         p.font.bold = True
         p.font.color.rgb = C_BLUE
         p.space_after = Pt(2)
         p_desc = tf.add_paragraph()
         p_desc.text = f"{desc}"
-        p_desc.font.size = Pt(11.5)
+        p_desc.font.size = Pt(11)
         p_desc.font.color.rgb = C_MUTED
         p_desc.space_after = Pt(8)
 
@@ -467,28 +473,28 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Where Engineers Use ArchGuard"
-    p.font.size = Pt(18)
+    p.text = "Where Developers Use ArchGuard"
+    p.font.size = Pt(17.5)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
     p.space_after = Pt(12)
 
     targets = [
-        ("OpenCode & Claude Code", "Invoke @waf-assess or query through conversational agent in the developer terminal."),
-        ("GitHub Copilot", "Connect as an MCP service to review architecture docs directly in VS Code / IDE."),
-        ("Any APM Harness", "apm install --target deploys the skills, agent, prompts and MCP server to Claude Code, Copilot, Cursor, Codex and Devin."),
-        ("Offline CLI for CI/CD", "Run .venv/bin/python -m archguard.scoring.cli <doc.html> in build pipelines with zero LLM cost.")
+        ("Claude Code & OpenCode", "Invoke @waf-assess or converse directly with the architecture agent in the developer terminal."),
+        ("GitHub Copilot & Cursor", "Connect as an MCP service to review architecture documents directly inside VS Code / JetBrains."),
+        ("★ Restricted Workstations", "Zero-Docker embedded Kùzu backend runs completely in-process on locked-down developer laptops."),
+        ("Automated CI/CD Quality Gates", "Run .venv/bin/python -m archguard.scoring.cli <doc.html> in build pipelines for automatic pass/fail checks.")
     ]
     for target, desc in targets:
         p = tf.add_paragraph()
         p.text = f"✔ {target}"
-        p.font.size = Pt(13)
+        p.font.size = Pt(12.5)
         p.font.bold = True
         p.font.color.rgb = C_SLATE
         p.space_after = Pt(2)
         p_desc = tf.add_paragraph()
         p_desc.text = f"{desc}"
-        p_desc.font.size = Pt(11.5)
+        p_desc.font.size = Pt(11)
         p_desc.font.color.rgb = C_MUTED
         p_desc.space_after = Pt(8)
 
@@ -496,12 +502,12 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     # SLIDE 7: CATEGORY PITCH & CONCLUSION
     # ==========================================
     s7 = prs.slides.add_slide(blank_layout)
-    add_header(s7, "Why ArchGuard-AGA Wins in All Three Categories")
+    add_header(s7, "Why ArchGuard-AGA Wins Across Hackathon Categories")
 
     cat_cards = [
-        ("BEST BUSINESS CHALLENGE", "Solves the multi-week ARB backlog and unblocks digital engineering delivery. Replaces 16 manual review hours ($3.2k) with a 90-second automated gate ($0.04), saving thousands of architect hours annually across accounts.", C_NAVY),
-        ("BEST INDUSTRY SOLUTION", "Pluggable domain perspectives for Banking & FSI compliance (DORA, PCI-DSS) and Enterprise AI Governance (EU AI Act). Enforces regulatory constraints and multi-region resilience that generic LLMs fail to evaluate.", C_BLUE),
-        ("COMMUNITY FAVORITES", "The companion every engineer wants before facing an architecture board. 1-line install, zero hallucination via verbatim quote verification, and actionable 1-2-3 remediation roadmaps directly in OpenCode or terminal.", C_CYAN)
+        ("BEST BUSINESS CHALLENGE", "Solves the #1 enterprise software delivery bottleneck—Architecture Review Boards. Replaces 16 manual review hours ($3,200) with a 90-second automated gate ($0.04), saving thousands of architect hours annually across accounts.", C_NAVY),
+        ("BEST INDUSTRY SOLUTION", "Pluggable domain perspectives for Banking & FSI compliance (DORA, PCI-DSS) and Enterprise AI Governance (EU AI Act). Enforces regulatory resilience that generic LLMs fail to evaluate.", C_BLUE),
+        ("COMMUNITY FAVORITES", "The companion every engineer wants before facing an architecture review: 1-click install, zero hallucination via verbatim quote verification, zero-Docker portability, and 1-2-3 remediation roadmaps.", C_CYAN)
     ]
 
     top_pos = Inches(1.7)
