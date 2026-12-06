@@ -153,10 +153,27 @@ Secrets are passed as `${VAR}` references, never as values. On Windows use `.arc
 | Component | Requirement | Purpose |
 |---|---|---|
 | Python | 3.11 or later | Engine runtime (required by `google-genai`) |
-| Docker & Docker Compose | v2 plugin (23.0+) | Neo4j container with the pre-seeded WAF Knowledge Graph |
+| Graph Backend | Neo4j (local/remote) OR embedded Kùzu | WAF Knowledge Graph storage (`ARCHGUARD_GRAPH_BACKEND`) |
 | Gemini / Vertex AI | API Key or GCP ADC | Model inference for evaluation, checklist matching and graph extraction |
 
-### Starting Neo4j
+### Graph Backend Options (Hybrid Architecture)
+
+ArchGuard supports flexible graph deployment through `ARCHGUARD_GRAPH_BACKEND` (`auto`, `neo4j`, `kuzu`):
+
+1. **Auto (Default - `ARCHGUARD_GRAPH_BACKEND=auto`)**:
+   - Tries Neo4j connection first (local or remote).
+   - If Neo4j is unreachable or not configured, it seamlessly falls back to the embedded **Kùzu** graph engine.
+2. **Embedded Kùzu (`ARCHGUARD_GRAPH_BACKEND=kuzu`)**:
+   - **Zero Docker, zero background daemons, zero external ports**.
+   - Ideal for restricted workstations, air-gapped systems, or CI pipelines where Docker and databases cannot be installed.
+   - Operates in-process in milliseconds using SQLite-like embedded graph storage (`.archguard/kuzu_db`).
+3. **Shared / Remote Neo4j (`ARCHGUARD_GRAPH_BACKEND=neo4j`)**:
+   - Point `NEO4J_URI` at a central corporate Neo4j instance (`bolt://neo4j.corp.internal:7687`) with `ARCHGUARD_SKIP_DOCKER_CHECK=1`.
+   - Requires no local Docker on developer laptops.
+4. **Local Neo4j (Docker Compose)**:
+   - Run `docker compose up -d --wait` in a clone of this repository to start a local Neo4j container seeded with `docker/neo4j/backups/neo4j.dump`.
+
+### Starting Local Neo4j (Optional)
 
 The Neo4j image and its database dump stay in this repository; they are not part of the installed package.
 

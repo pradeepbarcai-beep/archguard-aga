@@ -20,8 +20,8 @@ ArchGuard supports multiple scoring profiles depending on speed and LLM availabi
 
 | Profile | Mode | LLM Calls | Description |
 |---|---|---|---|
-| `waf-checklist-v1` *(Default)* | Online | 1 call | Evaluates architecture against Neo4j checklist criteria using Gemini. Extracts verbatim evidence, computes pillar scores, and generates prioritized recommendations. |
-| `waf-pillar-keyword-v1` | Offline | 0 calls | Keyword & entity matching against Neo4j WAF concepts. No external API key required. |
+| `waf-checklist-v1` *(Default)* | Online | 1 call | Evaluates architecture against 176+ WAF checklist criteria using Neo4j or embedded Kùzu and Gemini. Extracts verbatim evidence, computes pillar scores, and generates prioritized recommendations. |
+| `waf-pillar-keyword-v1` | Offline | 0 calls | Keyword & entity matching against WAF concepts. No external API key required. |
 | `waf-pillar-single-call-v1` | Online | 1 call | Fast pillar-level evaluation without granular item-level checklists. |
 
 ---

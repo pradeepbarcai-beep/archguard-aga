@@ -7,7 +7,9 @@ in a profile; no other code changes are needed.
 
 from typing import Any, Callable, Dict, Type, TypeVar
 
-from ..graph.criteria import Neo4jCypherCriteriaProvider, ProcessedJsonCriteriaProvider
+from ..config.settings import settings
+from ..graph.client import is_neo4j_reachable
+from ..graph.criteria import KuzuCriteriaProvider, Neo4jCypherCriteriaProvider, ProcessedJsonCriteriaProvider
 from .aggregators import MinGateAggregator, WeightedMeanAggregator
 from .evaluators import GraphChecklistEvaluator, HybridEvaluator, KeywordEvaluator, LlmRubricEvaluator
 
@@ -17,6 +19,7 @@ ClassT = TypeVar("ClassT", bound=Type[Any])
 CRITERIA_PROVIDERS: Dict[str, Type[Any]] = {
     "neo4j_cypher": Neo4jCypherCriteriaProvider,
     "processed_json": ProcessedJsonCriteriaProvider,
+    "kuzu": KuzuCriteriaProvider,
 }
 EVALUATORS: Dict[str, Type[Any]] = {
     "llm_rubric": LlmRubricEvaluator,
@@ -58,6 +61,16 @@ def _create(registry: Dict[str, Type[Any]], kind: str, name: str) -> Any:
 
 
 def create_criteria_provider(name: str) -> Any:
+    if name == "neo4j_cypher":
+        backend = (getattr(settings, "graph_backend", "auto") or "auto").lower()
+        if backend == "kuzu":
+            return KuzuCriteriaProvider()
+        elif backend == "neo4j":
+            return Neo4jCypherCriteriaProvider()
+        else:  # "auto"
+            if is_neo4j_reachable():
+                return Neo4jCypherCriteriaProvider()
+            return KuzuCriteriaProvider()
     return _create(CRITERIA_PROVIDERS, "criteria provider", name)
 
 

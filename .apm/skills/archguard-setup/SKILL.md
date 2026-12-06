@@ -59,11 +59,11 @@ the graph was loaded with the **waf-knowledge-graph** skill.
 .archguard/venv/bin/python <skills-dir>/archguard-setup/scripts/check_connection.py
 ```
 
-It reports whether Gemini is configured and whether Neo4j is reachable and contains the graph,
-without printing secrets. Then restart the harness (or reload its MCP servers) so it starts
-`archguard-aga`.
+It reports whether Gemini is configured and whether Neo4j or embedded Kùzu is reachable and
+contains the graph, without printing secrets. Then restart the harness (or reload its MCP
+servers) so it starts `archguard-aga`.
 
 ## 5. References
 
-- [references/setup-guide.md](references/setup-guide.md): In-depth runtime architecture and configuration reference.
-- [references/troubleshooting.md](references/troubleshooting.md): Diagnosing environment, Neo4j, Gemini, and MCP server issues.
+- [references/setup-guide.md](references/setup-guide.md): In-depth runtime architecture, hybrid backend options (Neo4j and embedded Kùzu), and configuration reference.
+- [references/troubleshooting.md](references/troubleshooting.md): Diagnosing environment, database, Gemini, and MCP server issues.

@@ -13,9 +13,10 @@ Run every command from the repository root.
 - Install: `.venv/bin/pip install -r requirements.txt`. This is a Python 3.12 venv in `.venv`; the minimum supported version is 3.11, which `google-genai` requires. Engine runtime dependencies are listed in `.apm/skills/waf-assess/scripts/requirements.txt`.
 - Tests: `.venv/bin/python -m unittest discover -s tests -t .`. The tests make no Gemini calls (they are mocked) and do not need Neo4j. `tests/__init__.py` puts the engine folder on `sys.path`.
 - Engine modules: set `PYTHONPATH=.apm/skills/waf-assess/scripts` and then run `.venv/bin/python -m archguard...`.
-- Offline assessment (Neo4j running, no Gemini): `PYTHONPATH=.apm/skills/waf-assess/scripts .venv/bin/python -m archguard.scoring.cli <file.html> --profile waf-pillar-keyword-v1`
+- Offline assessment: `PYTHONPATH=.apm/skills/waf-assess/scripts .venv/bin/python -m archguard.scoring.cli <file.html> --profile waf-pillar-keyword-v1`. Works with either Neo4j or embedded Kùzu (`ARCHGUARD_GRAPH_BACKEND=kuzu`).
 - Gemini assessment: the same command without `--profile`. It needs `GOOGLE_API_KEY`, or the Vertex AI settings, in `.env`.
-- Graph checklist assessment: `--profile waf-checklist-v1`. It makes one Gemini call and takes the scores and recommendations from the Neo4j graph; this is the default used by the skill and agent. The keyword profile keeps the pillar-level query of `waf-pillar-v1`.
+- Graph checklist assessment: `--profile waf-checklist-v1`. It makes one Gemini call and takes the scores and recommendations from the Neo4j or Kùzu graph; this is the default used by the skill and agent. The keyword profile keeps the pillar-level query of `waf-pillar-v1`.
+- Graph backend: configured via `ARCHGUARD_GRAPH_BACKEND` (`auto`, `neo4j`, `kuzu`). `auto` falls back to embedded Kùzu if Neo4j is unreachable, allowing full offline/non-Docker execution.
 - Skill script: `.venv/bin/python .apm/skills/waf-assess/scripts/run_assessment.py --path data/input-documents/samples/<doc.html> --profile waf-checklist-v1`
 - MCP server (JSON-RPC over stdio): `.venv/bin/python .apm/skills/waf-assess/scripts/mcp_server.py`. Consumers run `.archguard/venv/bin/python -m archguard.mcp_server`.
 - APM CLI: `apm` v0.39.1, installed in `~/.local/bin` with the official installer (`sh install.sh --prefix "$HOME/.local" @v0.39.1`; root installs need `--prefix`). Upgrade with `apm self-update`.

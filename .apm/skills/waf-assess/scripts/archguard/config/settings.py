@@ -36,18 +36,29 @@ _UNRESOLVED_REFERENCE = re.compile(r"\$\{(env:)?[A-Za-z_][A-Za-z0-9_]*\}\Z")
 
 @dataclass(frozen=True)
 class Settings:
-    """Validated Neo4j connection settings for the application."""
+    """Validated connection and storage settings for the knowledge graph."""
 
-    neo4j_uri: str
-    neo4j_username: str
-    neo4j_password: str = field(repr=False)
-    neo4j_database: str
+    neo4j_uri: str = ""
+    neo4j_username: str = ""
+    neo4j_password: str = field(default="", repr=False)
+    neo4j_database: str = ""
     skip_docker_check: bool = False
+    graph_backend: str = "auto"
+    kuzu_db_path: Path = field(default_factory=lambda: workspace_dir() / ".archguard" / "kuzu_db")
 
     @classmethod
     def from_env(cls, env_file: Optional[Path] = None) -> "Settings":
         """Load settings, preferring process environment variables over .env."""
         file_values = _read_env_file(env_file or default_env_file())
+        backend = _env_value("ARCHGUARD_GRAPH_BACKEND", file_values, "auto").strip().lower()
+        if backend not in ("auto", "neo4j", "kuzu"):
+            raise ValueError(
+                f"ARCHGUARD_GRAPH_BACKEND must be one of 'auto', 'neo4j', 'kuzu' (got '{backend}')."
+            )
+
+        kuzu_db_path_val = _env_value("ARCHGUARD_KUZU_DB_PATH", file_values, ".archguard/kuzu_db")
+        kuzu_db_path = workspace_path(kuzu_db_path_val)
+
         values = {
             name: _process_value(name) or file_values.get(name)
             for name in _NEO4J_VARIABLES
@@ -57,14 +68,16 @@ class Settings:
             name for name, value in values.items()
             if value is None or not value.strip()
         ]
-        if missing:
+
+        if missing and backend == "neo4j":
             raise ValueError(
                 "Missing required Neo4j environment variables: "
                 + ", ".join(missing)
             )
 
-        normalized = {name: value.strip() for name, value in values.items()}
-        _validate_neo4j_uri(normalized["NEO4J_URI"])
+        normalized = {name: (value or "").strip() for name, value in values.items()}
+        if normalized["NEO4J_URI"]:
+            _validate_neo4j_uri(normalized["NEO4J_URI"])
         skip_docker_check = _env_value("ARCHGUARD_SKIP_DOCKER_CHECK", file_values)
 
         return cls(
@@ -73,6 +86,8 @@ class Settings:
             neo4j_password=normalized["NEO4J_PASSWORD"],
             neo4j_database=normalized["NEO4J_DATABASE"],
             skip_docker_check=skip_docker_check.strip().lower() in _TRUE_VALUES,
+            graph_backend=backend,
+            kuzu_db_path=kuzu_db_path,
         )
 
 

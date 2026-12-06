@@ -51,6 +51,30 @@ def ensure_ready(attempts: int = 10, delay_seconds: float = 2.0) -> None:
             time.sleep(delay_seconds)
 
 
+def is_neo4j_configured() -> bool:
+    """Return True if Neo4j connection variables are configured."""
+    return bool(
+        settings.neo4j_uri
+        and settings.neo4j_username
+        and settings.neo4j_password
+        and settings.neo4j_database
+    )
+
+
+def is_neo4j_reachable() -> bool:
+    """Return True if Neo4j is configured and responds to a ping query."""
+    if not is_neo4j_configured():
+        return False
+    try:
+        driver = get_driver()
+        driver.verify_connectivity()
+        with driver.session(database=settings.neo4j_database) as session:
+            record = session.run("RETURN 1 AS test").single()
+            return record is not None and record["test"] == 1
+    except Exception:
+        return False
+
+
 def close_driver() -> None:
     """Close the shared driver if it has been initialized."""
     global _driver
@@ -62,4 +86,11 @@ def close_driver() -> None:
 
 atexit.register(close_driver)
 
-__all__ = ["close_driver", "ensure_ready", "get_driver", "verify_connection"]
+__all__ = [
+    "close_driver",
+    "ensure_ready",
+    "get_driver",
+    "is_neo4j_configured",
+    "is_neo4j_reachable",
+    "verify_connection",
+]

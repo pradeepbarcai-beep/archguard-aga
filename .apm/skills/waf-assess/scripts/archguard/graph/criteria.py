@@ -106,6 +106,34 @@ class ProcessedJsonCriteriaProvider:
         return _ordered(criteria, group_ids)
 
 
+class KuzuCriteriaProvider:
+    """Run criteria queries against the embedded Kùzu database."""
+
+    def __init__(self, db_path: Optional[Path] = None) -> None:
+        self._db_path = db_path
+
+    def load(self, profile: ScoringProfile, group_ids: Sequence[str]) -> List[Criterion]:
+        from .kuzu_provider import ensure_kuzu_database, load_kuzu_checklist_rows, load_kuzu_pillar_rows
+
+        ensure_kuzu_database(self._db_path)
+        query = profile.criteria.query or ""
+        query_type = profile.criteria.options.get("query_type")
+        if not query_type:
+            if "Recommendation" in query and "subgroup" in query:
+                query_type = "checklist"
+            else:
+                query_type = "pillar"
+
+        if query_type == "checklist":
+            rows = load_kuzu_checklist_rows(group_ids)
+        else:
+            rows = load_kuzu_pillar_rows(group_ids)
+
+        enrichment = _load_enrichment(profile.criteria.options.get("enrich_from_processed_json"))
+        criteria = [_row_to_criterion(row, profile, enrichment) for row in rows]
+        return _ordered(criteria, group_ids)
+
+
 def _row_to_criterion(
     row: Mapping[str, Any],
     profile: ScoringProfile,
@@ -182,6 +210,7 @@ def _row_str(row: Mapping[str, Any], key: str) -> str:
 
 __all__ = [
     "CriteriaProvider",
+    "KuzuCriteriaProvider",
     "Neo4jCypherCriteriaProvider",
     "ProcessedJsonCriteriaProvider",
     "criteria_version",

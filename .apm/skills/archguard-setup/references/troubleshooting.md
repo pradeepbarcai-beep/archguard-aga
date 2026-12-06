@@ -1,6 +1,6 @@
 # ArchGuard Setup Troubleshooting Guide
 
-Common issues and solutions when setting up and running ArchGuard.
+Common issues and solutions when setting up and running ArchGuard across different environments.
 
 ---
 
@@ -19,14 +19,22 @@ Common issues and solutions when setting up and running ArchGuard.
 
 ---
 
-## 2. Neo4j Knowledge Graph Issues
+## 2. Graph Backend & Database Issues
+
+### Issue: Restricted Machine / Docker and Neo4j Cannot Be Installed
+- **Cause**: Organization policy prohibits running Docker Compose or local database services.
+- **Solution**: Switch to the zero-dependency embedded **Kùzu** backend:
+  ```env
+  ARCHGUARD_GRAPH_BACKEND=kuzu
+  ```
+  Kùzu runs completely in-process within Python with no daemon, background service, or root privilege requirements.
 
 ### Issue: `Neo4j: NOT reachable at bolt://...`
 - **Cause**: Neo4j container is not running, or ports 7687 (Bolt) / 7474 (HTTP) are blocked.
 - **Solution**:
-  1. Check container status: `docker ps | grep neo4j`.
-  2. If not running, start it: `docker compose up -d --wait` (from the ArchGuard repository root).
-  3. Verify connection: `curl -I http://127.0.0.1:7474`.
+  1. If running locally with Docker: `docker compose up -d --wait`.
+  2. If using a shared remote Neo4j: verify network access to the remote host and ensure `ARCHGUARD_SKIP_DOCKER_CHECK=1` is set.
+  3. Or simply switch to `ARCHGUARD_GRAPH_BACKEND=kuzu`.
 
 ### Issue: `Neo4j is empty: load the knowledge graph`
 - **Cause**: The Neo4j instance started without loading the WAF database dump.
@@ -45,7 +53,7 @@ Common issues and solutions when setting up and running ArchGuard.
 - **Cause**: `GOOGLE_API_KEY` is unset or empty.
 - **Solution**:
   - Provide a valid API key in `.env` or export `GOOGLE_API_KEY=AIza...`.
-  - For offline assessments, you can still evaluate architecture designs without Gemini using the offline keyword profile:
+  - For offline assessments, you can evaluate architecture designs without Gemini using the offline keyword profile:
     ```bash
     --profile waf-pillar-keyword-v1
     ```
