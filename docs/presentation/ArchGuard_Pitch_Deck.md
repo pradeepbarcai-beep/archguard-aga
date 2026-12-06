@@ -40,9 +40,8 @@ Before reviewing the slides, here is a quick plain-English guide to the key conc
 │  "Ensuring every architecture—human-authored or AI-generated—         │
 │   meets enterprise standards before implementation."                  │
 │                                                                        │
-│  APM Package: archguard-aga  |  Targets: Claude, Copilot, OpenCode, ...│
-│  Hybrid Graph: Neo4j + Embedded Kùzu (Zero-Docker Support)             │
-│  Zero-Trust Fact Verification  |  Dual-Layer Caching (80%+ Savings)   │
+│  Package: archguard-aga (APM)  |  Capability: PSE                      │
+│  Hybrid Knowledge Graph RAG (Neo4j + embedded Kuzu) | Dual Caching     │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -52,35 +51,41 @@ Before reviewing the slides, here is a quick plain-English guide to the key conc
 ### Speaker Notes (Slide 1):
 > *"Good morning, members of the jury and fellow engineers. Today, development teams are building software at unprecedented speeds using Generative AI. But how do we ensure that every architecture design—whether created by a human architect or an AI assistant—actually meets enterprise security, reliability, and cost standards before code is deployed to production?
 > 
-> Introducing **ArchGuard-AGA: The Architecture Governance Agent**. Published as a production-ready APM Package for Capgemini ER&D, ArchGuard transforms manual, weeks-long architecture reviews into an automated, evidence-backed evaluation engine that runs in seconds."*
+> Introducing **ArchGuard-AGA: The Architecture Governance Agent**. Published as a production-ready APM Package for Capgemini ER&D, ArchGuard transforms manual, days-long architecture reviews into an automated, evidence-backed evaluation engine that runs in seconds."*
 
 ---
 
 <!-- SLIDE 2 -->
-# Slide 2: The Enterprise Challenge
+# Slide 2: Why We Built ArchGuard
 
-### The Problem: AI Speed vs. The 3-Week Manual Review Wall
+### The Enterprise Challenge: AI Acceleration vs. The Manual Review Bottleneck
 
 ```
    ┌───────────────────────────┐         ┌───────────────────────────┐         ┌───────────────────────────┐
-   │  10x Architecture Gen     │         │  The 3-Week ARB Wall      │         │  Regulatory Penalty       │
+   │  Accelerated Architecture │         │  Manual Review Delays     │         │  Regulatory & Risk Penalty│
    ├───────────────────────────┤         ├───────────────────────────┤         ├───────────────────────────┤
-   │ • AI tools create complex │         │ • Architecture Review     │         │ • Strict banking & AI     │
-   │   designs in minutes      │   VS    │   Boards meet bi-weekly   │   ==>   │   regulations (DORA/EU)   │
-   │ • Creates massive review  │         │ • 16 senior hours per     │         │ • High risk of production │
-   │   backlog across teams    │         │   manual document review  │         │   outages & security gaps │
-   │ • Subtle architectural    │         │ • Reviewer fatigue leads  │         │ • Teams bypass review to  │
-   │   flaws go unnoticed      │         │   to subjective spot-checks│        │   hit deadlines ($$$)     │
+   │ • AI tools create complex │         │ • ARB queues delay sprint │         │ • Strict compliance laws  │
+   │   designs at rapid pace   │   VS    │   releases by ~5 days     │   ==>   │   (Banking & Healthcare)  │
+   │ • Volume surge multiplies │         │ • 16 senior hours spent   │         │ • High risk of production │
+   │   demands on architects   │         │   per manual design audit │         │   outages & data leaks    │
+   │ • Subtle flaws introduce  │         │ • Reclaims ~16 hours per  │         │ • Teams bypass review to  │
+   │   hidden drift & debt     │         │   review with automation  │         │   hit sprint deadlines    │
    └───────────────────────────┘         └───────────────────────────┘         └───────────────────────────┘
 ```
 
 ### Key Business Pain Points (Demystified):
-1. **The GenAI Acceleration Paradox**: Generative AI has made designing software architectures 10x faster, but the governance mechanism (the Architecture Review Board) remains entirely human and manual.
-2. **Review Bottleneck (The ARB Wall)**: Getting human approval takes 2 to 3 weeks of scheduling and 15–20 hours of expensive senior architect time (~$3,200 per document).
-3. **Severe Downstream Risks & Compliance Penalties**: Under sprint pressure, teams often bypass review. In regulated sectors like Banking and Healthcare, an unvetted architecture can lead to millions in regulatory fines under operational resilience mandates (e.g. DORA) or the EU AI Act.
+1. **The GenAI Acceleration Surge**: Generative AI enables developers to draft complex architectures at a much faster pace, causing document volume to surge while senior review capacity remains fixed.
+2. **Review Bottleneck (Manual Process Delays)**: Scheduling and manual reviews through Architecture Review Boards (ARBs) take an average of **5 working days** and consume around **16 hours of senior architect time** per document. Automating the evaluation reclaims these ~16 hours per review for strategic architecture work.
+3. **Regulatory & Outage Penalties (In Plain Terms)**: Strict operational laws in banking and healthcare require verifiable resilience before launch, while AI safety regulations mandate clear audit trails. When pressured teams bypass manual reviews to meet sprint deadlines, critical production outages and security breaches inevitably follow.
+
+#### Key Abbreviations Explained:
+- **ARB**: Architecture Review Board *(Senior committee that evaluates and approves IT designs)*
+- **DORA**: Digital Operational Resilience Act *(European cybersecurity law for banking & finance)*
+- **FSI**: Financial Services Industry *(Banks, payment processors, and insurance institutions)*
+- **EU AI Act**: European Union Artificial Intelligence Regulation *(Mandates auditability for high-risk AI)*
 
 ### Speaker Notes (Slide 2):
-> *"Across our enterprise accounts, we face a major paradox: Generative AI allows developers to draft cloud architectures in minutes, but getting them approved by an Architecture Review Board still takes up to three weeks. In regulated industries like Banking and Healthcare, an unvetted design can lead to millions in fines or disastrous production outages. When engineering teams stall waiting for review sign-off, or worse, bypass governance to meet sprint deadlines, technical debt and security risks explode."*
+> *"Why did we build ArchGuard? Across enterprise organizations, teams face a major bottleneck: Generative AI allows developers to draft cloud architectures at an unprecedented pace, but getting them reviewed and approved manually takes around 5 working days and ties up 16 hours of senior architect time per document. In regulated industries like Banking and Healthcare, an unvetted design can lead to severe regulatory penalties or disastrous production outages. When engineering teams stall waiting for review sign-off, or worse, bypass governance to meet sprint deadlines, security risks and operational failures explode. ArchGuard was built to solve this bottleneck."*
 
 ---
 

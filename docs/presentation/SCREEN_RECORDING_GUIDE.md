@@ -59,11 +59,11 @@ You can record the video in 5 minutes using any of these standard corporate tool
 *Screen: Show Slide 1 (Title), then transition to Slide 2 (The Enterprise Challenge)*
 
 **What to Say:**
-> *"Hello jury members and fellow engineering colleagues. In Capgemini ER&D, our teams are now drafting cloud architectures 10 times faster using Generative AI. But we face a massive enterprise bottleneck: getting an architecture approved by a human Architecture Review Board still takes up to three weeks and over 16 hours of senior architect time.*
+> *"Hello jury members and fellow engineering colleagues. In Capgemini ER&D, our teams are now generating cloud architectures at a much faster pace using Generative AI. But we face a massive enterprise bottleneck: getting an architecture approved manually by an Architecture Review Board takes around 5 working days and consumes 16 hours of senior architect time per document.*
 >
 > *When sprint deadlines loom, teams are tempted to bypass review, introducing latent security vulnerabilities, compliance breaches, and cost overruns into production.*
 >
-> *Today, we introduce **ArchGuard-AGA: The Architecture Governance Agent**. ArchGuard transforms that 3-week manual review wall into a **90-second automated, evidence-backed evaluation** against the Google Cloud Well-Architected Framework."*
+> *Today, we introduce **ArchGuard-AGA: The Architecture Governance Agent**. ArchGuard transforms that 5-day manual review delay into a **90-second automated, evidence-backed evaluation** against the Google Cloud Well-Architected Framework, reclaiming around 16 senior engineering hours per review."*
 
 ---
 

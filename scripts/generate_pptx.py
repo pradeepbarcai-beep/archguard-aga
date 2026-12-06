@@ -104,7 +104,7 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     p3.space_after = Pt(30)
 
     p4 = tf1.add_paragraph()
-    p4.text = "Package: archguard-aga (APM)  |  Capability: PSE  |  Hybrid Graph (Neo4j + Zero-Docker Kùzu)  |  80%+ Cost Caching"
+    p4.text = "Package: archguard-aga (APM)  |  Capability: PSE  |  Hybrid Knowledge Graph RAG (Neo4j + embedded Kuzu) | Dual Caching"
     p4.font.size = Pt(13)
     p4.font.bold = True
     p4.font.color.rgb = C_CYAN
@@ -113,92 +113,94 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     # SLIDE 2: THE PROBLEM & BUSINESS CHALLENGE
     # ==========================================
     s2 = prs.slides.add_slide(blank_layout)
-    add_header(s2, "The Enterprise Bottleneck: AI Acceleration vs. Manual Governance")
+    add_header(s2, "Why We Built ArchGuard: AI Acceleration vs. The Manual Review Bottleneck", category_badge="HOW WE BUILD ARCHGUARD")
 
-    add_card(s2, Inches(0.8), Inches(1.7), Inches(3.6), Inches(5.2))
-    tb = s2.shapes.add_textbox(Inches(1.0), Inches(1.9), Inches(3.2), Inches(4.8))
+    add_card(s2, Inches(0.8), Inches(1.7), Inches(3.6), Inches(5.3))
+    tb = s2.shapes.add_textbox(Inches(1.0), Inches(1.85), Inches(3.2), Inches(4.9))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "10x Architecture Creation"
-    p.font.size = Pt(18)
+    p.text = "Accelerated Architecture Output"
+    p.font.size = Pt(17)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
-    p.space_after = Pt(12)
+    p.space_after = Pt(10)
 
     bullets1 = [
-        ("AI Drafting Speed", "Developers use AI assistants (Copilot, Claude) to produce complex cloud architectures 10x faster."),
-        ("Silent Architectural Drift", "Unreviewed designs introduce latent security vulnerabilities, runaway cloud costs, and reliability flaws."),
-        ("Review Backlog", "Architecture review volume has multiplied, but senior architect capacity remains completely fixed.")
+        ("Faster AI Drafting", "Developers and engineering teams use AI assistants to generate complex cloud architectures at a much faster pace."),
+        ("Volume Surge Across Teams", "More architecture documents are being created than ever before, multiplying demand for design reviews across projects."),
+        ("Hidden Architectural Drift", "Rapidly generated designs often introduce unvetted security vulnerabilities, runaway cloud costs, and reliability flaws.")
     ]
     for title, desc in bullets1:
         p = tf.add_paragraph()
         p.text = f"• {title}: "
-        p.font.size = Pt(13)
+        p.font.size = Pt(12)
         p.font.bold = True
         p.font.color.rgb = C_SLATE
-        p.space_after = Pt(4)
+        p.space_after = Pt(2)
         p_desc = tf.add_paragraph()
         p_desc.text = f"  {desc}"
-        p_desc.font.size = Pt(12)
+        p_desc.font.size = Pt(11)
         p_desc.font.color.rgb = C_MUTED
         p_desc.space_after = Pt(8)
 
-    add_card(s2, Inches(4.8), Inches(1.7), Inches(3.6), Inches(5.2))
-    tb = s2.shapes.add_textbox(Inches(5.0), Inches(1.9), Inches(3.2), Inches(4.8))
+    add_card(s2, Inches(4.8), Inches(1.7), Inches(3.6), Inches(5.3))
+    tb = s2.shapes.add_textbox(Inches(5.0), Inches(1.85), Inches(3.2), Inches(4.9))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "The 3-Week Review Wall"
-    p.font.size = Pt(18)
+    p.text = "Manual Review Process Delays"
+    p.font.size = Pt(17)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
-    p.space_after = Pt(12)
+    p.space_after = Pt(10)
 
     bullets2 = [
-        ("2-3 Week Delay", "Architecture Review Boards (ARBs)—committees of senior architects—meet bi-weekly, delaying sprint releases."),
-        ("16 Senior Hours ($3,200)", "Auditing a single design requires manual cross-referencing against 100+ pages of best practices."),
-        ("Subjective Spot-Checks", "Fatigued human reviewers perform inconsistent spot-checks, letting critical defects slip into production.")
+        ("~5 Days Review Latency", "Manual review processes through Architecture Review Boards (ARBs) delay project releases by around 5 working days per cycle."),
+        ("16 Hours of Manual Work", "Auditing a single architecture blueprint requires around 16 hours of senior architect time to cross-reference best practices."),
+        ("~16 Hours Reclaimed", "Automating compliance evaluations cuts review time from 16 senior hours to under 2 minutes, reclaiming critical engineering capacity."),
+        ("Inconsistent Spot-Checks", "Reviewer fatigue under deadline pressure leads to subjective spot-checks, allowing defects into production.")
     ]
     for title, desc in bullets2:
         p = tf.add_paragraph()
         p.text = f"• {title}: "
-        p.font.size = Pt(13)
+        p.font.size = Pt(12)
         p.font.bold = True
         p.font.color.rgb = C_SLATE
-        p.space_after = Pt(4)
+        p.space_after = Pt(2)
         p_desc = tf.add_paragraph()
         p_desc.text = f"  {desc}"
-        p_desc.font.size = Pt(12)
+        p_desc.font.size = Pt(11)
         p_desc.font.color.rgb = C_MUTED
         p_desc.space_after = Pt(8)
 
-    add_card(s2, Inches(8.8), Inches(1.7), Inches(3.7), Inches(5.2))
-    tb = s2.shapes.add_textbox(Inches(9.0), Inches(1.9), Inches(3.3), Inches(4.8))
+    add_card(s2, Inches(8.8), Inches(1.7), Inches(3.7), Inches(5.3))
+    tb = s2.shapes.add_textbox(Inches(9.0), Inches(1.85), Inches(3.3), Inches(4.9))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "Regulatory & Risk Penalty"
-    p.font.size = Pt(18)
+    p.text = "Regulatory & Operational Risks"
+    p.font.size = Pt(17)
     p.font.bold = True
     p.font.color.rgb = C_NAVY
-    p.space_after = Pt(12)
+    p.space_after = Pt(10)
 
     bullets3 = [
-        ("DORA & FSI Mandates", "Strict digital operational resilience rules in Banking & Financial Services mandate verifiable governance."),
-        ("AI Safety & EU AI Act", "High-risk AI architectures require transparent, reproducible audit trails before deployment."),
-        ("Bypassing Review = Outages", "Under sprint deadlines, teams skip manual review, causing costly security breaches and system outages.")
+        ("Strict Operational Laws", "Financial and enterprise regulations require organizations to prove that their cloud systems are resilient and well-governed before launch."),
+        ("Mandatory AI Transparency", "Emerging AI safety rules demand verifiable, documented audit trails for all artificial intelligence and data systems."),
+        ("Skipping Review = Outages", "Under sprint deadlines, teams skip slow manual reviews, leading to costly security breaches, data leaks, and production downtime."),
+        ("Compounding Technical Debt", "Unchecked shortcuts in initial architecture blueprints compound into massive rewrite and remediation costs later.")
     ]
     for title, desc in bullets3:
         p = tf.add_paragraph()
         p.text = f"• {title}: "
-        p.font.size = Pt(13)
+        p.font.size = Pt(12)
         p.font.bold = True
         p.font.color.rgb = C_SLATE
-        p.space_after = Pt(4)
+        p.space_after = Pt(2)
         p_desc = tf.add_paragraph()
         p_desc.text = f"  {desc}"
-        p_desc.font.size = Pt(12)
+        p_desc.font.size = Pt(11)
         p_desc.font.color.rgb = C_MUTED
         p_desc.space_after = Pt(8)
 
@@ -557,6 +559,21 @@ def create_deck(output_path="docs/presentation/ArchGuard_Pitch_Deck.pptx"):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     prs.save(output_path)
     print(f"Successfully generated PowerPoint presentation at: {output_path}")
+
+    # Generate PDF version in the same directory
+    import subprocess
+    import shutil
+    libreoffice_cmd = shutil.which("soffice") or shutil.which("libreoffice")
+    if libreoffice_cmd:
+        out_dir = os.path.dirname(output_path)
+        try:
+            subprocess.run([libreoffice_cmd, "--headless", "--convert-to", "pdf", "--outdir", out_dir, output_path], check=True)
+            pdf_path = os.path.splitext(output_path)[0] + ".pdf"
+            print(f"Successfully generated PDF presentation at: {pdf_path}")
+        except Exception as e:
+            print(f"Warning: Could not convert PPTX to PDF: {e}")
+    else:
+        print("Note: LibreOffice not found, skipping PDF generation.")
 
 if __name__ == "__main__":
     create_deck()
