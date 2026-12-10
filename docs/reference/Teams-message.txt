@@ -1,0 +1,13 @@
+🏆 Help ArchGuard-AGA win the Hackathon Community Favorites!
+
+Hi everyone! We’ve built ArchGuard-AGA to automate architecture governance reviews with citation-backed scorecards—and we need your help to take the Community Favorites spot (decided by total downloads + stars).
+
+Takes less than 2 minutes:
+
+Visit the Artifact Portal 👉 https://artifacts.engine.capgemini.com/ and search archguard-aga
+
+Download the ArchGuard-AGA package
+
+Explore & Star: Check out the README.md, demo video, and pitch deck on GitLab 👉 https://assets.engine.capgemini.com/engine_pkuma125/archguard-aga — and hit ⭐ Star if you like it!
+
+Every download and star counts—drop a 🚀 once you’ve starred it!
